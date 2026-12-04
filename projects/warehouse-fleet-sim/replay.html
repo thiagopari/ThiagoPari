@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Warehouse fleet sim: replay</title>
+<link rel="icon" href="data:,">
+<style>
+  :root {
+    --ink: #1f2937; --muted: #6b7280; --line: #e5e7eb; --bg: #ffffff; --panel: #f9fafb;
+    --accent: #2563eb; --accent-tint: #dbeafe;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    line-height: 1.5;
+  }
+  main { max-width: 900px; margin: 0 auto; padding: 1.25rem 1rem 2.5rem; }
+  h1 { font-size: 1.6rem; margin: 0 0 .35rem; line-height: 1.2; }
+  h2 { font-size: 1.05rem; margin: 1.5rem 0 .5rem; }
+  p { margin: 0 0 .75rem; }
+  .intro { color: #374151; }
+  .row { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; margin: .75rem 0; }
+  .row .lbl { color: var(--muted); font-size: .9rem; margin-right: .15rem; }
+  button {
+    font: inherit; font-size: .92rem; color: var(--ink); background: #fff;
+    border: 1px solid #d1d5db; border-radius: 999px; padding: .3rem .85rem; cursor: pointer;
+  }
+  button:hover { background: #f3f4f6; }
+  button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
+  button:focus-visible, input:focus-visible { outline: 3px solid #93c5fd; outline-offset: 2px; }
+  #play { border-radius: 6px; min-width: 5.2rem; }
+  .canvas-wrap { width: 100%; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; background: var(--panel); }
+  canvas { display: block; width: 100%; height: auto; }
+  .legend { display: flex; flex-wrap: wrap; gap: .35rem 1rem; margin: .6rem 0 0; padding: 0; list-style: none; font-size: .88rem; }
+  .legend li { display: inline-flex; align-items: center; gap: .35rem; }
+  .swatch { width: .8rem; height: .8rem; border-radius: 50%; display: inline-block; flex: none; }
+  .swatch.sq { border-radius: 2px; border: 1px solid #d1d5db; }
+  .controls { margin-top: 1rem; }
+  .slider-row { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; }
+  .slider-row input[type=range] { flex: 1 1 220px; min-width: 0; width: 100%; accent-color: var(--accent); }
+  #tlabel { font-variant-numeric: tabular-nums; font-size: .95rem; }
+  .readout { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: .5rem; margin: .5rem 0 0; }
+  .readout div { background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: .4rem .6rem; min-width: 0; }
+  .readout dt { font-size: .8rem; color: var(--muted); display: flex; align-items: center; gap: .3rem; overflow-wrap: anywhere; }
+  .readout dd { margin: 0; font-size: 1.15rem; font-variant-numeric: tabular-nums; font-weight: 600; }
+  table { width: 100%; border-collapse: collapse; font-size: .92rem; font-variant-numeric: tabular-nums; }
+  th, td { padding: .4rem .5rem; border-bottom: 1px solid var(--line); text-align: right; }
+  th:first-child, td:first-child { text-align: left; }
+  thead th { font-weight: 600; border-bottom: 2px solid #d1d5db; }
+  .sel { background: var(--accent-tint); }
+  thead th.sel { color: #1e40af; }
+  .note { color: var(--muted); font-size: .88rem; margin-top: 1.5rem; }
+  .note code { font-size: .85em; background: #f3f4f6; padding: 0 .2em; border-radius: 3px; }
+  .err { color: #b91c1c; }
+  .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <p><a href="../../index.html#projects">&larr; Back to portfolio</a></p>
+  <h1>Warehouse fleet sim: replay</h1>
+  <p class="intro"><span data-f="robots">20</span> simulated drive units on a <span data-f="w">32</span>×<span data-f="h">20</span> grid. Switch station mode and scrub through the first <span data-f="minutes">30</span> minutes.</p>
+
+  <div class="row" role="group" aria-label="Station mode">
+    <span class="lbl" aria-hidden="true">Station mode</span>
+    <button type="button" data-mode="lock" aria-pressed="false">Lock</button>
+    <button type="button" data-mode="queue" aria-pressed="true">Queue</button>
+  </div>
+
+  <div class="canvas-wrap">
+    <canvas id="map" role="img" aria-label="Warehouse map with robot positions at the selected time"></canvas>
+  </div>
+  <ul class="legend" id="legend" aria-label="Legend"></ul>
+
+  <div class="controls">
+    <div class="slider-row">
+      <label for="t" class="sr-only">Time step</label>
+      <input type="range" id="t" min="0" max="0" step="1" value="0" disabled>
+      <span id="tlabel" aria-hidden="true">t = 0:00 (0 s)</span>
+    </div>
+    <div class="row">
+      <button type="button" id="play" disabled>Play</button>
+      <div class="row" role="group" aria-label="Playback speed" style="margin:0">
+        <span class="lbl" aria-hidden="true">Speed</span>
+        <button type="button" data-speed="1" aria-pressed="true">1×</button>
+        <button type="button" data-speed="5" aria-pressed="false">5×</button>
+        <button type="button" data-speed="20" aria-pressed="false">20×</button>
+      </div>
+    </div>
+  </div>
+
+  <h2>At this moment</h2>
+  <dl class="readout" id="readout"></dl>
+
+  <h2>Full run</h2>
+  <table id="full">
+    <thead><tr><th scope="col">Metric</th><th scope="col" data-col="lock">Lock</th><th scope="col" data-col="queue">Queue</th></tr></thead>
+    <tbody></tbody>
+  </table>
+
+  <p class="note">Grid simulation, not real robots: <span data-f="robots">20</span> drive units on the repo's warehouse map (seed <span data-f="seed">0</span>), showing the first <span data-f="minutes">30</span> minutes of the sweep's <span data-f="hours">2</span>-hour run, where 1 step = <span data-f="dt">1</span> s = 1 cell. In lock mode (v1), a robot holds a station from the moment it plans its approach. Queue mode adds a first-in-first-out lane beside each station. Positions and states are the simulator's own rows. The repo's independent checker (<code>fleet/verify.py</code>, which does not import the planner) found <span data-f="violations">0</span> violations in both full runs: no shared cells, swaps, following conflicts, jumps or blocked cells. AI-assisted work in progress.</p>
+  <p id="status" class="note" role="status"></p>
+</main>
+
+<script>
+(function () {
+  'use strict';
+  var TILE = { '#': '#6b7280', 'P': '#e9d8b4', 'S': '#2563eb', 'Q': '#bfdbfe', '.': '#ffffff' };
+  var TILE_NAME = { '#': 'shelf / wall', 'P': 'pod bay', 'S': 'station', 'Q': 'queue lane', '.': 'floor' };
+  var STATE_COLOURS = ['#0d9488', '#7c3aed', '#f59e0b', '#16a34a', '#0ea5e9', '#dc2626'];
+
+  var data = null, mode = 'queue', t = 0, speed = 1, playing = false, rafId = 0, lastTs = 0, acc = 0, lastW = -1, lastDpr = -1;
+  var canvas = document.getElementById('map'), ctx = canvas.getContext('2d');
+  var slider = document.getElementById('t'), tlabel = document.getElementById('tlabel');
+  var playBtn = document.getElementById('play'), statusEl = document.getElementById('status');
+  var modeBtns = document.querySelectorAll('[data-mode]'), speedBtns = document.querySelectorAll('[data-speed]');
+
+  function fmtClock(sec) {
+    sec = Math.round(sec);
+    var m = Math.floor(sec / 60), s = sec % 60;
+    return m + ':' + (s < 10 ? '0' : '') + s;
+  }
+  function fmtNum(v) { return Number.isInteger(v) ? String(v) : String(+v.toFixed(2)); }
+  function setFields(name, value) {
+    document.querySelectorAll('[data-f="' + name + '"]').forEach(function (el) { el.textContent = value; });
+  }
+
+  function stateColour(i) { return STATE_COLOURS[i % STATE_COLOURS.length]; }
+
+  function buildStatic() {
+    var full = data.runs.lock.full, fullQ = data.runs.queue.full;
+    setFields('robots', data.robots);
+    setFields('w', data.w);
+    setFields('h', data.h);
+    setFields('seed', data.seed);
+    setFields('dt', data.dt_s);
+    setFields('minutes', fmtNum(data.steps * data.dt_s / 60));
+    setFields('hours', fmtNum(full.steps * data.dt_s / 3600));
+    setFields('violations', full.violations === fullQ.violations ? full.violations
+      : full.violations + ' (lock) and ' + fullQ.violations + ' (queue)');
+
+    var legend = document.getElementById('legend');
+    data.states.forEach(function (name, i) {
+      var li = document.createElement('li');
+      li.innerHTML = '<span class="swatch" style="background:' + stateColour(i) + '"></span>';
+      li.appendChild(document.createTextNode(name));
+      legend.appendChild(li);
+    });
+    ['S', 'Q', 'P', '#'].forEach(function (ch) {
+      var li = document.createElement('li');
+      li.innerHTML = '<span class="swatch sq" style="background:' + TILE[ch] + '"></span>';
+      li.appendChild(document.createTextNode(TILE_NAME[ch]));
+      legend.appendChild(li);
+    });
+
+    var readout = document.getElementById('readout');
+    var html = '<div><dt>tasks done</dt><dd id="r-done"></dd></div>';
+    data.states.forEach(function (name, i) {
+      html += '<div><dt><span class="swatch" style="background:' + stateColour(i) + '"></span>' +
+        name + '</dt><dd id="r-s' + i + '"></dd></div>';
+    });
+    readout.innerHTML = html;
+
+    var rows = [
+      ['steps', 'steps', 0], ['tasks done', 'tasks_done', 0], ['tasks/h', 'tasks_per_hour', 1],
+      ['mean task s', 'mean_task_s', 1], ['mean wait steps', 'mean_wait_steps', 1],
+      ['max wait run', 'max_wait_run', 0], ['plan failures', 'plan_failures', 0],
+      ['verifier violations', 'violations', 0]
+    ];
+    var tbody = document.querySelector('#full tbody');
+    tbody.innerHTML = '';
+    rows.forEach(function (r) {
+      var tr = document.createElement('tr');
+      var th = document.createElement('th'); th.scope = 'row'; th.textContent = r[0]; tr.appendChild(th);
+      ['lock', 'queue'].forEach(function (m) {
+        var td = document.createElement('td'); td.setAttribute('data-col', m);
+        var v = data.runs[m].full[r[1]];
+        td.textContent = r[2] ? Number(v).toFixed(r[2]) : String(v);
+        tr.appendChild(td);
+      });
+      tbody.appendChild(tr);
+    });
+
+    slider.max = String(data.steps - 1);
+    slider.disabled = false;
+    playBtn.disabled = false;
+  }
+
+  function resize() {
+    if (!data) return;
+    var cssW = canvas.parentElement.clientWidth;
+    var dprNow = window.devicePixelRatio || 1;
+    if (cssW === lastW && dprNow === lastDpr) return;
+    lastW = cssW; lastDpr = dprNow;
+    var cell = cssW / data.w;
+    var cssH = cell * data.h;
+    var dpr = dprNow;
+    canvas.style.height = cssH + 'px';
+    canvas.width = Math.max(1, Math.round(cssW * dpr));
+    canvas.height = Math.max(1, Math.round(cssH * dpr));
+    draw();
+  }
+
+  function draw() {
+    if (!data) return;
+    var dpr = window.devicePixelRatio || 1;
+    var cell = canvas.width / dpr / data.w;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    for (var y = 0; y < data.h; y++) {
+      var row = data.map[y];
+      for (var x = 0; x < data.w; x++) {
+        ctx.fillStyle = TILE[row.charAt(x)] || TILE['.'];
+        ctx.fillRect(x * cell, y * cell, cell, cell);
+      }
+    }
+    ctx.strokeStyle = 'rgba(0,0,0,0.06)';
+    ctx.lineWidth = 1 / dpr;
+    ctx.beginPath();
+    for (var gx = 0; gx <= data.w; gx++) { ctx.moveTo(gx * cell, 0); ctx.lineTo(gx * cell, data.h * cell); }
+    for (var gy = 0; gy <= data.h; gy++) { ctx.moveTo(0, gy * cell); ctx.lineTo(data.w * cell, gy * cell); }
+    ctx.stroke();
+
+    var run = data.runs[mode], cells = run.cell[t], states = run.state[t];
+    var rad = cell * 0.36;
+    ctx.lineWidth = Math.max(1, cell * 0.08);
+    ctx.strokeStyle = '#ffffff';
+    for (var r = 0; r < cells.length; r++) {
+      var cx = (cells[r] % data.w + 0.5) * cell, cy = (Math.floor(cells[r] / data.w) + 0.5) * cell;
+      ctx.beginPath();
+      ctx.arc(cx, cy, rad, 0, Math.PI * 2);
+      ctx.fillStyle = stateColour(states[r]);
+      ctx.fill();
+      ctx.stroke();
+    }
+  }
+
+  function update() {
+    if (!data) return;
+    var run = data.runs[mode];
+    slider.value = String(t);
+    var sec = t * data.dt_s, total = data.steps * data.dt_s;
+    var text = 't = ' + fmtClock(sec) + ' (' + sec + ' s) of ' + fmtClock(total);
+    tlabel.textContent = text;
+    slider.setAttribute('aria-valuetext', text);
+    document.getElementById('r-done').textContent = run.done[t];
+    var counts = data.states.map(function () { return 0; });
+    run.state[t].forEach(function (s) { counts[s]++; });
+    counts.forEach(function (c, i) { document.getElementById('r-s' + i).textContent = c; });
+    document.querySelectorAll('#full [data-col]').forEach(function (el) {
+      el.classList.toggle('sel', el.getAttribute('data-col') === mode);
+    });
+    draw();
+  }
+
+  function setPlaying(on) {
+    playing = on;
+    playBtn.textContent = on ? 'Pause' : 'Play';
+    playBtn.setAttribute('aria-label', on ? 'Pause replay' : 'Play replay');
+    if (on) {
+      lastTs = 0; acc = 0;
+      rafId = requestAnimationFrame(tick);
+    } else if (rafId) {
+      cancelAnimationFrame(rafId); rafId = 0;
+    }
+  }
+
+  function tick(ts) {
+    if (!playing) return;
+    if (lastTs) {
+      acc += (ts - lastTs) / 1000 * speed / data.dt_s;
+      var n = Math.floor(acc);
+      if (n > 0) {
+        acc -= n;
+        t = Math.min(data.steps - 1, t + n);
+        update();
+        if (t >= data.steps - 1) { setPlaying(false); return; }
+      }
+    }
+    lastTs = ts;
+    rafId = requestAnimationFrame(tick);
+  }
+
+  playBtn.addEventListener('click', function () {
+    if (!data) return;
+    if (!playing && t >= data.steps - 1) { t = 0; update(); }
+    setPlaying(!playing);
+  });
+  slider.addEventListener('input', function () {
+    t = Math.max(0, Math.min(data.steps - 1, parseInt(slider.value, 10) || 0));
+    update();
+  });
+  modeBtns.forEach(function (b) {
+    b.addEventListener('click', function () {
+      mode = b.getAttribute('data-mode');
+      modeBtns.forEach(function (o) { o.setAttribute('aria-pressed', String(o === b)); });
+      update();
+    });
+  });
+  speedBtns.forEach(function (b) {
+    b.addEventListener('click', function () {
+      speed = parseInt(b.getAttribute('data-speed'), 10);
+      speedBtns.forEach(function (o) { o.setAttribute('aria-pressed', String(o === b)); });
+    });
+  });
+
+  if (window.ResizeObserver) new ResizeObserver(resize).observe(canvas.parentElement);
+  window.addEventListener('resize', resize);
+
+  fetch('replay.json')
+    .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+    .then(function (d) {
+      data = d;
+      buildStatic();
+      resize();
+      update();
+    })
+    .catch(function (e) {
+      statusEl.className = 'note err';
+      statusEl.textContent = 'Could not load replay.json (' + e.message + '). Serve this folder over HTTP.';
+    });
+})();
+</script>
+</body>
+</html>

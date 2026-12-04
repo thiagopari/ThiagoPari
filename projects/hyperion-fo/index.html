@@ -199,6 +199,79 @@
             </table>
         </div>
 
+        <section class="explorer" id="replay-explorer" aria-labelledby="replay-title">
+            <h2 id="replay-title">Try it: step through the final run</h2>
+            <p class="explorer-intro">Eight moments from the demo video, in order. The words are the video's own captions and on-screen cards.</p>
+            <div class="chips" role="group" aria-label="Jump to a stage">
+                <button class="chip" type="button" data-stage="1" aria-pressed="true">1 Detect</button>
+                <button class="chip" type="button" data-stage="2" aria-pressed="false">2 Decide</button>
+                <button class="chip" type="button" data-stage="3" aria-pressed="false">3 Dispatch</button>
+                <button class="chip" type="button" data-stage="4" aria-pressed="false">4 Recover</button>
+            </div>
+            <p><label for="replay-step">Step through the run</label><br>
+            <input class="water-slider" id="replay-step" type="range" min="0" max="7" step="1" value="0" style="width:100%"></p>
+            <div class="chips">
+                <button class="chip" type="button" id="replay-prev">&lsaquo; Back</button>
+                <button class="chip" type="button" id="replay-next">Next &rsaquo;</button>
+                <button class="chip" type="button" id="replay-play">&#9654; Play this moment in the video</button>
+            </div>
+            <img class="viz" id="replay-img" src="media/replay/step1.jpg" width="1280" height="720" alt="">
+            <p class="readout" id="replay-readout" aria-live="polite"></p>
+            <div id="replay-text" aria-live="polite"></div>
+            <p class="explorer-note">Frames from the demo video. Calls, calendar and email are real; robots, faults and travel are simulated, and the fault is injected from the desk. In step 8 the inbox and an email address are blurred on this page.</p>
+        </section>
+        <script>
+        (() => {
+            const S = [
+                [1, 27, 'Isaac Sim warehouse (left) and the Hyperion Ops Desk (right), with robot 7 marked red', [['Caption', 'We break robot seven.']]],
+                [2, 30, 'The same screen with the Decide stage lit', [['Caption', 'Hyperion detects it, and decides it needs a technician.']]],
+                [3, 34, 'A real phone call card: Fo calling Megha, who is on call', [['Card', 'Real phone call · Fo → Megha (on call)'], ['Fo', '“Robot 7 in aisle 1 has a drive fault and has stopped. Please bring a spare drive module.”']]],
+                [3, 46, 'The call card with Megha’s answer', [['Fo', '“How many minutes until you can be on site?”'], ['Megha', '“I cannot come on site.”']]],
+                [3, 50, 'A rules card: no time given, next on the list', [['Card', 'No time given · next on the list'], ['Megha', 'can’t come'], ['Rule', 'no arrival time = no booking'], ['Rule', 'call the next person on the on-call list: Thiago'], ['Caption', 'She can’t come. Hyperion doesn’t guess.']]],
+                [3, 66, 'A real phone call card: Fo calling Thiago, next on the list', [['Card', 'Real phone call · Fo → Thiago (next on the list)'], ['Thiago', '“Half hour.”'], ['Rule', 'an arrival time only counts if it’s 1–120 minutes, so half an hour counts']]],
+                [3, 70, 'A real calendar and email card from Fo', [['Card', 'Real calendar + email'], ['Fo', 'Calendar: a repair is already booked 9:22–9:52. Booked Thiago right after it: 9:52 PM.'], ['Fo', 'Incident email sent.']]],
+                [4, 78, 'The Recover stage: Hyperion’s emails in a real Gmail inbox, blurred on this page', [['Card', 'Real Gmail · Hyperion emails only'], ['Caption', 'Fo’s emails: technician en route, then robot 7 back in service (closing email)']]]
+            ];
+            const $ = id => document.getElementById(id);
+            const slider = $('replay-step'), img = $('replay-img'), text = $('replay-text');
+            const stages = document.querySelectorAll('#replay-explorer [data-stage]');
+            const video = document.querySelector('#demo video');
+            const mmss = t => `${Math.floor(t / 60)}:${String(t % 60).padStart(2, '0')}`;
+            const NAMES = ['Detect', 'Decide', 'Dispatch', 'Recover'];
+            S.forEach((s, i) => { new Image().src = `media/replay/step${i + 1}.jpg`; });
+            function show(i) {
+                i = Math.max(0, Math.min(S.length - 1, i));
+                const [stage, t, alt, lines] = S[i];
+                slider.value = i;
+                slider.setAttribute('aria-valuetext', `Step ${i + 1} of ${S.length}, ${NAMES[stage - 1]}`);
+                img.src = `media/replay/step${i + 1}.jpg`;
+                img.alt = alt;
+                $('replay-readout').textContent = `Step ${i + 1} of ${S.length} · ${stage} ${NAMES[stage - 1]} · video ${mmss(t)}`;
+                text.replaceChildren(...lines.map(([who, say]) => {
+                    const p = document.createElement('p'), b = document.createElement('strong');
+                    b.textContent = who + ': ';
+                    p.append(b, say);
+                    return p;
+                }));
+                stages.forEach(c => c.setAttribute('aria-pressed', String(+c.dataset.stage === stage)));
+                $('replay-prev').disabled = i === 0;
+                $('replay-next').disabled = i === S.length - 1;
+            }
+            slider.addEventListener('input', () => show(+slider.value));
+            $('replay-prev').addEventListener('click', () => show(+slider.value - 1));
+            $('replay-next').addEventListener('click', () => show(+slider.value + 1));
+            stages.forEach(c => c.addEventListener('click', () => show(S.findIndex(s => s[0] === +c.dataset.stage))));
+            $('replay-play').addEventListener('click', () => {
+                if (!video) return;
+                const t = S[+slider.value][1];
+                const go = () => { video.currentTime = t; video.play().catch(() => {}); };
+                video.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'center' });
+                if (video.readyState >= 1) go(); else { video.addEventListener('loadedmetadata', go, { once: true }); video.load(); }
+            });
+            show(0);
+        })();
+        </script>
+
         <h2>Rules in Code, Not in the Prompt</h2>
         <p>
             Fo can call anyone, email anyone, book calendars and spend money. Hyperion's rules limit what it may do here, and they are

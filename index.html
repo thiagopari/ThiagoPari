@@ -514,40 +514,15 @@
                 </div>
             </a>
 
-            <!-- Learner's Permit -->
-            <a href="projects/learners-permit/index.html" style="text-decoration: none; color: inherit;">
+            <!-- Warehouse Robot Fleet (fleet sim + Skill Gate + Hyperion x Fo + Learner's Permit) -->
+            <a href="projects/warehouse-fleet/index.html" style="text-decoration: none; color: inherit;">
                 <div class="project-card">
-                    <div class="project-image"><img class="crop-left" src="images/learners-permit.jpg" alt="GR00T policy in Isaac Sim drops bananas in a bin on a new wood floor; the overlay says the licence was earned on the old scene"></div>
+                    <div class="project-image"><img class="crop-left" src="images/warehouse-fleet-sim.jpg" alt="Grid warehouse map with 20 simulated robots coloured by state, queue lanes beside the four pick stations"></div>
                     <div class="project-content">
-                        <h3 class="project-title">Learner&rsquo;s Permit: Licences for Robot Skills <span class="pill">&#9654; Demo video</span></h3>
-                        <p class="card-context">Nebius &times; NVIDIA Global AI Hackathon &middot; Oct 2026 &middot; Team of 3 &middot; Continues Skill Gate</p>
-                        <p class="project-description">A Nemotron planner may command a GR00T skill only after trials prove it: 37 of 40 simulated episodes licensed the skill (P(success &ge; 80%) = 0.976), and the licence was revoked when the floor changed. Every request passes a Cedar policy check, and the 40-episode sweep cost about $0.34 on Nebius.</p>
-                        <div class="tech-tags"><span class="tag">Isaac Sim</span><span class="tag">GR00T</span><span class="tag">Nemotron</span><span class="tag">Cedar</span><span class="tag">Nebius</span></div>
-                    </div>
-                </div>
-            </a>
-
-            <!-- Project: Bayesian Skill Gate (hackathons) -->
-            <a href="projects/skill-gate/index.html" style="text-decoration: none; color: inherit;">
-                <div class="project-card">
-                    <div class="project-image">
-                        <img src="images/skill-gate.jpg" alt="Simulated robot arm opening a cabinet drawer in the LIBERO benchmark">
-                    </div>
-                    <div class="project-content">
-                        <h3 class="project-title">Bayesian Skill Gate for VLA Robot Policies <span class="pill">In progress</span></h3>
-                        <p class="card-context">Dell &times; NVIDIA GB10 Hackathon (Hyperion) &middot; Oct 2026 &middot; Team of 4 &middot; My part: the gate, the GR00T cell service and the control plane</p>
-                        <p class="project-description">
-                            An AI agent may trigger a robot skill only after trials show P(success &ge; 0.8) &ge; 0.95 under a Beta posterior.
-                            On a Dell GB10, the gate ran 20 GR00T N1.7 episodes in LIBERO simulation and opened only for the checkpoint
-                            that went 15/15. At the event only the agent's prompt enforced it; the follow-up, Learner's Permit (Nebius &times; NVIDIA, Oct 2026), enforces skill licences with Cedar.
-                        </p>
-                        <div class="tech-tags">
-                            <span class="tag">Python</span>
-                            <span class="tag">GR00T N1.7</span>
-                            <span class="tag">Bayesian inference</span>
-                            <span class="tag">Cedar</span>
-                            <span class="tag">LIBERO</span>
-                        </div>
+                        <h3 class="project-title">Warehouse Robot Fleet: Paths, Skill Gates and Technician Dispatch <span class="pill">2nd place</span> <span class="pill">&#9654; Demos</span></h3>
+                        <p class="card-context">Personal project (Dec 2026) + 3 hackathons (Oct 2026) &middot; Solo and teams of 3&ndash;4 &middot; Robots simulated</p>
+                        <p class="project-description">Four builds on one theme. A 20-robot grid fleet sim where FIFO station queues raised throughput from 485 to 898 tasks/h with 0 path conflicts; a Bayesian gate that lets an AI agent run a GR00T skill only after trials support it (Dell &times; NVIDIA); Fo phoning real technicians when a simulated robot faults (2nd place, Wajo AI &times; Anthropic); and Cedar-enforced licences for robot skills (Nebius &times; NVIDIA).</p>
+                        <div class="tech-tags"><span class="tag">Python</span><span class="tag">Multi-robot path planning</span><span class="tag">GR00T N1.7</span><span class="tag">Isaac Sim</span><span class="tag">Cedar</span></div>
                     </div>
                 </div>
             </a>
@@ -561,31 +536,6 @@
                         <p class="card-context">Vultr Agent Rush (lablab.ai) &middot; Nov 2026 &middot; Solo</p>
                         <p class="project-description">Tests every ROV mission in a throwaway sandbox before it goes in the water. A model writes the checks, each step runs in its own Kata microVM on Vultr, and the host decides: a pier survey is approved, a 65 m dive on a vehicle rated for 50 m stays blocked after a patch, and a contractor script carrying a prompt injection is contained.</p>
                         <div class="tech-tags"><span class="tag">Python</span><span class="tag">Kata Containers</span><span class="tag">Vultr</span><span class="tag">Docker</span><span class="tag">Kiro</span></div>
-                    </div>
-                </div>
-            </a>
-
-            <!-- Project: Hyperion x Fo (continuation of Hyperion) -->
-            <a href="projects/hyperion-fo/index.html" style="text-decoration: none; color: inherit;">
-                <div class="project-card">
-                    <div class="project-image">
-                        <img class="crop-left" src="images/hyperion-fo.jpg" alt="Isaac Sim warehouse with a real phone call card: Fo calls the next technician on the list, who answers 'Half hour.'">
-                    </div>
-                    <div class="project-content">
-                        <h3 class="project-title">Hyperion &times; Fo: Technician Dispatch for Robot Faults <span class="pill">2nd place</span> <span class="pill">&#9654; Demo video</span></h3>
-                        <p class="card-context">Wajo AI &times; Anthropic Hackathon &middot; Oct 2026 &middot; Team of 3 &middot; Continues Hyperion</p>
-                        <p class="project-description">
-                            When one of 20 simulated Nova Carter robots faults, Claude uses the Fo MCP to phone real technicians, book the
-                            repair on the calendar and email the report. Rules in code gate every Fo call (approved list, 2-call cap, arrival time
-                            1&ndash;120 min), so a &ldquo;67 days&rdquo; answer went to a human instead of being booked.
-                        </p>
-                        <div class="tech-tags">
-                            <span class="tag">Claude Code</span>
-                            <span class="tag">MCP</span>
-                            <span class="tag">Isaac Sim</span>
-                            <span class="tag">AI Agents</span>
-                            <span class="tag">Guardrails</span>
-                        </div>
                     </div>
                 </div>
             </a>
@@ -703,20 +653,6 @@
                     </div>
                 </div>
             </a>
-
-            <!-- Warehouse Fleet Sim -->
-            <a href="projects/warehouse-fleet-sim/replay.html" style="text-decoration: none; color: inherit;">
-                <div class="project-card">
-                    <div class="project-image"><img class="crop-left" src="images/warehouse-fleet-sim.jpg" alt="Grid warehouse map with 20 simulated robots coloured by state, queue lanes beside the four pick stations"></div>
-                    <div class="project-content">
-                        <h3 class="project-title">Warehouse Fleet Sim: Conflict-Free Paths for 20 Robots <span class="pill">In progress</span> <span class="pill">&#9654; Replay demo</span></h3>
-                        <p class="card-context">Personal project &middot; Dec 2026 &middot; AI-assisted</p>
-                        <p class="project-description">A grid simulation of 20 goods-to-person drive units planning with prioritized space-time A*. Replacing v1&rsquo;s station lock with first-in-first-out station queues raised a 2-hour run from 485 to 898 tasks/h, and an independent checker that doesn&rsquo;t import the planner found 0 violations in both runs. Grid simulation, not real robots.</p>
-                        <div class="tech-tags"><span class="tag">Python</span><span class="tag">Multi-robot path planning</span><span class="tag">Space-time A*</span><span class="tag">ROS 2</span></div>
-                    </div>
-                </div>
-            </a>
-
 
         </div>
 

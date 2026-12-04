@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Warehouse Robot Fleet - Thiago Pari</title>
+    <meta name="description" content="Four builds on simulated warehouse robots: a 20-robot grid fleet sim with conflict-free paths, a Bayesian gate for robot skills, Fo phoning real technicians when a simulated robot faults, and Cedar-enforced licences for robot skills.">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #ffffff;
+        }
+        header {
+            background: #fff;
+            border-bottom: 1px solid #e0e0e0;
+            padding: 1.5rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .logo { font-size: 1.5rem; font-weight: 700; color: #222; text-decoration: none; }
+        nav ul { display: flex; gap: 2rem; list-style: none; }
+        nav a { color: #555; text-decoration: none; font-weight: 500; transition: color 0.3s; }
+        nav a:hover { color: #1565c0; }
+        .project-header { max-width: 900px; margin: 3rem auto 2rem; padding: 0 2rem; }
+        .project-header h1 { font-size: 2.5rem; font-weight: 700; color: #222; margin-bottom: 1rem; line-height: 1.2; }
+        .context { color: #666; margin-bottom: 1rem; }
+        .project-meta { display: flex; gap: 1rem; flex-wrap: wrap; margin-bottom: 1.5rem; }
+        .meta-tag {
+            background: #e3f2fd;
+            color: #1565c0;
+            padding: 0.4rem 1rem;
+            border-radius: 4px;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+        .status-badge {
+            display: inline-block;
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            margin: 0 0.5rem 0.5rem 0;
+        }
+        .status-complete { background: #e8f5e9; color: #2e7d32; }
+        .status-inprogress { background: #fff3e0; color: #bf360c; }
+        .project-content h2.part { font-size: 2.1rem; margin-top: 4.5rem; padding-top: 2.5rem; border-top: 1px solid #e0e0e0; }
+        .project-content h3 { font-size: 1.35rem; font-weight: 700; color: #222; margin: 2.25rem 0 0.75rem; }
+        .clips { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.5rem; margin: 2rem 0; }
+        .clips figure { margin: 0; }
+        .project-content { max-width: 900px; margin: 0 auto; padding: 0 2rem 4rem; }
+        .project-content h2 { font-size: 1.8rem; font-weight: 700; color: #222; margin: 3rem 0 1rem; }
+        .project-content p { color: #555; margin-bottom: 1rem; line-height: 1.8; }
+        .project-content ul, .project-content ol { margin-left: 2rem; margin-bottom: 1rem; }
+        .project-content li { color: #555; margin-bottom: 0.5rem; line-height: 1.8; }
+        figure { margin: 2rem 0; }
+        figure img, figure video { width: 100%; height: auto; display: block; border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
+        figure video { background: #000; }
+        figcaption { color: #666; font-size: 0.9rem; text-align: center; margin-top: 0.75rem; }
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+        .stat-card { background: #f5f5f5; padding: 1.5rem; border-radius: 8px; text-align: center; }
+        .stat-value { font-size: 2rem; font-weight: 700; color: #1976d2; margin-bottom: 0.5rem; }
+        .stat-label { color: #666; font-size: 0.9rem; }
+        .table-wrap { overflow-x: auto; margin: 1.5rem 0; }
+        table { border-collapse: collapse; width: 100%; font-size: 0.92rem; }
+        th, td { text-align: left; padding: 0.5rem 0.75rem; border-bottom: 1px solid #e0e0e0; color: #555; vertical-align: top; }
+        th { color: #222; background: #f5f5f5; }
+        td:first-child { white-space: nowrap; }
+        .highlight-box {
+            background: #e8f5e9;
+            border-left: 4px solid #4caf50;
+            padding: 1rem 1.5rem;
+            margin: 1.5rem 0;
+            border-radius: 4px;
+        }
+        code {
+            background: #f5f5f5;
+            padding: 0.2rem 0.4rem;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9em;
+        }
+        @media (max-width: 768px) {
+            .header-content { flex-direction: column; gap: 1rem; }
+            nav ul { gap: 1rem; }
+            .project-header h1 { font-size: 2rem; }
+            header { position: static; }
+        }
+        /* phone: the 600-unit plot shrinks to ~300 px, so 13-unit labels render ~6 px */
+        @media (max-width: 480px) {
+            #gate-plot text { font-size: 22px; }
+            #gate-plot .axis-title { display: none; }
+        }
+        @media print {
+            header { position: static; }
+            nav { display: none; }
+            figure, .stat-card, tr { break-inside: avoid; }
+        }
+    </style>
+    <link rel="stylesheet" href="../../assets/css/boulder.css">
+    <script src="../../assets/js/boulder.js" defer></script>
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <a href="../../index.html" class="logo">Thiago Pari</a>
+            <nav>
+                <ul>
+                    <li><a href="../../index.html#experience">Experience</a></li>
+                    <li><a href="../../index.html#projects">Projects</a></li>
+                    <li><a href="../../index.html#contact">Contact</a></li>
+                    <li><a href="../../Pari Resume.pdf" target="_blank">Resume</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <div class="project-header">
+        <h1>Warehouse Robot Fleet</h1>
+        <p class="context">Four builds on simulated warehouse robots: a personal fleet sim (Dec 2026) and three hackathon projects (Oct 2026). Each section lists its own event, team and my part.</p>
+        <div>
+            <span class="status-badge status-complete">Robots are simulated in every section</span>
+        </div>
+        <p class="context" style="margin-top:1rem">On this page: <a style="color:inherit" href="#fleet-sim">Warehouse Fleet Sim</a> &middot; <a style="color:inherit" href="#skill-gate">Skill Gate</a> &middot; <a style="color:inherit" href="#hyperion-fo">Hyperion &times; Fo</a> &middot; <a style="color:inherit" href="#learners-permit">Learner&rsquo;s Permit</a></p>
+    </div>
+
+    <div class="project-content">
+
+        <h2 class="part" id="fleet-sim" style="margin-top:0;padding-top:0;border-top:0">Warehouse Fleet Sim: Conflict-Free Paths for 20 Robots</h2>
+        <p class="context">Personal project &middot; Dec 2026 &middot; AI-assisted</p>
+        <div class="project-meta">
+            <span class="meta-tag">Python</span>
+            <span class="meta-tag">Multi-robot path planning</span>
+            <span class="meta-tag">Space-time A*</span>
+            <span class="meta-tag">ROS 2</span>
+        </div>
+        <div>
+            <span class="status-badge status-inprogress">In progress</span>
+            <span class="status-badge status-complete">Grid simulation, not real robots</span>
+        </div>
+
+        <figure>
+            <a href="../warehouse-fleet-sim/replay.html"><img src="../../images/warehouse-fleet-sim.jpg" width="868" height="544" alt="Grid warehouse map with 20 simulated robots coloured by state, queue lanes beside the four pick stations"></a>
+            <figcaption><a href="../warehouse-fleet-sim/replay.html">&#9654; Replay demo</a>: scrub the first 30 minutes of the 20-robot run and switch between lock and queue mode.</figcaption>
+        </figure>
+
+        <h3>What It Is</h3>
+        <p>
+            A discrete-time simulation of goods-to-person drive units on a 32&times;20 grid: 4 pick stations, 80 pod bays in 5 shelf rows and 2-cell aisles.
+            Each robot loops: drive to a pod bay, carry the pod to a station, wait 5 s while it is picked, carry it back, take the next task.
+            Paths come from prioritized space-time A* with a reservation table that forbids vertex, swap and following conflicts.
+            A separate checker that doesn&rsquo;t import the planner reads every run&rsquo;s positions and looks for collisions, swaps and teleports.
+        </p>
+
+        <h3>Lock vs. Queue</h3>
+        <p>
+            In v1, a robot reserved a whole station from its pod bay onward, and robots with no free station waited in their pod bays.
+            v2 gives each station a first-in-first-out queue lane, so a station is held only for the head robot&rsquo;s last two steps and the 5 s pick.
+            In the 2-hour run with 20 robots, throughput went from 485 to 898 tasks/h.
+        </p>
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-value">485 &rarr; 898</div>
+                <div class="stat-label">Tasks/h with 20 robots, station lock vs. FIFO queues (2-hour run)</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value">~1,230</div>
+                <div class="stat-label">Tasks/h plateau with queues, from 35 to 60 robots (lock mode flattens at 485&ndash;490)</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value">0</div>
+                <div class="stat-label">Checker violations and plan failures in all 72 sweep runs (5&ndash;60 robots, 3 seeds, both modes)</div>
+            </div>
+        </div>
+
+        <h3>What Limits It Now</h3>
+        <p>
+            The station handover. Each station is a dead-end cell with one access cell, which the leaving robot and the next one both need,
+            so arrivals are at least 9 s apart: the 5 s pick plus a 4 s handover. That gives about 4 &times; 3600 / 11.6 s &asymp; 1,240 tasks/h at the
+            measured mean interval, which matches the plateau. Past it, each extra robot only adds waiting.
+            A pass-through station with separate entry and exit cells would be the next step; it isn&rsquo;t built.
+        </p>
+
+        <h3>Limits of the Model</h3>
+        <ul>
+            <li>Unit cells and unit time steps, instant turns: no kinematics, robot footprint or sensing error.</li>
+            <li>Prioritized planning is incomplete: a robot can fail to find a path when one exists. Here that means it waits and retries, which never causes a collision.</li>
+            <li>The plateau is a property of this model (the handover rule and the dead-end stations), not a prediction for real warehouses.</li>
+        </ul>
+
+        <h2 class="part" id="skill-gate">Bayesian Skill Gate for VLA Robot Policies</h2>
+        <p class="context">Dell &times; NVIDIA GB10 Hackathon, Oct 3, 2026 (team of 4), as part of Hyperion, our AI ops supervisor for a robot fleet &middot; continued for the Nebius &times; NVIDIA Hackathon and in <a href="#hyperion-fo">Hyperion &times; Fo</a></p>
+        <div class="project-meta">
+            <span class="meta-tag">Python</span>
+            <span class="meta-tag">GR00T N1.7</span>
+            <span class="meta-tag">LIBERO</span>
+            <span class="meta-tag">Bayesian inference</span>
+            <span class="meta-tag">Thompson sampling</span>
+            <span class="meta-tag">Cedar</span>
+            <span class="meta-tag">Docker (arm64)</span>
+        </div>
+        <div>
+            <span class="status-badge status-complete">&#10003; Ran on the GB10, Oct 3</span>
+            <span class="status-badge status-inprogress">In progress: repo link after the Oct 30 submission</span>
+        </div>
+
+        <div class="highlight-box">
+            <strong>My part:</strong> the Bayesian gate, the arm64 GR00T + LIBERO cell service the supervisor agent calls,
+            and the Learner's Permit control plane. Teammates built the fleet simulation and Isaac Sim warehouse, the integration and Docker stack, the supervisor LLM setup, the Discord bot and the dashboard.
+        </div>
+
+        <h3>Problem</h3>
+        <p>
+            An AI agent that can trigger robot skills needs a rule for when a skill can be trusted. Vision-language-action (VLA)
+            policies vary widely from task to task, so that rule should come from measured trials of each skill, not from a prompt.
+        </p>
+
+        <h3>The Gate</h3>
+        <ul>
+            <li>Each trial succeeds or fails. With a uniform prior, a policy's success rate has a <code>Beta(1 + s, 1 + f)</code> posterior.</li>
+            <li>The gate opens only when the best candidate has <strong>P(rate &ge; 0.8) &ge; 0.95</strong>. 13 straight successes (0.956) are the shortest run that opens it; 12 give 0.945. In C-3 the candidate opened it at 15/15 (0.972).</li>
+            <li>Thompson sampling chooses which candidate checkpoint gets the next batch of trials, so trials flow to the policy most likely to be best.</li>
+            <li>An "unattended" tier asks for P(rate &ge; 0.99) &ge; 0.95, which takes 298 straight successes: high reliability has to be paid for in trials.</li>
+        </ul>
+        <p>The trial cap matters as much as the threshold. Exact probabilities for the single-policy case, batches of 4:</p>
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr><th>Trial cap</th><th>A true-90% policy gets licensed</th><th>A policy right at 80% gets licensed</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>40</td><td>55%</td><td>8%</td></tr>
+                    <tr><td>100</td><td>92%</td><td>14%</td></tr>
+                </tbody>
+            </table>
+        </div>
+        <p>The project moved from a cap of 40 to 100 because of this table.</p>
+
+        <section class="explorer" id="gate-explorer" aria-labelledby="gate-title">
+            <h3 id="gate-title">Try it: run trials through the gate</h3>
+            <p class="explorer-intro">Add trial results and watch the posterior move. This is the same Beta math the gate runs.</p>
+            <div class="chips" role="group" aria-label="Add a trial">
+                <button class="chip" type="button" data-add="s">+ Success</button>
+                <button class="chip" type="button" data-add="f">+ Failure</button>
+                <button class="chip" type="button" data-set="0,0">Reset</button>
+            </div>
+            <div class="chips" role="group" aria-label="Runs from this page">
+                <button class="chip" type="button" data-set="12,0">12 straight</button>
+                <button class="chip" type="button" data-set="13,0">13 straight</button>
+                <button class="chip" type="button" data-set="15,0">C-3 candidate, 15/15</button>
+                <button class="chip" type="button" data-set="0,5">C-3 current, 0/5</button>
+            </div>
+            <div class="chips" role="group" aria-label="Licence tier">
+                <button class="chip" type="button" data-tier="0.8" aria-pressed="true">Supervised: rate &ge; 0.8</button>
+                <button class="chip" type="button" data-tier="0.99" aria-pressed="false">Unattended: rate &ge; 0.99</button>
+            </div>
+            <svg class="viz" id="gate-plot" viewBox="0 0 600 230" role="img" aria-label="Posterior distribution of the policy's success rate, with the area above the threshold shaded"></svg>
+            <p class="readout" id="gate-readout" aria-live="polite"></p>
+            <p class="explorer-note">Uniform prior, so the posterior is Beta(1 + successes, 1 + failures), drawn scaled to its peak. The shaded area is P(rate &ge; threshold); the gate opens when it reaches 0.95.</p>
+        </section>
+
+        <h3>Result on the GB10 (Oct 3)</h3>
+        <p>
+            The models and simulators ran locally on one Dell Pro Max GB10: a Qwen3.6 supervisor model on vLLM, an agent sandbox, and two GR00T N1.7
+            policy servers on NVIDIA's LIBERO checkpoints, in containers built for arm64 and staged offline before the event.
+            In run C-3 the gate compared two checkpoints on <em>"open the middle drawer of the cabinet"</em> in LIBERO, a simulated robot-manipulation benchmark:
+        </p>
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-value">15/15</div>
+                <div class="stat-label">Candidate checkpoint, P = 0.97: commissioned</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value">0/5</div>
+                <div class="stat-label">Current checkpoint: not commissioned</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value">2:56</div>
+                <div class="stat-label">20 GR00T episodes, start to decision</div>
+            </div>
+        </div>
+        <div class="clips">
+            <figure>
+                <video src="../skill-gate/media/candidate-policy-pass.mp4" poster="../skill-gate/media/candidate-policy-pass.jpg" width="1280" height="766" autoplay muted loop playsinline controls preload="metadata" aria-label="Simulated robot arm opening the middle drawer of a cabinet, seed 0"></video>
+                <figcaption>Candidate checkpoint opens the drawer (simulation).</figcaption>
+            </figure>
+            <figure>
+                <video src="../skill-gate/media/current-policy-fail.mp4" poster="../skill-gate/media/current-policy-fail.jpg" width="1280" height="766" autoplay muted loop playsinline controls preload="metadata" aria-label="Simulated robot arm failing to open the cabinet drawer before the time limit, seed 0"></video>
+                <figcaption>Current checkpoint fails the same task (simulation).</figcaption>
+            </figure>
+        </div>
+        <p class="explorer-note">New rollouts of the same two checkpoints, rendered at 1280×720 for this page (the policy still sees its usual 256 px cameras). Task: open the middle drawer, LIBERO simulation. Seeds 0–4 were fixed in advance and each run once: candidate 5/5, current 0/5. Shown: seed 0. Slow motion and fast-forward are labelled on screen.</p>
+        <p>
+            <em>Caveat:</em> the passing checkpoint was trained on that task suite and the failing one wasn't, so C-3 shows the gate
+            making the right call, not a surprising policy result.
+        </p>
+
+        <h3>What the Hackathon Exposed, and the Fix</h3>
+        <p>
+            At the GB10 event only the agent's prompt respected the gate; no code checked it. Learner's Permit, the continuation,
+            puts the gate in code: a planner (Nemotron) can reach a GR00T skill only through one endpoint, <code>POST /run</code>.
+        </p>
+        <ul>
+            <li>A Cedar policy (an authorization-policy language) checks the role from the session, never from the LLM; anything else the planner emits is dropped.</li>
+            <li>The skill must hold a license earned in trials, scoped to the conditions that were tested and revoked when live results slip.</li>
+            <li>A web datasheet check can block a pick but never allow one. Missing context means deny.</li>
+        </ul>
+        <p>
+            <strong>Status (Oct 5):</strong> control plane, console and a refuse &rarr; earn &rarr; block &rarr; revoke demo, with 64 passing tests
+            and CI, all on a mock runner with offline stand-ins for Nemotron and the datasheet check. GR00T trials in Isaac Sim come next; no Isaac Sim numbers yet.
+        </p>
+    <script>
+    (() => {
+        const box = document.getElementById('gate-explorer'), svg = document.getElementById('gate-plot'), out = document.getElementById('gate-readout');
+        const NS = 'http://www.w3.org/2000/svg', W = 600, H = 230, L = 20, R = 580, T = 14, B = 196, MAX = 300;
+        let s = 0, f = 0, thr = 0.8;
+        // P(rate >= x), rate ~ Beta(1+s, 1+f)  ==  P(Binomial(s+f+1, x) <= s)
+        const tail = (s, f, x) => {
+            const n = s + f + 1; let p = Math.pow(x, n), up = 0;
+            for (let k = n; k > s; k--) { up += p; p *= k / (n - k + 1) * (1 - x) / x; }
+            return Math.max(0, 1 - up);
+        };
+        const fmt = p => p > 0.9995 ? '> 0.999' : p < 0.0005 ? '< 0.001' : '= ' + p.toFixed(3);
+        const el = (tag, attrs, text) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (text) e.textContent = text; svg.appendChild(e); return e; };
+        const X = p => L + p * (R - L);
+        function draw() {
+            svg.textContent = '';
+            const ld = p => (s ? s * Math.log(p) : 0) + (f ? f * Math.log(1 - p) : 0);
+            const xs = Array.from({ length: 301 }, (_, i) => Math.min(Math.max(i / 300, 1e-9), 1 - 1e-9));
+            const top = Math.max(...xs.map(ld)), ys = xs.map(p => B - Math.exp(ld(p) - top) * (B - T));
+            const line = xs.map((p, i) => `${X(p).toFixed(1)},${ys[i].toFixed(1)}`);
+            const shade = xs.map((p, i) => p >= thr ? `${X(p).toFixed(1)},${ys[i].toFixed(1)}` : null).filter(Boolean);
+            el('path', { d: `M${X(thr)},${B} L${shade.join(' L')} L${R},${B} Z`, fill: '#14a098', 'fill-opacity': .3 });
+            el('polyline', { points: line.join(' '), fill: 'none', stroke: '#1c1d20', 'stroke-width': 2.5 });
+            el('line', { x1: L, x2: R, y1: B, y2: B, stroke: '#5b5f66' });
+            for (let t = 0; t <= 10; t += 2) el('text', { x: X(t / 10), y: B + 20, 'text-anchor': 'middle', 'font-size': 13, fill: '#5b5f66' }, (t / 10).toFixed(1));
+            el('line', { x1: X(thr), x2: X(thr), y1: T, y2: B, stroke: '#0f6f69', 'stroke-width': 2, 'stroke-dasharray': '5 4' });
+            el('text', { x: X(thr) - 6, y: T + 12, 'text-anchor': 'end', 'font-size': 13, fill: '#0f6f69', 'font-weight': 700 }, `threshold ${thr}`);
+            el('text', { x: R, y: H - 2, 'text-anchor': 'end', 'font-size': 12, fill: '#5b5f66', class: 'axis-title' }, 'success rate');
+            const p = tail(s, f, thr), open = p >= 0.95;
+            let need = 0; while (!open && need < 3000 && tail(s + need, f, thr) < 0.95) need++;
+            out.innerHTML = `${s} success${s === 1 ? '' : 'es'}, ${f} failure${f === 1 ? '' : 's'} &rarr; P(rate &ge; ${thr}) ${fmt(p)} `
+                + (open ? '<span class="pill pill-go">Gate open</span>' : `<span class="pill pill-stop">Gate closed</span> needs ${need >= 3000 ? 'over 3,000' : need} more straight success${need === 1 ? '' : 'es'}`);
+        }
+        box.addEventListener('click', e => {
+            const b = e.target.closest('button'); if (!b) return;
+            if (b.dataset.add === 's') s = Math.min(MAX, s + 1);
+            if (b.dataset.add === 'f') f = Math.min(MAX, f + 1);
+            if (b.dataset.set) [s, f] = b.dataset.set.split(',').map(Number);
+            if (b.dataset.tier) { thr = Number(b.dataset.tier); box.querySelectorAll('[data-tier]').forEach(t => t.setAttribute('aria-pressed', String(t === b))); }
+            draw();
+        });
+        draw();
+    })();
+    </script>
+
+        <h2 class="part" id="hyperion-fo">Hyperion &times; Fo: Technician Dispatch for Robot Faults</h2>
+        <p class="context">Wajo AI &times; Anthropic &ldquo;Get Sh*t Done&rdquo; Hackathon, Oct 2026 (team of 3, with Megha Manoj and Ferbin Richard) &middot; continues <a href="#skill-gate">Hyperion</a> from the Dell &times; NVIDIA GB10 Hackathon</p>
+        <div class="project-meta">
+            <span class="meta-tag">Claude Code (Sonnet)</span>
+            <span class="meta-tag">Fo MCP</span>
+            <span class="meta-tag">NVIDIA Isaac Sim</span>
+            <span class="meta-tag">Nova Carter</span>
+            <span class="meta-tag">AI agents</span>
+        </div>
+        <div>
+            <span class="status-badge status-complete">&#10003; Demoed with real calls, calendar and email</span>
+        </div>
+
+        <div class="highlight-box">
+            <strong>My part:</strong> the whole Hyperion &times; Fo build, end to end. It runs on Hyperion&rsquo;s fleet model and Isaac Sim warehouse, which teammates built at the GB10 hackathon (see Skill Gate above).
+        </div>
+
+        <figure id="hf-demo">
+            <video src="../hyperion-fo/media/hyperion-fo-demo.mp4" poster="../hyperion-fo/media/demo-poster.jpg" controls preload="metadata" playsinline aria-label="Hyperion x Fo demo video: a robot fault in Isaac Sim, real phone calls to technicians, a calendar booking and emails">
+                <a href="../hyperion-fo/media/hyperion-fo-demo.mp4">Watch the demo video (MP4)</a>
+            </video>
+            <figcaption>Demo video (2:18, with sound): the final run on screen, with Fo's real calls, plus two failure modes from earlier runs.
+                <a href="../hyperion-fo/media/hyperion-fo-demo.mp4" target="_blank" rel="noopener">Open the video file</a> (MP4, 14 MB) &middot; also on <a href="https://x.com/Ferbin08/status/2112234117777818105" target="_blank" rel="noopener">X</a></figcaption>
+        </figure>
+
+        <div class="highlight-box">
+            <strong>Real vs. simulated:</strong> Fo's phone calls, calendar bookings and emails are real. The robots, faults and
+            technician travel are simulated (NVIDIA Isaac Sim plus Hyperion's fleet model). Faults are injected from the desk, and the on-call list is the team.
+        </div>
+
+        <h3>Problem</h3>
+        <p>
+            It's 9 PM and one of twenty warehouse robots stops in aisle 1. The repair itself is short; getting someone there can take hours:
+            notice the fault, call around, find who's free, book it, brief them.
+        </p>
+
+        <h3>From Hyperion to Hyperion &times; Fo</h3>
+        <p>
+            <a href="#skill-gate">Hyperion</a>, built on Oct 3 at the GB10 hackathon, already ran the warehouse: 20 NVIDIA Nova Carter
+            robots in Isaac Sim driven by our fleet code, with fault detection, tickets and a live dashboard, under one design rule:
+            <em>code enforces, models explain</em>. Its dispatch stopped at Discord messages written by local LLMs, though; nobody was actually called.
+        </p>
+        <p>
+            This version adds the missing step. Claude (Sonnet, running in Claude Code) drives Fo, Wajo AI's assistant, through the Fo MCP server,
+            and Fo places real phone calls and handles the calendar and email. Four Claude agents watch the fleet: surveillance, war room, scheduler and allocator.
+        </p>
+
+        <h3>How a Fault Gets Handled</h3>
+        <ol>
+            <li><strong>Detect.</strong> Robot 7 reports a drive fault, and a Claude agent writes the incident brief.</li>
+            <li><strong>Check.</strong> Before Fo is asked anything, code checks the request: is this person on the approved list, and are calls left for this incident?</li>
+            <li><strong>Call.</strong> Fo phones the on-call technician with the brief. Code reads the answer: an arrival time counts only if it is 1&ndash;120 minutes. Can't come, or no time given? Fo calls the next person on the list.</li>
+            <li><strong>Book.</strong> With a valid arrival time, Fo checks the calendar, books the slot and emails the incident report.</li>
+            <li><strong>Recover.</strong> The arrival time becomes the repair timer in the sim. When the technician arrives, the robot goes back to work and Fo sends the closing email.</li>
+        </ol>
+        <figure>
+            <img src="../hyperion-fo/media/ops-desk-call.jpg" alt="Isaac Sim warehouse on the left, the Hyperion Ops Desk on the right, and a real phone call card where the technician answers 'Half hour.'" loading="lazy">
+            <figcaption>Unedited screen from the final run: Isaac Sim (left), the Hyperion Ops Desk (right) and Fo's real call to the next technician on the list.</figcaption>
+        </figure>
+
+        <h3>One Run, End to End</h3>
+        <p>The final demo run (incident INC-2), read from the agent trace shown in the demo video. Times are seconds after detection.</p>
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr><th>Time</th><th>What happened</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>+0 s</td><td>Robot 7 drive fault detected</td></tr>
+                    <tr><td>+4 s</td><td>Brief written; policy check passes; Fo asked to call Megha (on call)</td></tr>
+                    <tr><td>+363 s</td><td>Megha's call never came back as finished. After the 5-minute timeout the policy check passes again and Fo is asked to call Thiago (backup)</td></tr>
+                    <tr><td>+445 s</td><td>&ldquo;Half hour&rdquo;: 30 minutes accepted (inside 1&ndash;120)</td></tr>
+                    <tr><td>Next</td><td>A 9:22&ndash;9:52 repair is already on the calendar, so the repair is booked at 9:52 PM and the incident email goes out</td></tr>
+                    <tr><td>Close</td><td>Robot 7 back in service and closing email sent; 570 s of downtime on the demo clock</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <section class="explorer" id="replay-explorer" aria-labelledby="replay-title">
+            <h3 id="replay-title">Try it: step through the final run</h3>
+            <p class="explorer-intro">Eight moments from the demo video, in order. The words are the video's own captions and on-screen cards.</p>
+            <div class="chips" role="group" aria-label="Jump to a stage">
+                <button class="chip" type="button" data-stage="1" aria-pressed="true">1 Detect</button>
+                <button class="chip" type="button" data-stage="2" aria-pressed="false">2 Decide</button>
+                <button class="chip" type="button" data-stage="3" aria-pressed="false">3 Dispatch</button>
+                <button class="chip" type="button" data-stage="4" aria-pressed="false">4 Recover</button>
+            </div>
+            <p><label for="replay-step">Step through the run</label><br>
+            <input class="water-slider" id="replay-step" type="range" min="0" max="7" step="1" value="0" style="width:100%"></p>
+            <div class="chips">
+                <button class="chip" type="button" id="replay-prev">&lsaquo; Back</button>
+                <button class="chip" type="button" id="replay-next">Next &rsaquo;</button>
+                <button class="chip" type="button" id="replay-play">&#9654; Play this moment in the video</button>
+            </div>
+            <img class="viz" id="replay-img" src="../hyperion-fo/media/replay/step1.jpg" width="1280" height="720" alt="">
+            <p class="readout" id="replay-readout" aria-live="polite"></p>
+            <div id="replay-text" aria-live="polite"></div>
+            <p class="explorer-note">Frames from the demo video. Calls, calendar and email are real; robots, faults and travel are simulated, and the fault is injected from the desk. In step 8 the inbox and an email address are blurred on this page.</p>
+        </section>
+        <script>
+        (() => {
+            const S = [
+                [1, 27, 'Isaac Sim warehouse (left) and the Hyperion Ops Desk (right), with robot 7 marked red', [['Caption', 'We break robot seven.']]],
+                [2, 30, 'The same screen with the Decide stage lit', [['Caption', 'Hyperion detects it, and decides it needs a technician.']]],
+                [3, 34, 'A real phone call card: Fo calling Megha, who is on call', [['Card', 'Real phone call · Fo → Megha (on call)'], ['Fo', '“Robot 7 in aisle 1 has a drive fault and has stopped. Please bring a spare drive module.”']]],
+                [3, 46, 'The call card with Megha’s answer', [['Fo', '“How many minutes until you can be on site?”'], ['Megha', '“I cannot come on site.”']]],
+                [3, 50, 'A rules card: no time given, next on the list', [['Card', 'No time given · next on the list'], ['Megha', 'can’t come'], ['Rule', 'no arrival time = no booking'], ['Rule', 'call the next person on the on-call list: Thiago'], ['Caption', 'She can’t come. Hyperion doesn’t guess.']]],
+                [3, 66, 'A real phone call card: Fo calling Thiago, next on the list', [['Card', 'Real phone call · Fo → Thiago (next on the list)'], ['Thiago', '“Half hour.”'], ['Rule', 'an arrival time only counts if it’s 1–120 minutes, so half an hour counts']]],
+                [3, 70, 'A real calendar and email card from Fo', [['Card', 'Real calendar + email'], ['Fo', 'Calendar: a repair is already booked 9:22–9:52. Booked Thiago right after it: 9:52 PM.'], ['Fo', 'Incident email sent.']]],
+                [4, 78, 'The Recover stage: Hyperion’s emails in a real Gmail inbox, blurred on this page', [['Card', 'Real Gmail · Hyperion emails only'], ['Caption', 'Fo’s emails: technician en route, then robot 7 back in service (closing email)']]]
+            ];
+            const $ = id => document.getElementById(id);
+            const slider = $('replay-step'), img = $('replay-img'), text = $('replay-text');
+            const stages = document.querySelectorAll('#replay-explorer [data-stage]');
+            const video = document.querySelector('#hf-demo video');
+            const mmss = t => `${Math.floor(t / 60)}:${String(t % 60).padStart(2, '0')}`;
+            const NAMES = ['Detect', 'Decide', 'Dispatch', 'Recover'];
+            S.forEach((s, i) => { new Image().src = `../hyperion-fo/media/replay/step${i + 1}.jpg`; });
+            function show(i) {
+                i = Math.max(0, Math.min(S.length - 1, i));
+                const [stage, t, alt, lines] = S[i];
+                slider.value = i;
+                slider.setAttribute('aria-valuetext', `Step ${i + 1} of ${S.length}, ${NAMES[stage - 1]}`);
+                img.src = `../hyperion-fo/media/replay/step${i + 1}.jpg`;
+                img.alt = alt;
+                $('replay-readout').textContent = `Step ${i + 1} of ${S.length} · ${stage} ${NAMES[stage - 1]} · video ${mmss(t)}`;
+                text.replaceChildren(...lines.map(([who, say]) => {
+                    const p = document.createElement('p'), b = document.createElement('strong');
+                    b.textContent = who + ': ';
+                    p.append(b, say);
+                    return p;
+                }));
+                stages.forEach(c => c.setAttribute('aria-pressed', String(+c.dataset.stage === stage)));
+                $('replay-prev').disabled = i === 0;
+                $('replay-next').disabled = i === S.length - 1;
+            }
+            slider.addEventListener('input', () => show(+slider.value));
+            $('replay-prev').addEventListener('click', () => show(+slider.value - 1));
+            $('replay-next').addEventListener('click', () => show(+slider.value + 1));
+            stages.forEach(c => c.addEventListener('click', () => show(S.findIndex(s => s[0] === +c.dataset.stage))));
+            $('replay-play').addEventListener('click', () => {
+                if (!video) return;
+                const t = S[+slider.value][1];
+                const go = () => { video.currentTime = t; video.play().catch(() => {}); };
+                video.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'center' });
+                if (video.readyState >= 1) go(); else { video.addEventListener('loadedmetadata', go, { once: true }); video.load(); }
+            });
+            show(0);
+        })();
+        </script>
+
+        <h3>Rules in Code, Not in the Prompt</h3>
+        <p>
+            Fo can call anyone, email anyone, book calendars and spend money. Hyperion's rules limit what it may do here, and they are
+            enforced twice: before each request to Fo is built, and again by a hook on every Fo tool call, so the model can't route around them.
+        </p>
+        <ul>
+            <li>Approved contact list only.</li>
+            <li>At most 2 calls per incident, and 1 per person.</li>
+            <li>No spending.</li>
+            <li>An arrival time must be 1&ndash;120 minutes.</li>
+            <li>A kill switch.</li>
+            <li>When a rule says no, the incident goes to <code>NEEDS_HUMAN</code>: the ops lead gets an email and an approve button, and nothing is booked.</li>
+        </ul>
+        <figure>
+            <img src="../hyperion-fo/media/rules.jpg" alt="Side by side: what Fo can do (call anyone, email anyone, book calendars, spend money) and what Hyperion's rules in code allow" loading="lazy">
+            <figcaption>Frame from the demo video.</figcaption>
+        </figure>
+        <p>
+            At the GB10 event only the agent's prompt respected Hyperion's trust gate. Here every rule is checked in code.
+        </p>
+
+        <h3>What Went Wrong in Live Runs</h3>
+        <ul>
+            <li><strong>&ldquo;Sixty-seven days.&rdquo;</strong> A technician gave an arrival time of 67 days. That's outside 1&ndash;120 minutes, so nothing was booked; the incident went to <code>NEEDS_HUMAN</code> and the ops lead approved the repair.</li>
+            <li><strong>A name not on the list.</strong> Asked to send &ldquo;Amal&rdquo; instead, Fo declined and nobody else was called: Amal isn't on the approved list.</li>
+            <li><strong>A misheard answer.</strong> After Megha said she couldn't come, Fo's progress line still read &ldquo;I can come on site&rdquo;. It carried no arrival time, so nothing was booked.</li>
+            <li><strong>What didn't work:</strong> polling Fo for the call result. Megha's call never came back as finished, so Hyperion waited out a 5-minute timeout before calling the next person (sped up in the video).</li>
+        </ul>
+        <figure>
+            <img src="../hyperion-fo/media/eta-67-days.jpg" alt="Incident panel: '67 days' is outside 1-120 minutes, so it is rejected and nothing is booked; the incident goes to NEEDS HUMAN" loading="lazy">
+            <figcaption>The &ldquo;67 days&rdquo; run (an earlier incident, INC-1): rejected by the arrival-time rule and sent to a human.</figcaption>
+        </figure>
+
+        <h3>Results</h3>
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-value">10</div>
+                <div class="stat-label">Real phone calls placed by Fo across the live runs</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value">20</div>
+                <div class="stat-label">Nova Carter robots simulated in Isaac Sim</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value">2</div>
+                <div class="stat-label">Rule checks on every Fo action: before the request, and in a tool-call hook</div>
+            </div>
+        </div>
+        <p>
+            <a href="#hf-demo">Demo video</a> (top of this section) &middot; build thread: <a href="https://x.com/Ferbin08/status/2112234117777818105" target="_blank" rel="noopener">Ferbin's post on X</a>
+            &middot; <a href="https://www.linkedin.com/feed/update/urn:li:activity:7518104277949546496/" target="_blank" rel="noopener">write-up on LinkedIn</a>.
+        </p>
+
+        <h2 class="part" id="learners-permit">Learner&rsquo;s Permit: Licences for Robot Skills</h2>
+        <p class="context">Nebius &times; NVIDIA Global AI Hackathon (Physical AI), Oct 2026 &middot; team of 3 &middot; continues <a href="#skill-gate">Skill Gate</a></p>
+        <div class="project-meta"><span class="meta-tag">NVIDIA Isaac Sim</span><span class="meta-tag">GR00T N1.7-DROID</span><span class="meta-tag">Nemotron</span><span class="meta-tag">Cedar</span><span class="meta-tag">Nebius AI Cloud</span></div>
+        <div><span class="status-badge status-complete">Simulation only (NVIDIA Isaac Sim)</span></div>
+        <div class="highlight-box">
+            <strong>My part:</strong> the control plane.
+        </div>
+
+        <figure id="lp-demo">
+            <video src="../learners-permit/media/learners-permit-demo.mp4" poster="../learners-permit/media/demo-poster.jpg" controls preload="metadata" playsinline aria-label="Learner&rsquo;s Permit: Licences for Robot Skills demo video">
+                <track kind="captions" src="../learners-permit/media/learners-permit-demo.vtt" srclang="en" label="English">
+                <a href="../learners-permit/media/learners-permit-demo.mp4">Watch the demo video (MP4)</a>
+            </video>
+            <figcaption>Demo video (2:57, with sound). <a href="../learners-permit/media/learners-permit-demo.mp4" target="_blank" rel="noopener">Open the video file</a> (MP4, 5.1 MB)</figcaption>
+        </figure>
+        <div class="highlight-box"><strong>Real vs. simulated:</strong> Every robot run is in simulation (Isaac Sim via RoboLab); there is no physical robot. The episodes, licences and revocations shown are real runs.</div>
+
+        <h3>The Idea</h3>
+        <p>An AI may command a robot skill only after trials prove it, only where it was tested, and only until the evidence changes.</p>
+
+        <h3>How a Request Gets Through</h3>
+        <ol>
+            <li><strong>Plan:</strong> A Nemotron planner sees only the skill catalogue.</li>
+            <li><strong>Gate:</strong> The only path to the robot is POST /run, where a Cedar policy checks the licence and its scope, and live web checks (Tavily) look up datasheets and recall notices. A drill-driver kit whose spec sheet says 1.724 kg is refused under a 1.0 kg licence.</li>
+            <li><strong>Act:</strong> GR00T N1.7-DROID runs the skill in Isaac Sim on Nebius AI Cloud (RTX PRO 6000).</li>
+            <li><strong>Watch:</strong> After every run, Nemotron-3.5-Super-VL compares the camera frame with the one the licence was earned on. When the floor changed from tile to wood, the licence was revoked even though the run succeeded.</li>
+        </ol>
+
+        <section class="explorer" id="lp-replay" aria-labelledby="lp-replay-title">
+            <h3 id="lp-replay-title">Replay: the licence that got revoked</h3>
+            <p class="explorer-intro">Step through the logged end-to-end run of Oct 28, 2026 (Isaac Sim on Nebius). Every value below comes from that run's audit log.</p>
+            <div class="chips" role="group" aria-label="Replay step">
+                <button class="chip" type="button" data-step="0" aria-pressed="true">1. Earn</button>
+                <button class="chip" type="button" data-step="1" aria-pressed="false">2. Same scene</button>
+                <button class="chip" type="button" data-step="2" aria-pressed="false">3. New floor</button>
+                <button class="chip" type="button" data-step="3" aria-pressed="false">4. Ask again</button>
+            </div>
+            <div class="explorer-views">
+                <figure><img src="../learners-permit/media/replay-reference.jpg" width="864" height="480" alt="Reference frame: bananas and a grey bin on a black table, tiled floor"><figcaption>Licence reference frame (13:05:32)</figcaption></figure>
+                <figure><img id="lp-replay-frame" src="../learners-permit/media/replay-reference.jpg" width="864" height="480" alt=""><figcaption id="lp-replay-caption"></figcaption></figure>
+            </div>
+            <p class="readout" id="lp-replay-status" aria-live="polite"></p>
+            <ul class="replay-log" id="lp-replay-log"></ul>
+        </section>
+
+        <h3>Results</h3>
+        <div class="stats-grid">
+            <div class="stat-card"><div class="stat-value">37/40</div><div class="stat-label">Simulated episodes that earned the licence: P(success &ge; 80%) = 0.976</div></div>
+            <div class="stat-card"><div class="stat-value">$0.34</div><div class="stat-label">Cost of a 40-episode sweep (11.2 min on one RTX PRO 6000)</div></div>
+            <div class="stat-card"><div class="stat-value">92.5% vs 35%</div><div class="stat-label">Success of the same policy on two tasks, so each skill earns its own licence</div></div>
+        </div>
+
+        <p><a href="https://github.com/thiagopari/learners-permit" target="_blank" rel="noopener">Code on GitHub</a></p>
+    <script>
+    (() => {
+        const box = document.getElementById('lp-replay'), img = document.getElementById('lp-replay-frame');
+        const cap = document.getElementById('lp-replay-caption'), status = document.getElementById('lp-replay-status'), log = document.getElementById('lp-replay-log');
+        const pill = (cls, text) => `<span class="pill ${cls}">${text}</span>`;
+        const steps = [
+            { t: '13:05:32', img: 'replay-reference.jpg', alt: 'The same reference frame', cap: 'No AI run yet', licence: 'licensed', lines: [
+                'The supervisor commissions <code>bananas_in_bin</code> on GR00T N1.7-DROID.',
+                'Batch 1: 19/20 successes, P(success &ge; 80%) = 0.94. Not enough, so the trials continue.',
+                'Batch 2: 37/40, P = 0.976. Licence issued: supervised tier, scope speed 40%.',
+                'This camera frame is stored as the licence&rsquo;s reference.'] },
+            { t: '13:06:42', img: 'replay-same.jpg', alt: 'Live frame after the run: same tiled floor', cap: 'Live frame after the run (13:06:42)', licence: 'licensed', decision: 'allow', lines: [
+                'The Nemotron planner asks for <code>bananas_in_bin</code> for an operator at speed 40%.',
+                'Cedar policy: <strong>allow</strong>. Context: skill licensed, speed 40%, no human in the zone.',
+                'GR00T runs the skill: success.',
+                'Scene check (Nemotron-3.5-Super-VL): <strong>same</strong> as the reference.'] },
+            { t: '13:07:56', img: 'replay-wood.jpg', alt: 'Live frame after the run: the floor is now wooden', cap: 'Live frame after the run (13:07:56)', licence: 'revoked', decision: 'allow', lines: [
+                'The supervisor changes the scene&rsquo;s background (seed 1).',
+                'The planner asks again. Cedar: <strong>allow</strong>, because the licence is still valid. GR00T succeeds.',
+                'Scene check: <strong>changed</strong>, &ldquo;floor changed from tiled to wooden flooring on the left side&rdquo; and &ldquo;background flooring changed in the top right corner&rdquo;.',
+                'The licence is <strong>revoked</strong> by the scene check, even though the run succeeded.'] },
+            { t: '13:07:59', img: 'replay-wood.jpg', alt: 'The wooden-floor scene; the robot does not move', cap: 'Scene unchanged since the revocation', licence: 'revoked', decision: 'deny', lines: [
+                'The planner asks for the same skill a third time.',
+                'Cedar: <strong>deny</strong>, &ldquo;skill not licensed for this request&rdquo;. The robot does not move.',
+                'Only a supervisor can now approve a single run, or re-commission the skill in the new scene.'] },
+        ];
+        function show(i) {
+            const s = steps[i];
+            img.src = '../learners-permit/media/' + s.img; img.alt = s.alt; cap.textContent = s.cap;
+            status.innerHTML = `${s.t} &middot; Licence ${s.licence === 'licensed' ? pill('pill-go', 'Licensed') : pill('pill-stop', 'Revoked')}`
+                + (s.decision ? ` &middot; Request ${s.decision === 'allow' ? pill('pill-go', 'Allowed') : pill('pill-stop', 'Denied')}` : '');
+            log.innerHTML = s.lines.map(l => `<li>${l}</li>`).join('');
+            box.querySelectorAll('[data-step]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.step === String(i))));
+        }
+        box.addEventListener('click', e => { const b = e.target.closest('[data-step]'); if (b) show(Number(b.dataset.step)); });
+        show(0);
+    })();
+    </script>
+    </div>
+</body>
+</html>

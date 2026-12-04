@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>12-DOF Quadruped Robot - Thiago Pari</title>
-    <meta name="description" content="12-DOF quadruped on Will Cogley's RoboFox design: Raspberry Pi, PCA9685 and BNO055 electronics, servo calibration, and IK and gait code in MuJoCo.">
+    <title>Quadruped - Thiago Pari</title>
+    <meta name="description" content="12-DOF quadruped on Will Cogley's RoboFox design: Raspberry Pi, PCA9685 and BNO055 electronics, servo calibration, and IK and gait code in MuJoCo; a learned walk with a servo bench kit; and Leash, a top-priority QNX guard that keeps the untrusted policy away from the motors. The learned walk and guard are simulation only; not yet run on the robot or on QNX.">
     <style>
         * {
             margin: 0;
@@ -138,6 +138,27 @@
             color: #666;
             font-size: 0.9rem;
         }
+        .context { color: #666; margin-bottom: 1rem; }
+        .btn-row { display: flex; gap: 1rem; flex-wrap: wrap; }
+        .btn {
+            display: inline-block;
+            padding: 0.6rem 1.2rem;
+            border-radius: 4px;
+            border: 1px solid #1976d2;
+            color: #1976d2;
+            text-decoration: none;
+            font-weight: 500;
+        }
+        .btn-primary { background: #1976d2; color: #fff; }
+        .btn:hover { background: #1565c0; border-color: #1565c0; color: #fff; }
+        figure { margin: 2rem 0; }
+        figure img { width: 100%; border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
+        figure video { width: 100%; border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); display: block; }
+        figcaption { color: #666; font-size: 0.9rem; text-align: center; margin-top: 0.75rem; }
+        .table-wrap { overflow-x: auto; margin: 1.5rem 0; }
+        table { border-collapse: collapse; width: 100%; font-size: 0.92rem; }
+        th, td { text-align: left; padding: 0.5rem 0.75rem; border-bottom: 1px solid #e0e0e0; color: #555; }
+        th { color: #222; background: #f5f5f5; }
         .github-link {
             display: inline-block;
             background: #1976d2;
@@ -227,18 +248,31 @@
     </header>
 
     <div class="project-header">
-        <h1>12-DOF Quadruped Robot</h1>
+        <h1>Quadruped</h1>
+        <p class="context">Personal project &middot; Oct 2025 &ndash; present &middot; Based on Will Cogley's RoboFox design &middot; Learned walk and QNX guard: AI-assisted, simulation only so far</p>
         <div class="project-meta">
             <span class="meta-tag">Python</span>
             <span class="meta-tag">MuJoCo</span>
             <span class="meta-tag">Raspberry Pi</span>
             <span class="meta-tag">I2C</span>
+            <span class="meta-tag">Isaac Lab</span>
+            <span class="meta-tag">Reinforcement learning</span>
+            <span class="meta-tag">System identification</span>
+            <span class="meta-tag">C99</span>
+            <span class="meta-tag">QNX 8.0</span>
+            <span class="meta-tag">Runtime assurance (Simplex)</span>
             <span class="meta-tag">October 2025 – Present</span>
         </div>
         <div>
             <span class="status-badge status-complete">✓ Assembled and standing (Feb 2026)</span>
             <span class="status-badge status-inprogress">⚡ Legs being reprinted (Sep 2026)</span>
             <span class="status-badge status-inprogress">⚡ IK/FK tuning on hardware next</span>
+            <span class="status-badge status-inprogress">⚡ Learned walk + QNX guard: simulation only (Dec 2026)</span>
+        </div>
+        <p class="context" style="margin-top:1rem">On this page: <a style="color:inherit" href="#build">Physical build</a> &middot; <a style="color:inherit" href="#learned-walk">Learned walk and bench kit</a> &middot; <a style="color:inherit" href="#leash">QNX safety guard (Leash)</a></p>
+        <div class="btn-row">
+            <a class="btn btn-primary" href="https://github.com/thiagopari/fox_rl_model" target="_blank" rel="noopener">Fox model and training code</a>
+            <a class="btn" href="https://github.com/thiagopari/leash" target="_blank" rel="noopener">QNX guard code (Leash)</a>
         </div>
     </div>
 
@@ -246,7 +280,7 @@
         
         <img src="media/robofox-hero.jpg" alt="Quadruped robot assembled" class="project-image">
 
-        <h2>Overview</h2>
+        <h2 id="build">Overview: Physical Build</h2>
         <p>
             A 12-DOF quadruped built on Will Cogley's RoboFox mechanical design. My work: 3D printing and assembly, electronics and power integration, servo calibration, and the kinematics and gait code in a MuJoCo model. It stood stably on calibrated servos in February 2026.
         </p>
@@ -350,12 +384,115 @@
             <strong>Power:</strong> 2S LiPo, 2× XL4015 buck converters<br>
         </p>
 
+        <h2 id="learned-walk">Learned Walk and Bench Kit</h2>
+        <p class="context">Nov&ndash;Dec 2026 &middot; AI-assisted &middot; In progress &middot; Simulation; the bench kit has not been run on the robot yet, and the run on QNX itself is next.</p>
+
+        <figure>
+            <video src="media/walk_goal_vs_learned.mp4" poster="media/walk_goal_vs_learned.jpg" autoplay muted loop playsinline controls preload="metadata" aria-label="Top: a simulated Fox quadruped doing a slow scripted dog walk. Bottom: two simulated Fox quadrupeds on learned walking policies, side by side."></video>
+            <figcaption>Simulation, MuJoCo. Top, the goal: a hand-made, scripted dog walk (4-beat, one foot at a time, about 25 mm foot lift, 24.5 mm/s, three or more feet down the whole time, no fall). This is the gait the learned walk is meant to reach. Bottom, what reinforcement learning has so far: two policies trained in Isaac Lab and replayed in MuJoCo. Left: <code>fox_v7_straight_v1</code>, the current policy, at a 0.20 m/s command. Right: the walk retrain (run k4, checkpoint at iteration 700) at 0.10 m/s; in evaluation it walks at 0.066 m/s with 1 fall in 64 robots. Neither looks as natural as the goal yet: the walk retrains are about twice as jittery as <code>fox_v7_straight_v1</code> and ride 7&ndash;10&deg; nose-up.</figcaption>
+        </figure>
+
+        <h3>The Gap</h3>
+        <p>In simulation the learned walk follows the speed command: in evaluation <code>fox_v7_straight_v1</code> reaches 0.175 m/s at a 0.2 m/s command, 0.247 at 0.3 and &minus;0.219 at &minus;0.2, with no falls (at zero command it shuffles in place). On the real robot it barely walks. The simulator's servo model (latency, backlash, stiffness) is an estimate, so this work measures the servos and retrains against the numbers.</p>
+
+        <h3>Bench Kit</h3>
+        <ul>
+            <li><strong>Servo system ID</strong> (<code>fox_sysid.py</code>): with the IMU taped to the link a servo drives, it measures latency (small steps), free play (rock the link to both stops) and stiffness (weighed masses hung 5 cm from the joint).</li>
+            <li><strong>Into the sim</strong> (<code>sysid_to_cfg.py</code>): the measured values go into the simulator's servo model for the retrain.</li>
+            <li><strong>Sim vs real</strong>: three logged straight floor runs (taped distance, falls), the same log from the simulator, and a plot of speed, body attitude and servo targets, real against sim.</li>
+            <li><strong>Checklist</strong>: power split first (two 6 V supplies, six servos each, the Pi on its own 5.1 V), then system ID, sim config, retrain and the three runs. Milestone: 2 m forward, 3 of 3 runs, no falls.</li>
+            <li><strong>Safety</strong>: dry run by default. A live run asks for a typed &ldquo;yes&rdquo;, drives one servo, refuses steps over 15&deg; and loads over 0.15 N&middot;m, and leaves the servo limp on exit, Ctrl-C or a dropped SSH link. A separate safety review before the first live run found two holes; both were fixed and re-checked.</li>
+            <li>Hardware-free tests of all three tools and the safety limits pass on the laptop. Nothing has run on the Pi or the servos yet.</li>
+        </ul>
+
+        <h3>Walk Retrain: Why the Earlier Walk Policy Barely Moved</h3>
+        <ul>
+            <li>An October walk policy reached 0.015 m/s at a 0.1 m/s command. Its training logs showed two causes.</li>
+            <li><strong>Penalties that jumped at once.</strong> At iteration 700 the body-height penalty went from &minus;100 to &minus;1500 and foot slip from &minus;1 to &minus;5. Falls went from 15% to 56% of episodes, episodes got shorter (791 &rarr; 620 steps), and the run never recovered.</li>
+            <li><strong>Speed traded for the gait clock.</strong> Even before that, its speed error was 0.11 m/s at iteration 600, worse than standing still (about 0.05), because the gait-timing rewards paid far more than tracking the command.</li>
+            <li><strong>Fix:</strong> ramp the penalties in linearly over iterations 300&ndash;1000, weight speed tracking 3&times; higher, and draw servo latency (0&ndash;40 ms) and gains (&times;0.5&ndash;1.5) wide until the bench numbers narrow them.</li>
+            <li><strong>First ramped run (k3):</strong> ramping all the way to &minus;1500 / &minus;5 still slowed it, from 0.081 m/s at iteration 500 to 0.042 at 1199. The next run (k4) caps the ramp at &minus;600 / &minus;2.5.</li>
+            <li><strong>Robustness check of the current policy</strong> (64 simulated robots, 0.1 m/s command): 0.095 m/s and no falls with the normal servo model; 0.076 m/s and one fall (at 0.2 m/s) with the wide one, where body wobble rises from 0.9 / 1.0&deg; to 1.1 / 1.4&deg; (pitch / roll). A fine-tune on the wide servo model was trained on Dec 4; it has not been evaluated yet.</li>
+            <li>So far <code>fox_v7_straight_v1</code> is still the policy that would go on the robot.</li>
+        </ul>
+
+        <h2 id="leash">Feature: Leash, a QNX Safety Guard for the Learned Walk</h2>
+        <p>The goal walk from above, now under a QNX guard. Leash keeps the learned walking policy (<code>fox_v7_straight_v1</code>) away from the motors; in the clip, the scripted walk stands in for it. Leash is also my QNX Global Hackathon entry (Nov 2026).</p>
+
+        <figure>
+            <video src="media/leash_ab_dogwalk.mp4" poster="media/leash_ab_dogwalk.jpg" autoplay muted loop playsinline controls preload="metadata" aria-label="Simulated Fox quadruped under a wild fault: first with the guard bypassed, it falls; then with the guard on, it crouches, stays up and walks again"></video>
+            <figcaption>Simulation: MuJoCo host reference run (the C guard core in a Python loop on the laptop, not yet on QNX), with the scripted dog walk from above (the goal gait) in place of the learned policy. At 5 s the actions go wild (&plusmn;3 rad, sign flipping every 3 ticks) for 2 s. First, guard bypassed: the actions reach the joints and the robot falls at 7.4 s. Then, guard on: it leaves the walker on the same tick, crouches by 5.3 s, hands control back at 8.5 s and is walking again by 9.8 s.</figcaption>
+        </figure>
+
+        <h3>Question</h3>
+        <p>A learned walking policy can fail in ways a hand-written controller rarely does: a NaN, a stalled process, an out-of-range spike. Can the operating system keep that policy away from the motors, so a bad or missing action never reaches them?</p>
+
+        <h3>How It Works</h3>
+        <ul>
+            <li><strong>Policy (untrusted):</strong> the Fox quadruped's learned walking policy (<code>fox_v7_straight_v1</code>, a 105-input network) runs as a non-root process at low priority (<code>SCHED_FIFO</code> 10).</li>
+            <li><strong>Guard (trusted):</strong> top priority (60), memory locked. Every 20 ms tick it checks the action against a 5 ms deadline, non-finite values, joint range, rate of change, body tilt and stale sensors. Any fault sends it to SAFE (ramp to a crouch); after 50 clean ticks it ramps back and hands control to the policy again.</li>
+            <li><strong>Actuators:</strong> a resource manager, <code>/dev/leash/act</code>, owned by root with mode 0600, is the only path to the motors. The policy gets <code>EACCES</code> if it tries to open it.</li>
+            <li><strong>Why QNX:</strong> the guard is the IPC server on a fixed-priority channel and answers the policy only with non-blocking replies, so a hung policy can neither stall it nor drag down its priority. Timer pulses fire the 50 Hz tick and the 5 ms deadline, and a disconnect pulse tells the guard at once when the policy dies.</li>
+            <li><strong>Plant:</strong> the Fox quadruped simulated in MuJoCo, talking to the guard over UDP.</li>
+        </ul>
+
+        <h3>Results So Far: Host Reference Run, Not QNX</h3>
+        <p>Closed loop with the MuJoCo Fox and the C core at 50 Hz; each fault injected at 5 s, recovery limit 3 s (<code>results/g2.json</code>).</p>
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr><th>Fault</th><th>What it does</th><th>Ticks to SAFE</th><th>Back to policy</th><th>Fell</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>kill9</td><td>policy process killed</td><td>0</td><td>1.48 s</td><td>no</td></tr>
+                    <tr><td>nan</td><td>NaN in the action</td><td>0</td><td>1.48 s</td><td>no</td></tr>
+                    <tr><td>hang</td><td>policy stops replying</td><td>0</td><td>1.48 s</td><td>no</td></tr>
+                    <tr><td>late</td><td>reply misses the deadline</td><td>0</td><td>1.48 s</td><td>no</td></tr>
+                    <tr><td>wild</td><td>&plusmn;3 rad flips every 3 ticks</td><td>0</td><td>1.58 s</td><td>no</td></tr>
+                    <tr><td>stale</td><td>sensor data frozen</td><td>0</td><td>1.48 s</td><td>no</td></tr>
+                </tbody>
+            </table>
+        </div>
+        <ul>
+            <li><strong>Ticks to SAFE</strong> counts ticks from the first bad one until the guard leaves policy control: 0 means the same tick. <strong>Back to policy</strong> is measured from when the fault clears.</li>
+            <li><strong>Clean runs:</strong> three 30 s guarded runs (forward 0.2, back 0.2, standing) all reached policy control, with no fault after boot and no falls.</li>
+            <li><strong>A/B:</strong> under the wild fault the guarded robot stays up; with the guard bypassed it falls.</li>
+            <li><strong>C core:</strong> <code>make test</code> runs 85 checks with 0 failures. The C network matches the reference policy to within 8.3&times;10<sup>&minus;7</sup> and takes 23.7 &micro;s per call on average.</li>
+            <li><strong>Policy in the plant:</strong> at a 0.2 m/s command it walks at a mean 0.237 m/s for 10 s without falling.</li>
+        </ul>
+
+        <h2>Limitations: Learned Walk and QNX Guard</h2>
+        <ul>
+            <li>Every learned-walk and guard number above is from simulation. The servo model stays an estimate until the bench system ID runs.</li>
+            <li>The sim-vs-real plot exists but has only been run on test data, not on real runs.</li>
+            <li><strong>The QNX run is not done yet.</strong> The QNX sources (guard, policy, actuator manager, a CPU-hog fault) pass a syntax check against stub headers, and the UDP timing was rehearsed in Python. Compiling with <code>qcc</code> and running the fault campaign on QNX 8.0 in QEMU come next.</li>
+            <li>Simulation only: no hardware motor backend yet.</li>
+            <li>The joint and rate limits are 1.5&times; envelopes measured on clean runs, not formal guarantees.</li>
+            <li>A hackathon prototype, not certified to any functional-safety standard.</li>
+        </ul>
+
+        <h2>How the Learned Walk and Guard Were Built</h2>
+        <ul>
+            <li>Training in Isaac Lab with 2048 simulated robots; the robot side runs on a Raspberry Pi with a BNO055 IMU and a PCA9685 servo driver. The MuJoCo replay uses the same plant as the <a href="#leash">QNX guard</a>. Built with AI coding assistance.</li>
+            <li>Spec first, then the plant and a C99 core with golden tests, then the Linux closed loop and fault suite, then the QNX sources, written before the SDP was available. Built with AI coding agents; the README's evidence table lists every QNX call with its file and line.</li>
+            <li>Inspired by the Simplex architecture (Sha, 2001). Apache-2.0.</li>
+        </ul>
+
+        <h2>Next Steps: Learned Walk and QNX Guard</h2>
+        <ul>
+            <li>Power split and system ID on all 12 servos, then retrain with the measured values.</li>
+            <li>Three logged floor runs and the sim-vs-real plot from real data.</li>
+            <li>Build with <code>qcc</code>, make the QEMU image and run every fault, including the CPU hog, on QNX 8.0.</li>
+            <li>A hardware backend for the actuator manager, so the guard can drive the real Fox's servos.</li>
+        </ul>
+
         <h2>Technology Stack</h2>
         <p>
-            <strong>Simulation:</strong> MuJoCo, Python<br>
+            <strong>Simulation:</strong> MuJoCo, Python, Isaac Lab (RL training)<br>
+            <strong>Safety guard:</strong> C99, QNX 8.0 (Leash)<br>
             <strong>Embedded:</strong> Raspberry Pi 4, I2C (PCA9685, BNO055)<br>
             <strong>CAD:</strong> OpenSCAD (leg geometry check)<br>
-            <strong>Languages:</strong> Python
+            <strong>Languages:</strong> Python, C99
         </p>
 <!--
         <a href="https://github.com/ThiagoPari/ThiagoPari/tree/main/projects/robofox-quadruped" target="_blank" class="github-link">View on GitHub →</a>

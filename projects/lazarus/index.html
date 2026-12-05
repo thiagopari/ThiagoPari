@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lazarus: A ROS 1 Mapping Node Brought Back on ROS 2 - Thiago Pari</title>
+    
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #ffffff;
+        }
+        header {
+            background: #fff;
+            border-bottom: 1px solid #e0e0e0;
+            padding: 1.5rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .logo { font-size: 1.5rem; font-weight: 700; color: #222; text-decoration: none; }
+        nav ul { display: flex; gap: 2rem; list-style: none; }
+        nav a { color: #555; text-decoration: none; font-weight: 500; transition: color 0.3s; }
+        nav a:hover { color: #1565c0; }
+        .project-header { max-width: 900px; margin: 3rem auto 2rem; padding: 0 2rem; }
+        .project-header h1 { font-size: 2.5rem; font-weight: 700; color: #222; margin-bottom: 1rem; line-height: 1.2; }
+        .context { color: #666; margin-bottom: 1rem; }
+        .project-meta { display: flex; gap: 1rem; flex-wrap: wrap; margin-bottom: 1.5rem; }
+        .meta-tag {
+            background: #e3f2fd;
+            color: #1565c0;
+            padding: 0.4rem 1rem;
+            border-radius: 4px;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+        .status-badge {
+            display: inline-block;
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            margin: 0 0.5rem 0.5rem 0;
+        }
+        .status-complete { background: #e8f5e9; color: #2e7d32; }
+        .project-content { max-width: 900px; margin: 0 auto; padding: 0 2rem 4rem; }
+        .project-content h2 { font-size: 1.8rem; font-weight: 700; color: #222; margin: 3rem 0 1rem; }
+        .project-content p { color: #555; margin-bottom: 1rem; line-height: 1.8; }
+        .project-content ul, .project-content ol { margin-left: 2rem; margin-bottom: 1rem; }
+        .project-content li { color: #555; margin-bottom: 0.5rem; line-height: 1.8; }
+        figure { margin: 2rem 0; }
+        figure img, figure video { width: 100%; height: auto; display: block; border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
+        figure video { background: #000; }
+        figcaption { color: #666; font-size: 0.9rem; text-align: center; margin-top: 0.75rem; }
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+        .stat-card { background: #f5f5f5; padding: 1.5rem; border-radius: 8px; text-align: center; }
+        .stat-value { font-size: 2rem; font-weight: 700; color: #1976d2; margin-bottom: 0.5rem; }
+        .stat-label { color: #666; font-size: 0.9rem; }
+        .table-wrap { overflow-x: auto; margin: 1.5rem 0; }
+        table { border-collapse: collapse; width: 100%; font-size: 0.92rem; }
+        th, td { text-align: left; padding: 0.5rem 0.75rem; border-bottom: 1px solid #e0e0e0; color: #555; vertical-align: top; }
+        th { color: #222; background: #f5f5f5; }
+        td:first-child { white-space: nowrap; }
+        .wrap-first td:first-child { white-space: normal; min-width: 7.5rem; }
+        .highlight-box {
+            background: #e8f5e9;
+            border-left: 4px solid #4caf50;
+            padding: 1rem 1.5rem;
+            margin: 1.5rem 0;
+            border-radius: 4px;
+        }
+        code {
+            background: #f5f5f5;
+            padding: 0.2rem 0.4rem;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9em;
+        }
+        @media (max-width: 768px) {
+            .header-content { flex-direction: column; gap: 1rem; }
+            nav ul { gap: 1rem; }
+            .project-header h1 { font-size: 2rem; }
+            header { position: static; }
+        }
+        @media print {
+            header { position: static; }
+            nav { display: none; }
+            figure, .stat-card, tr { break-inside: avoid; }
+        }
+    </style>
+    <link rel="stylesheet" href="../../assets/css/boulder.css">
+    <script src="../../assets/js/boulder.js" defer></script>
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <a href="../../index.html" class="logo">Thiago Pari</a>
+            <nav>
+                <ul>
+                    <li><a href="../../index.html#experience">Experience</a></li>
+                    <li><a href="../../index.html#projects">Projects</a></li>
+                    <li><a href="../../index.html#contact">Contact</a></li>
+                    <li><a href="../../Pari Resume.pdf" target="_blank">Resume</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <div class="project-header">
+        <h1>Lazarus: A ROS 1 Mapping Node Brought Back on ROS 2</h1>
+        <p class="context">Built for Kiroween 2026 (Resurrection category) &middot; Nov 2026 &middot; built with Kiro</p>
+        <div class="project-meta"><span class="meta-tag">ROS 2 Jazzy</span><span class="meta-tag">ROS 1 Noetic</span><span class="meta-tag">C++</span><span class="meta-tag">Python</span><span class="meta-tag">Docker</span><span class="meta-tag">CycloneDX</span><span class="meta-tag">Kiro</span></div>
+    </div>
+
+    <div class="project-content">
+        <figure id="demo">
+            <video src="media/lazarus-demo.mp4" poster="media/demo-poster.jpg" controls preload="metadata" playsinline aria-label="Lazarus project video">
+                <track kind="captions" src="media/lazarus-demo.vtt" srclang="en" label="English">
+                <a href="media/lazarus-demo.mp4">Watch the project video (MP4)</a>
+            </video>
+            <figcaption>Project video (2:49, with sound). <a href="media/lazarus-demo.mp4" target="_blank" rel="noopener">Open the video file</a> (MP4, 7 MB)</figcaption>
+        </figure>
+        <div class="highlight-box"><strong>Real vs. replayed:</strong> No robot was driven for this. Both stacks replay two recorded 2011 Team Hector datasets (the L101 building and the RoboCup 2011 Rescue Arena) in Docker.</div>
+
+        <h2>The Problem</h2>
+        <p>ROS 1 Noetic reached end of life in May 2025, so robots still on it get no free security fixes. A port to ROS 2 that compiles can still behave differently at run time. The EU Cyber Resilience Act adds pressure: reporting of exploited vulnerabilities applies from 11 Sep 2026, the main obligations from 11 Dec 2027.</p>
+
+        <h2>What It Does</h2>
+        <ol>
+            <li><strong>The port:</strong> hector_mapping, a laser mapping node from a rescue robot, ported from ROS 1 Noetic to ROS 2 Jazzy file by file. The reference is the unmodified upstream package.</li>
+            <li><strong>The equivalence oracle:</strong> replays the same recording through both stacks, three times each, and compares the poses and the final map. The tolerance is the run-to-run spread of ROS 1 itself. Verdicts: PASS, FAIL or INCONCLUSIVE.</li>
+            <li><strong>The SBOM and CVE report:</strong> lists the libraries the node loads in each image (CycloneDX 1.5), looks them up in OSV.dev and sorts each CVE into fixed for free, fixed only with Ubuntu Pro, or no fix.</li>
+        </ol>
+
+        <h2>Results</h2>
+        <div class="table-wrap wrap-first">
+            <table>
+                <thead><tr><th>Check</th><th>Verdict</th><th>Detail</th></tr></thead>
+                <tbody>
+                    <tr><td>L101 building</td><td>PASS</td><td>Final maps identical, 0 m pose error (3 runs per stack)</td></tr>
+                    <tr><td>Rescue Arena</td><td>PASS</td><td>Final maps identical, 0 m pose error (3 runs per stack)</td></tr>
+                    <tr><td>Mutant: parameter typo</td><td>FAIL</td><td>0.208 m pose error, 59.7 % of occupied map cells differ</td></tr>
+                    <tr><td>Mutant: wrong timestamp</td><td>FAIL</td><td>No pose matches the reference</td></tr>
+                    <tr><td>Mutant: old quirk "fixed"</td><td>FAIL</td><td>Map origin shifted by half a cell</td></tr>
+                </tbody>
+            </table>
+        </div>
+        <p>The three mutants are one-line porting bugs planted on purpose. Each builds without warnings and runs to the end, and the oracle fails all three. A few recorded poses go missing because the recorder drops messages, so the unmatched-pose metric has a 1 % floor (worst case 0.74 %).</p>
+
+        <h2>Making the Replay Repeatable</h2>
+        <p>With upstream defaults, ROS 1 does not even agree with itself: across 3 runs its pose error spread is 0.59 m on L101 and 15.3 m on the Arena. A 0.208 m bug would hide inside that. Four fixes, applied to both stacks (a deeper scan queue, dropping scans before the first transform, a paused start until the node is subscribed, and one final clock tick so the last map is published), bring the ROS 1 spread to exactly zero on both datasets. On L101, turning off any single fix still leaves the spread at zero; only all four off breaks it, so which combination is needed was not isolated.</p>
+
+        <h2>The Cost of Staying Behind</h2>
+        <div class="table-wrap wrap-first">
+            <table>
+                <thead><tr><th>Image</th><th>CVEs</th><th>Fixed for free</th><th>Fixed only with Pro</th><th>No fix</th></tr></thead>
+                <tbody>
+                    <tr><td>Noetic (Ubuntu 20.04)</td><td>100</td><td>0</td><td>37</td><td>63</td></tr>
+                    <tr><td>Jazzy (Ubuntu 24.04)</td><td>14</td><td>7</td><td>0</td><td>7</td></tr>
+                    <tr><td>Jazzy after <code>apt-get upgrade</code></td><td>7</td><td>0</td><td>0</td><td>7</td></tr>
+                </tbody>
+            </table>
+        </div>
+        <p>OSV.dev run of Nov 22, 2026; none of the findings is in the CISA KEV catalogue. OSV is a live feed, so the counts move. A listed CVE means the installed version is affected, not that the node can reach the flaw.</p>
+
+        <h2>Limits</h2>
+        <ul>
+            <li>Two datasets and one node. Nothing says the tolerances carry over to other nodes.</li>
+            <li>The SBOM is the <code>ldd</code> closure of the node binary, so libraries loaded at run time are missing, and ROS packages themselves have no OSV feed.</li>
+        </ul>
+
+        <h2>How It Was Built</h2>
+        <p>Built with Kiro: all code and spec files in the repo were generated by Kiro, from specs, steering docs and a hook, and the agent session is logged in the repo. The ROS 2 port is derived from Team Hector's hector_mapping (TU Darmstadt, BSD licence) and keeps its licence and headers. My part was the design, specs and checks.</p>
+
+        <p><a href="https://github.com/thiagopari/lazarus" target="_blank" rel="noopener">Code on GitHub</a> &middot; <a href="https://thiagopari.github.io/lazarus/" target="_blank" rel="noopener">Results page</a></p>
+    </div>
+</body>
+</html>

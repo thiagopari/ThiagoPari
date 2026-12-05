@@ -1,0 +1,241 @@
+WEBVTT
+
+1
+00:00:00.500 --> 00:00:02.980
+Many robots run on software called ROS one.
+
+2
+00:00:03.500 --> 00:00:06.640
+In May twenty twenty-five, it stopped getting fixes.
+
+3
+00:00:07.260 --> 00:00:07.840
+This is Lazarus.
+
+4
+00:00:08.480 --> 00:00:10.640
+It brings old robot code back to life
+
+5
+00:00:10.640 --> 00:00:13.420
+on ROS two, and proves it moves just
+
+6
+00:00:13.420 --> 00:00:14.080
+like the original.
+
+7
+00:00:15.333 --> 00:00:17.633
+Moving robot code to a new system is
+
+8
+00:00:17.633 --> 00:00:18.673
+harder than it looks.
+
+9
+00:00:19.313 --> 00:00:21.693
+In one study, AI tools got fewer than
+
+10
+00:00:21.693 --> 00:00:24.233
+one in nine of these moves right.
+
+11
+00:00:24.573 --> 00:00:26.853
+And over half their code built fine, then
+
+12
+00:00:26.853 --> 00:00:27.873
+broke when it ran.
+
+13
+00:00:30.233 --> 00:00:31.593
+It matters now.
+
+14
+00:00:32.253 --> 00:00:35.393
+Under new EU rules, security holes that attackers
+
+15
+00:00:35.393 --> 00:00:37.613
+are using must already be reported.
+
+16
+00:00:38.353 --> 00:00:40.413
+Lazarus is for teams still on ROS one,
+
+17
+00:00:40.853 --> 00:00:42.793
+and anyone selling robots in Europe.
+
+18
+00:00:44.000 --> 00:00:47.740
+Our patient: Hector, a mapping program from a rescue robot.
+
+19
+00:00:48.060 --> 00:00:50.320
+It never got an official ROS two version.
+
+20
+00:00:50.860 --> 00:00:53.280
+Lazarus moves it over, tests it against the
+
+21
+00:00:53.280 --> 00:00:56.360
+original, and shows what staying behind costs.
+
+22
+00:00:57.833 --> 00:01:00.533
+We built it with Kiro, an AI coding tool.
+
+23
+00:01:01.133 --> 00:01:03.273
+Before any code, the plan was written down:
+
+24
+00:01:03.793 --> 00:01:05.553
+what to build, how to build it, and
+
+25
+00:01:05.553 --> 00:01:07.813
+the exact rules for pass and fail.
+
+26
+00:01:09.767 --> 00:01:12.587
+Kiro followed our house rules every session.
+
+27
+00:01:13.047 --> 00:01:15.687
+The tests re-ran by themselves whenever code changed,
+
+28
+00:01:15.687 --> 00:01:17.607
+and every step was logged.
+
+29
+00:01:18.247 --> 00:01:21.927
+Kiro generated every line of code and every
+
+30
+00:01:21.927 --> 00:01:22.807
+spec in the repo.
+
+31
+00:01:23.367 --> 00:01:24.707
+The details are all there.
+
+32
+00:01:25.833 --> 00:01:26.593
+Now the proof.
+
+33
+00:01:27.073 --> 00:01:29.573
+We play one real robot recording through the
+
+34
+00:01:29.573 --> 00:01:30.933
+old and new versions.
+
+35
+00:01:31.453 --> 00:01:34.373
+Here's the catch: run the old version twice
+
+36
+00:01:34.373 --> 00:01:36.633
+on the same recording, and you can get
+
+37
+00:01:36.633 --> 00:01:39.633
+two different maps, about fifteen meters apart.
+
+38
+00:01:40.173 --> 00:01:41.273
+That's enough to hide a bug.
+
+39
+00:01:41.773 --> 00:01:44.593
+With all four of our fixes together, both
+
+40
+00:01:44.593 --> 00:01:47.193
+runs match, and the new version must match too.
+
+41
+00:01:48.333 --> 00:01:51.153
+Here's a real rescue arena, mapped by a robot.
+
+42
+00:01:51.813 --> 00:01:52.673
+Left, the original.
+
+43
+00:01:53.193 --> 00:01:54.313
+Right, the new version.
+
+44
+00:01:54.833 --> 00:01:56.393
+Same walls, same path.
+
+45
+00:01:56.933 --> 00:01:57.713
+Verdict: pass.
+
+46
+00:01:58.273 --> 00:01:59.753
+We tried a second building, too.
+
+47
+00:02:00.173 --> 00:02:00.653
+Pass again.
+
+48
+00:02:04.867 --> 00:02:07.387
+But a test that always says pass is useless.
+
+49
+00:02:07.807 --> 00:02:10.087
+So we broke the new version on purpose,
+
+50
+00:02:10.087 --> 00:02:12.687
+three different ways, with small mistakes.
+
+51
+00:02:13.167 --> 00:02:15.527
+Our test caught all three.
+
+52
+00:02:16.733 --> 00:02:18.793
+Last, the cost of staying behind.
+
+53
+00:02:19.213 --> 00:02:21.513
+On the old system, this program comes with
+
+54
+00:02:21.513 --> 00:02:24.433
+a hundred known security holes, and none has
+
+55
+00:02:24.433 --> 00:02:25.113
+a free fix.
+
+56
+00:02:25.493 --> 00:02:26.693
+On the new one, fourteen.
+
+57
+00:02:27.173 --> 00:02:28.853
+With updates, just seven.
+
+58
+00:02:30.833 --> 00:02:33.973
+Every result lands on one simple page.
+
+59
+00:02:42.200 --> 00:02:42.620
+Lazarus.
+
+60
+00:02:42.620 --> 00:02:45.140
+Bring it back, and prove it has a pulse.

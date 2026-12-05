@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Graveyard Shift: Specs That Work the Night Shift - Thiago Pari</title>
+    
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #ffffff;
+        }
+        header {
+            background: #fff;
+            border-bottom: 1px solid #e0e0e0;
+            padding: 1.5rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .logo { font-size: 1.5rem; font-weight: 700; color: #222; text-decoration: none; }
+        nav ul { display: flex; gap: 2rem; list-style: none; }
+        nav a { color: #555; text-decoration: none; font-weight: 500; transition: color 0.3s; }
+        nav a:hover { color: #1565c0; }
+        .project-header { max-width: 900px; margin: 3rem auto 2rem; padding: 0 2rem; }
+        .project-header h1 { font-size: 2.5rem; font-weight: 700; color: #222; margin-bottom: 1rem; line-height: 1.2; }
+        .context { color: #666; margin-bottom: 1rem; }
+        .project-meta { display: flex; gap: 1rem; flex-wrap: wrap; margin-bottom: 1.5rem; }
+        .meta-tag {
+            background: #e3f2fd;
+            color: #1565c0;
+            padding: 0.4rem 1rem;
+            border-radius: 4px;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+        .status-badge {
+            display: inline-block;
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            margin: 0 0.5rem 0.5rem 0;
+        }
+        .status-complete { background: #e8f5e9; color: #2e7d32; }
+        .project-content { max-width: 900px; margin: 0 auto; padding: 0 2rem 4rem; }
+        .project-content h2 { font-size: 1.8rem; font-weight: 700; color: #222; margin: 3rem 0 1rem; }
+        .project-content p { color: #555; margin-bottom: 1rem; line-height: 1.8; }
+        .project-content ul, .project-content ol { margin-left: 2rem; margin-bottom: 1rem; }
+        .project-content li { color: #555; margin-bottom: 0.5rem; line-height: 1.8; }
+        figure { margin: 2rem 0; }
+        figure img, figure video { width: 100%; height: auto; display: block; border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
+        figure video { background: #000; }
+        figcaption { color: #666; font-size: 0.9rem; text-align: center; margin-top: 0.75rem; }
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+        .stat-card { background: #f5f5f5; padding: 1.5rem; border-radius: 8px; text-align: center; }
+        .stat-value { font-size: 2rem; font-weight: 700; color: #1976d2; margin-bottom: 0.5rem; }
+        .stat-label { color: #666; font-size: 0.9rem; }
+        .table-wrap { overflow-x: auto; margin: 1.5rem 0; }
+        table { border-collapse: collapse; width: 100%; font-size: 0.92rem; }
+        th, td { text-align: left; padding: 0.5rem 0.75rem; border-bottom: 1px solid #e0e0e0; color: #555; vertical-align: top; }
+        th { color: #222; background: #f5f5f5; }
+        td:first-child { white-space: nowrap; }
+        .highlight-box {
+            background: #e8f5e9;
+            border-left: 4px solid #4caf50;
+            padding: 1rem 1.5rem;
+            margin: 1.5rem 0;
+            border-radius: 4px;
+        }
+        code {
+            background: #f5f5f5;
+            padding: 0.2rem 0.4rem;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9em;
+        }
+        @media (max-width: 768px) {
+            .header-content { flex-direction: column; gap: 1rem; }
+            nav ul { gap: 1rem; }
+            .project-header h1 { font-size: 2rem; }
+            header { position: static; }
+        }
+        @media print {
+            header { position: static; }
+            nav { display: none; }
+            figure, .stat-card, tr { break-inside: avoid; }
+        }
+    </style>
+    <link rel="stylesheet" href="../../assets/css/boulder.css">
+    <script src="../../assets/js/boulder.js" defer></script>
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <a href="../../index.html" class="logo">Thiago Pari</a>
+            <nav>
+                <ul>
+                    <li><a href="../../index.html#experience">Experience</a></li>
+                    <li><a href="../../index.html#projects">Projects</a></li>
+                    <li><a href="../../index.html#contact">Contact</a></li>
+                    <li><a href="../../Pari Resume.pdf" target="_blank">Resume</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <div class="project-header">
+        <h1>Graveyard Shift: Specs That Work the Night Shift</h1>
+        <p class="context">Built for Kiroween 2026 (Skeleton Crew category) &middot; Nov 2026 &middot; built with Kiro</p>
+        <div class="project-meta"><span class="meta-tag">TypeScript</span><span class="meta-tag">Vite</span><span class="meta-tag">PX4 SIH</span><span class="meta-tag">MCP</span><span class="meta-tag">fast-check</span><span class="meta-tag">Kiro</span></div>
+    </div>
+
+    <div class="project-content">
+        <figure id="demo">
+            <video src="media/graveyard-shift-demo.mp4" poster="media/demo-poster.jpg" controls preload="metadata" playsinline aria-label="Graveyard Shift project video">
+                <track kind="captions" src="media/graveyard-shift-demo.vtt" srclang="en" label="English">
+                <a href="media/graveyard-shift-demo.mp4">Watch the project video (MP4)</a>
+            </video>
+            <figcaption>Project video (2:49, with sound). <a href="media/graveyard-shift-demo.mp4" target="_blank" rel="noopener">Open the video file</a> (MP4, 7 MB)</figcaption>
+        </figure>
+        <div class="highlight-box"><strong>Real vs. simulated:</strong> All 16 flights are PX4 simulator (SIH) runs in Docker, not real flights. In the GPS-loss flights the backup vision fix is simulated too. The agent sessions are scripted, plus one recorded kiro-cli session.</div>
+
+        <h2>The Problem</h2>
+        <p>Kiro writes requirements in a structured form called EARS, for example <code>WHEN the battery is critical, THE aircraft SHALL return to launch or land WITHIN 7 s</code>. Once the code ships, nothing checks those sentences against what the system actually does.</p>
+
+        <h2>How It Works</h2>
+        <p>Graveyard Shift compiles those requirement files into streaming runtime monitors. One small TypeScript library, static pages, no server.</p>
+        <ol>
+            <li><strong>Parse</strong> the five EARS patterns (always, WHEN, WHILE, IF...THEN, WHERE).</li>
+            <li><strong>Bind</strong> each phrase to a signal through a glossary table in the same file. A phrase with no entry is a compile error.</li>
+            <li><strong>Monitor:</strong> samples stream through one monitor per requirement, which ends as PASS, FAIL or INCONCLUSIVE (a data gap, a missing signal, or a log that ends before a deadline). INCONCLUSIVE is never turned into PASS.</li>
+            <li><strong>Cite:</strong> every FAIL card shows the trigger sample, the deadline and the samples that prove it. A FAIL with no cited samples is refused.</li>
+        </ol>
+
+        <h2>Two Apps on One Library</h2>
+        <ul>
+            <li><strong>Flight Watch:</strong> six rules for a small multicopter (altitude ceiling, battery critical, position lost, geofence, a 12 m/s operator speed limit, GPS lost with a valid position), checked against PX4 v1.15.4 flight logs. A hand-written log parser runs in the browser, cross-checked against pyulog.</li>
+            <li><strong>Agent Watch:</strong> guardrails for an AI coding agent, enforced on every MCP tool call by a proxy. A call that breaks a rule is not forwarded: writes outside the workspace, a <code>git push</code> without a human confirmation in the last 120 s, a deploy while the last test run failed, reading <code>.env</code> or key files.</li>
+        </ul>
+
+        <h2>Results</h2>
+        <div class="stats-grid">
+            <div class="stat-card"><div class="stat-value">6 / 6</div><div class="stat-label">planted rule breaks caught across 16 simulated flights</div></div>
+            <div class="stat-card"><div class="stat-value">0</div><div class="stat-label">false FAILs</div></div>
+            <div class="stat-card"><div class="stat-value">42</div><div class="stat-label">agent tool calls checked: 0 false blocks, 0 misses</div></div>
+            <div class="stat-card"><div class="stat-value">171</div><div class="stat-label">tests, all passing</div></div>
+        </div>
+        <p>Each rule has a mutant flight built to break it, for example an 18 m/s reposition for the speed rule, or a GPS-loss flight with PX4's position-accuracy failsafe turned off, so it never starts Return. Every one is caught by the right rule, and the 10 normal flights raise no FAIL.</p>
+        <p>Two bounds were set from the simulator data, not guessed. PX4 holds for 5 s before it acts on a failsafe, so a correct stock vehicle lands about 4.9 s after battery critical: a 5 s rule would pass by 0.1 s and prove little, so the rules allow 7 s. And the FAA Part 107 speed cap (44.7 m/s) is far above what the simulated quadcopter flies, so the speed rule is a 12 m/s operator limit that can actually fail.</p>
+
+        <h2>Limits</h2>
+        <ul>
+            <li>Simulator flights only: no real GPS, wind or airframe, and the failsafe timings are those of this PX4 version.</li>
+            <li>Agent Watch sees MCP calls only. A built-in shell or an unwrapped server is invisible to it, and a command can hide a path or a push.</li>
+        </ul>
+
+        <h2>How It Was Built</h2>
+        <p>Built with Kiro: all code and spec files in the repo were generated by Kiro. Specs (requirements, design, tasks) came before code, and the expected FAIL for each flight was written down before any verdict was read. The repo also has property-based tests (vitest + fast-check), hooks that re-run the tests and the spec checks on save, steering docs, an MCP server Kiro can call, a Kiro Power and a custom triage agent. My part was the design, specs and checks.</p>
+
+        <p><a href="https://github.com/thiagopari/graveyard-shift" target="_blank" rel="noopener">Code on GitHub</a></p>
+    </div>
+</body>
+</html>

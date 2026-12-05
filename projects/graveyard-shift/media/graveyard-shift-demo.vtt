@@ -1,0 +1,224 @@
+WEBVTT
+
+1
+00:00:00.600 --> 00:00:02.600
+More and more machines
+work while we sleep.
+
+2
+00:00:03.340 --> 00:00:04.640
+Test drones fly at night.
+
+3
+00:00:04.980 --> 00:00:06.740
+AI assistants keep writing code.
+
+4
+00:00:07.286 --> 00:00:09.966
+Someone still has to check
+that they followed the rules.
+
+5
+00:00:10.606 --> 00:00:12.726
+Today that means staying up to watch,
+
+6
+00:00:13.236 --> 00:00:16.386
+or spending the next morning
+going through everything by hand.
+
+7
+00:00:17.403 --> 00:00:19.603
+Graveyard Shift does
+that checking for you.
+
+8
+00:00:20.063 --> 00:00:23.303
+Think of it as a night
+guard with your rulebook.
+
+9
+00:00:23.863 --> 00:00:27.303
+You say what the machines must do,
+Kiro writes it down as plain rules,
+
+10
+00:00:27.763 --> 00:00:30.343
+and Graveyard Shift checks
+every move against them.
+
+11
+00:00:31.282 --> 00:00:35.722
+Each rule gets a grade: pass,
+fail, or not enough data to tell.
+
+12
+00:00:36.222 --> 00:00:39.482
+In the morning you see only
+what needs you, with proof.
+
+13
+00:00:40.588 --> 00:00:42.768
+Tonight, test flights run over the forest.
+
+14
+00:00:43.208 --> 00:00:44.908
+One pilot stays at the launch pad.
+
+15
+00:00:45.432 --> 00:00:48.652
+Normally, someone checks every
+flight by hand the next day.
+
+16
+00:00:49.452 --> 00:00:51.252
+Tonight, Graveyard Shift does it.
+
+17
+00:00:51.631 --> 00:00:53.731
+Flight 1 climbs above
+the legal height limit.
+
+18
+00:00:54.382 --> 00:00:55.762
+Rule… broken.
+
+19
+00:00:56.375 --> 00:01:01.375
+Flight 2 loses GPS, still knows where
+it is, and retraces its route home.
+
+20
+00:01:02.033 --> 00:01:03.333
+Rule… kept.
+
+21
+00:01:03.838 --> 00:01:07.878
+Flight 3 runs low on battery
+and turns for home in time.
+
+22
+00:01:08.620 --> 00:01:09.840
+Rule… kept.
+
+23
+00:01:10.922 --> 00:01:13.262
+So instead of a morning
+going through flight logs,
+
+24
+00:01:13.782 --> 00:01:17.842
+you get that time back to
+make your drones fly better.
+
+25
+00:01:18.840 --> 00:01:20.700
+Drones are just one example.
+
+26
+00:01:21.240 --> 00:01:22.280
+Code is another.
+
+27
+00:01:23.035 --> 00:01:27.035
+Say you're a developer with deadlines,
+and you still need to sleep.
+
+28
+00:01:27.822 --> 00:01:30.589
+Developers who build with Kiro leave AI
+
+29
+00:01:30.622 --> 00:01:33.142
+assistants working on
+their projects overnight.
+
+30
+00:01:33.862 --> 00:01:35.182
+Someone has to check what they do.
+
+31
+00:01:35.502 --> 00:01:37.502
+That's the job Agent Watch was built for.
+
+32
+00:01:38.412 --> 00:01:40.072
+Here the checking happens live.
+
+33
+00:01:40.772 --> 00:01:43.692
+The assistant's tool requests
+pass through a checkpoint first.
+
+34
+00:01:44.655 --> 00:01:46.975
+It tries to publish code without asking.
+
+35
+00:01:47.495 --> 00:01:49.435
+Stopped. Everything else keeps going.
+
+36
+00:01:50.394 --> 00:01:54.594
+In the morning, you see only what
+needs you, with proof for each.
+
+37
+00:01:55.154 --> 00:01:57.634
+Publishing the code waits for your OK.
+
+38
+00:01:58.703 --> 00:02:01.603
+And instead of reading through
+everything the assistant did overnight,
+
+39
+00:02:02.143 --> 00:02:04.743
+you get that time back to build.
+
+40
+00:02:05.849 --> 00:02:08.209
+Flight Watch shows the proof: the climb,
+
+41
+00:02:08.609 --> 00:02:13.229
+and the exact moment it crossed 400 feet,
+the US limit for small drones.
+
+42
+00:02:13.867 --> 00:02:16.847
+Agent Watch shows the blocked publish,
+and the rule it broke.
+
+43
+00:02:17.862 --> 00:02:22.942
+In testing, we planted 6 problems
+across 16 simulated flights.
+
+44
+00:02:23.482 --> 00:02:27.182
+Graveyard Shift caught… all 6,
+with no false alarms.
+
+45
+00:02:27.722 --> 00:02:30.682
+And in the coding tests,
+it blocked nothing by mistake.
+
+46
+00:02:31.740 --> 00:02:35.440
+NASA's research showed that
+written rules can become watchdogs.
+
+47
+00:02:36.140 --> 00:02:39.100
+Graveyard Shift does it with
+the rules Kiro already writes.
+
+48
+00:02:39.620 --> 00:02:42.480
+So turn off the lamp. Graveyard Shift.
+
+49
+00:02:43.000 --> 00:02:44.660
+Your specs work the night shift.

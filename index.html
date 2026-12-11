@@ -841,6 +841,19 @@
                 </div>
             </a>
 
+            <!-- Project: Simulated Layer Scanning and Nozzle Correction for Inkjet 3D Printing (layer-scan-heightmap 0e74085, numbers from repo README) -->
+            <a href="projects/layer-scan-heightmap/index.html" style="text-decoration: none; color: inherit;">
+                <div class="project-card">
+                    <div class="project-image"><img src="images/layer-scan-heightmap.png" alt="Simulated sliced target, scanned surface, thickness error with satellites, per-nozzle residual and correction-loop error per layer"></div>
+                    <div class="project-content">
+                        <h3 class="project-title">Simulated Layer Scanning and Nozzle Correction for Inkjet 3D Printing <span class="pill">In progress</span></h3>
+                        <p class="card-context">Personal project &middot; Dec 2026 &middot; AI-assisted &middot; Synthetic data</p>
+                        <p class="project-description">Closed-loop layer inspection for an inkjet 3D printer, fully simulated: each layer's height map is measured with a simulated structured-light scanner (4-step phase shift, two fringe frequencies) and compared with the sliced-CAD target. On 20 synthetic parts the scan error is 0.55 &micro;m RMSE, bad-nozzle streaks are found with precision and recall 1.0, and a per-nozzle gain learned on one layer cuts the next layer's thickness error from 2.43 to 0.77 &micro;m. Easy synthetic cases: the simulator and detector share one simple model.</p>
+                        <div class="tech-tags"><span class="tag">Python</span><span class="tag">NumPy</span><span class="tag">OpenCV</span><span class="tag">Structured light</span><span class="tag">Inspection</span></div>
+                    </div>
+                </div>
+            </a>
+
             <!-- Project: 12-DOF Quadruped -->
             <div style="color: inherit;">
                 <div class="project-card" data-circuit="yellow" style="--card-circuit: #f4c430;">

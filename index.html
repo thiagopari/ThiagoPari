@@ -657,6 +657,58 @@
                 </div>
             </div>
 
+            <!-- Domain-randomization study (draft; no link until the repo is public) -->
+            <div style="color: inherit;">
+                <div class="project-card">
+                    <div class="project-image"><img src="images/sim2real-dr-locomotion.jpg" alt="Speed and fall-rate bars per evaluation set for nominal-trained and domain-randomized walker policies"></div>
+                    <div class="project-content">
+                        <h3 class="project-title">Domain Randomization for a Toy Walker</h3>
+                        <p class="card-context">Personal project &middot; Dec 2026 &middot; Toy simulator only</p>
+                        <p class="project-description">A NumPy-only domain-randomization study: linear ARS policies for a toy planar two-legged walker, trained on the nominal simulator or with randomized mass, friction, motor strength, latency and sensor noise, then tested on 50 held-out perturbed simulators. On that held-out set, randomization lowers the fall rate from 0.19 to 0.07 but does not buy speed (0.49 vs 0.50 m/s), mean of 3 seeds. Almost every difference is within the seed spread, and the &quot;real&quot; set is just another simulator, so nothing here measures a sim-to-real gap.</p>
+                        <div class="tech-tags"><span class="tag">Python</span><span class="tag">NumPy</span><span class="tag">Reinforcement learning</span><span class="tag">Domain randomization</span><span class="tag">Locomotion</span></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- RGB-D box face pose (draft; no link until the repo is public) -->
+            <div style="color: inherit;">
+                <div class="project-card">
+                    <div class="project-image"><img src="images/trailer-box-pose.jpg" alt="Synthetic box wall: RGB image, depth image, and detected box faces with the next pick in red"></div>
+                    <div class="project-content">
+                        <h3 class="project-title">RGB-D Box Face Detection and Pick Pose</h3>
+                        <p class="card-context">Personal project &middot; Dec 2026 &middot; Synthetic data only</p>
+                        <p class="project-description">Classical RGB-D detection, with no deep learning, of cardboard box faces in a synthetic trailer wall, with face pose and a next-box-to-pick rule. On 20 synthetic scenes (240 boxes) it reaches precision and recall of 1.0, 2.11 mm mean face-centre error and 0.04&deg; mean face-normal error. The saturated results reflect an easy simulator (flat untextured faces, gaps between all boxes, Gaussian depth noise) and say nothing about a real trailer.</p>
+                        <div class="tech-tags"><span class="tag">Python</span><span class="tag">OpenCV</span><span class="tag">RGB-D</span><span class="tag">RANSAC</span><span class="tag">Pose estimation</span></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Pallet fork-pocket detection (draft; no link until the repo is public) -->
+            <div style="color: inherit;">
+                <div class="project-card">
+                    <div class="project-image"><img src="images/pallet-pocket-detect.jpg" alt="Synthetic depth image of a pallet with measured fork targets, inferred targets and ground-truth pockets marked"></div>
+                    <div class="project-content">
+                        <h3 class="project-title">Pallet Fork-Pocket Detection from Depth</h3>
+                        <p class="card-context">Personal project &middot; Dec 2026 &middot; Synthetic data only</p>
+                        <p class="project-description">Classical depth-only detection, with no deep learning, of pallet fork pockets for a forklift-mounted camera, with face pose and a simulated fork-insertion check. On 200 synthetic frames, pocket precision and recall are 1.0, with 0.30 cm mean centre error and 0.10&deg; mean yaw error; with 30 mm depth noise, recall is 0.975 and insertion success 0.966. The saturated numbers reflect an easy simulator (one standard pallet, flat floor, Gaussian noise) and say nothing about a real forklift.</p>
+                        <div class="tech-tags"><span class="tag">Python</span><span class="tag">OpenCV</span><span class="tag">Depth sensing</span><span class="tag">RANSAC</span><span class="tag">Template matching</span></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sample-tube level reading (draft; no link until the repo is public) -->
+            <div style="color: inherit;">
+                <div class="project-card">
+                    <div class="project-image"><img src="images/lab-tube-level.jpg" alt="Synthetic tube rack image beside detections: tube boxes, detected liquid surfaces, caps and empty slots"></div>
+                    <div class="project-content">
+                        <h3 class="project-title">Sample-Tube Presence and Liquid-Level Reading</h3>
+                        <p class="card-context">Personal project &middot; Dec 2026 &middot; Synthetic images only</p>
+                        <p class="project-description">Classical vision, with no deep learning, that reads a sample-tube rack from one front-view camera image: whether each tube is present and capped, and how full it is, flagging tubes under 30% fill. On 400 synthetic slots (318 tubes), presence and cap accuracy are 1.0 and the mean level error is 0.2% of tube height. The near-perfect numbers mostly reflect the simulator (exact rack geometry, plain background); nearly clear liquids are the weak point, with one 26% error when every liquid is nearly transparent.</p>
+                        <div class="tech-tags"><span class="tag">Python</span><span class="tag">OpenCV</span><span class="tag">Color analysis</span><span class="tag">Lab automation</span></div>
+                    </div>
+                </div>
+            </div>
+
             <!-- Project: Bundle Adjustment -->
             <a href="When Does Convex Bundle Adjustment Fail.pdf" target="_blank" style="text-decoration: none; color: inherit;">
                 <div class="project-card">

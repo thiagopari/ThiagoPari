@@ -148,6 +148,13 @@
         <figure><img src="../../images/lidar-3d-tracking.jpg" alt="Bird's-eye view of synthetic lidar points with detected boxes and object tracks"></figure>
         <p>A synthetic lidar detection and tracking baseline: DBSCAN clusters with fitted boxes, then a constant-velocity Kalman filter with Hungarian assignment. On 10 synthetic test sequences, detection mAP is 0.966 (car and pedestrian, 2 m BEV centre distance) and MOTA is 0.820 with the tracker. The scene is easy (flat ground, no clutter, static ego), so real-data numbers would be far lower, and the tracker's MOTA gain over raw detections comes entirely from keeping IDs.</p>
 
+        <h2 id="aerial-mot">Drone-Video Multi-Object Tracking, with a C++ Tracker Port</h2>
+        <p class="context">Personal project &middot; Dec 2026 &middot; Solo &middot; Real drone footage (VisDrone2019-MOT val)</p>
+        <div class="project-meta"><span class="meta-tag">Python</span><span class="meta-tag">C++17</span><span class="meta-tag">Eigen</span><span class="meta-tag">YOLO11</span><span class="meta-tag">SORT</span><span class="meta-tag">py-motmetrics</span></div>
+        <figure><img src="../../images/aerial-mot-tracks.jpg" alt="Drone view of basketball courts with pedestrian boxes coloured by track ID and short motion trails"></figure>
+        <p>An off-the-shelf YOLO11s VisDrone detector feeding SORT, which I wrote from the paper in numpy: a constant-velocity Kalman filter plus Hungarian matching on IoU. Scored with py-motmetrics on all 7 VisDrone2019-MOT val sequences (2,846 frames), the paper defaults reach MOTA 34.7 and IDF1 47.5; a setting tuned on that same val set reaches MOTA 38.9 and IDF1 54.7. Recall near 55% shows the detector is the bottleneck, and the Kalman filter mainly helps keep identities.</p>
+        <p>A header-only C++17 port (Eigen, its own Hungarian solver) matches the Python tracker's output exactly on all 7 sequences and runs the per-frame update in 9.3&nbsp;&micro;s at p50 against 402&nbsp;&micro;s for the numpy loop (about 40&times;, tracker only, one laptop CPU).</p>
+
     </div>
 </body>
 </html>

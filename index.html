@@ -698,6 +698,58 @@
                 </div>
             </a>
 
+            <!-- Project: Melt-Pool Anomaly Detection for Powder-Bed Fusion (meltpool-anomaly 5afbf12, numbers from notes/portfolio_handoff_meltpool-anomaly.md) -->
+            <a href="projects/meltpool-anomaly/index.html" style="text-decoration: none; color: inherit;">
+                <div class="project-card">
+                    <div class="project-image"><img src="images/meltpool-anomaly.png" alt="Synthetic melt-pool frames with ground truth and per-method defect flags"></div>
+                    <div class="project-content">
+                        <h3 class="project-title">Melt-Pool Anomaly Detection for Powder-Bed Fusion <span class="pill">In progress</span></h3>
+                        <p class="card-context">Personal project &middot; Dec 2026 &middot; AI-assisted &middot; Synthetic data</p>
+                        <p class="project-description">Frame-level anomaly detection for laser powder-bed fusion melt-pool images, on synthetic 32x32 coaxial-camera frames from a small energy-density simulator with four defect types (keyhole, lack of fusion, spatter, power dropout). Both feature methods, a hand-feature threshold rule and a Mahalanobis detector fitted on normal frames only, reach 0.997&ndash;0.998 AUROC and flag 104 and 103 of 104 defect segments at a pre-set 1% FPR. Pixel PCA reconstruction error scores only 0.78, because a dim dropout frame reconstructs too well. Easy synthetic cases, not field-ready.</p>
+                        <div class="tech-tags"><span class="tag">Python</span><span class="tag">NumPy</span><span class="tag">Anomaly detection</span><span class="tag">PCA</span><span class="tag">Mahalanobis</span></div>
+                    </div>
+                </div>
+            </a>
+
+            <!-- Project: Per-Layer Defect Detection for Camera-Watched 3D Printing (print-layer-defects 4530a49, numbers from notes/portfolio_handoff_print-layer-defects.md) -->
+            <a href="projects/print-layer-defects/index.html" style="text-decoration: none; color: inherit;">
+                <div class="project-card">
+                    <div class="project-image"><img src="images/print-layer-defects.png" alt="Observed synthetic print layers above their expected cross-sections, one column per defect class"></div>
+                    <div class="project-content">
+                        <h3 class="project-title">Per-Layer Defect Detection for Camera-Watched 3D Printing <span class="pill">In progress</span></h3>
+                        <p class="card-context">Personal project &middot; Dec 2026 &middot; AI-assisted &middot; Synthetic data</p>
+                        <p class="project-description">Per-layer defect detection for a camera-watched layer-by-layer 3D print: each layer image is compared with its sliced cross-section by a hand-tuned reference diff or by a small random forest on hand-made features, with a stop-the-print rule on top. Across 60 synthetic test prints with four defect types, the diff is very precise (0.98) but misses small debris (recall 0.29). The forest catches more (0.66) and stops 40 of 48 defective prints on time. Under unseen lighting drift, the diff stops all 12 clean prints and the forest 4 of 12.</p>
+                        <div class="tech-tags"><span class="tag">Python</span><span class="tag">NumPy</span><span class="tag">OpenCV</span><span class="tag">scikit-learn</span><span class="tag">Inspection</span></div>
+                    </div>
+                </div>
+            </a>
+
+            <!-- Project: Classical Vision Alignment for a Wafer Handler (wafer-align-vision 0c8d7a0, numbers from notes/portfolio_handoff_wafer-align-vision.md) -->
+            <a href="projects/wafer-align-vision/index.html" style="text-decoration: none; color: inherit;">
+                <div class="project-card">
+                    <div class="project-image"><img src="images/wafer-align-vision.png" alt="Synthetic wafer image with the fitted circle, centre and notch direction"></div>
+                    <div class="project-content">
+                        <h3 class="project-title">Classical Vision Alignment for a Wafer Handler <span class="pill">In progress</span></h3>
+                        <p class="card-context">Personal project &middot; Dec 2026 &middot; AI-assisted &middot; Simulation only</p>
+                        <p class="project-description">Classical (no deep learning) vision alignment for a wafer handler, in simulation: from one top-down image it finds the wafer centre (outlier-rejecting circle fit) and the notch or flat angle, computes the corrective move, and checks a simulated place against tolerance. On 200 synthetic wafers the centre error is far below a blob-centroid baseline (2.9 vs 130 &micro;m at an assumed 250 &micro;m/px scale), and 97% of places land within tolerance. Under blur or heavy edge chips the notch search picks the wrong dip, and placement drops to 54% and 67%.</p>
+                        <div class="tech-tags"><span class="tag">Python</span><span class="tag">NumPy</span><span class="tag">SciPy</span><span class="tag">OpenCV</span><span class="tag">Metrology</span></div>
+                    </div>
+                </div>
+            </a>
+
+            <!-- Project: 6-DoF Solar-Panel Pose for Rail Mounting (solar-panel-pose 6afebb0, numbers from notes/portfolio_handoff_solar-panel-pose.md) -->
+            <a href="projects/solar-panel-pose/index.html" style="text-decoration: none; color: inherit;">
+                <div class="project-card">
+                    <div class="project-image"><img src="images/solar-panel-pose.jpg" alt="Synthetic frame of a solar panel above a mounting rail with the fitted outline and grid lines"></div>
+                    <div class="project-content">
+                        <h3 class="project-title">6-DoF Solar-Panel Pose for Rail Mounting <span class="pill">In progress</span></h3>
+                        <p class="card-context">Personal project &middot; Dec 2026 &middot; AI-assisted &middot; Synthetic data</p>
+                        <p class="project-description">Classical (no deep learning) 6-DoF pose estimation of a solar panel being lowered onto a mounting rail, from one synthetic RGB frame: outline detection, edge and grid-line fitting, PnP, then the corrective move and a landing-tolerance check. Over 200 frames with glare and a gripper partly covering the panel, refining with the grid lines cuts mean rotation error about 2.5x (0.092&deg; &rarr; 0.036&deg;). Tolerances are assumed and the scenes are easy (known intrinsics, no lens distortion).</p>
+                        <div class="tech-tags"><span class="tag">Python</span><span class="tag">NumPy</span><span class="tag">OpenCV</span><span class="tag">PnP</span><span class="tag">Pose estimation</span></div>
+                    </div>
+                </div>
+            </a>
+
             <!-- Project: 12-DOF Quadruped -->
             <div style="color: inherit;">
                 <div class="project-card" data-circuit="yellow" style="--card-circuit: #f4c430;">

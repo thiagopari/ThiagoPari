@@ -697,6 +697,18 @@
                 Sub-pixel measurement of 10&ndash;500 &micro;m printed features vs CAD in simulated microscope images: 0.63 &micro;m mean abs error at 10&ndash;15 &micro;m, 0.08 &micro;m at 200&ndash;500 &micro;m.
             </li>
             <li>
+                <a href="projects/mri-motion-artifact/index.html">MRI Motion-Artifact Detection and Correction (Synthetic k-space)</a> <span class="when">&middot; Dec 2026 &middot; AI-assisted &middot; Synthetic data</span><br>
+                Flags and corrects simulated rigid motion in synthetic multi-coil k-space: detection AUC 0.853, severe-motion SSIM 0.711 &rarr; 0.790 with autofocus. Not clinical data, not a medical device. Built with AI coding agents; my part was the spec and checking the results.
+            </li>
+            <li>
+                <a href="projects/needle-steering-sim/index.html">Bevel-Tip Needle Steering in Simulated Tissue</a> <span class="when">&middot; Dec 2026 &middot; AI-assisted &middot; Synthetic data</span><br>
+                RRT + EKF + three controllers for a simulated bevel-tip needle: 0.36 mm targeting error and 1.00 success with duty-cycle feedback vs 2.09 mm and 0.52 open-loop (100 scenes). Kinematics only. Built with AI coding agents; my part was the spec and checking the results.
+            </li>
+            <li>
+                <a href="projects/food-grasp-depth/index.html">Food Grasp-Point Selection from Depth (Synthetic Trays)</a> <span class="when">&middot; Dec 2026 &middot; AI-assisted &middot; Synthetic data</span><br>
+                Suction and 3-finger grasp points from one noisy depth image of cluttered synthetic trays: first-pick success 0.897 / 0.873 (learned) vs 0.847 / 0.743 (highest point), scored by a hand-written proxy, not physics. Built with AI coding agents; my part was the spec and checking the results.
+            </li>
+            <li>
                 <a href="projects/layer-scan-heightmap/index.html">Simulated Layer Scanning and Nozzle Correction for Inkjet 3D Printing</a> <span class="when">&middot; Dec 2026 &middot; AI-assisted &middot; Synthetic data</span><br>
                 Simulated structured-light scans of each printed layer vs the sliced-CAD target, with bad-nozzle detection and per-nozzle correction.
             </li>

@@ -135,7 +135,7 @@
         <p>Ablations on a synthetic wrist PPG signal show where motion-artifact removal breaks, using a 3-axis accelerometer as the motion reference: spectral subtraction fails first under accelerometer noise, and a multi-channel NLMS adaptive filter fails on coupling the accelerometer can't see. With the default near-linear leak, which matches NLMS's assumption, NLMS with peak tracking cuts running error from 12.7 to 1.44 bpm against a plain spectral peak that locks onto step cadence. Walking is its weak spot (3.72 vs 3.41 bpm for spectral subtraction).</p>
         <p>Arm swing falls from 18.05 to 1.38 bpm mean absolute error. The near-perfect NLMS numbers come from the leak model, so the ablations are the result that matters. Every number was re-run from a clean copy of the repo on Dec 10 and matched the committed results.</p>
         <h2>Limits</h2>
-        <ul><li>Synthetic only: no public dataset or real wrist recordings.</li><li>NLMS looks near-perfect by construction, because the leak is nearly linear in the accelerometer.</li><li>Walking is worse with NLMS than with spectral subtraction, and a few windows fail badly.</li><li>A signal-processing exercise, not a medical device or medical claim.</li><li>Not based on any company's data, products or methods.</li></ul>
+        <ul><li>Synthetic only: no public dataset or real wrist recordings.</li><li>NLMS looks near-perfect by construction, because the leak is nearly linear in the accelerometer.</li><li>Walking is worse with NLMS than with spectral subtraction, and a few windows fail badly.</li><li>A signal-processing exercise only.</li><li>Not based on any company's data, products or methods.</li></ul>
     </div>
 </body>
 </html>

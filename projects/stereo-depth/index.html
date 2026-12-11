@@ -203,6 +203,7 @@
             <li>One hand-set SGBM configuration with no WLS or other post-filter. Filling its holes changes its numbers; before filling it covers 75.0% (Middlebury) and 77.3% (ETH3D) of pixels.</li>
             <li>Occluded pixels, where stereo is hardest, are not scored. ETH3D's ground truth covers only 30&ndash;89% of pixels per pair.</li>
             <li>Timing is a rough guide: batch 1, a laptop GPU shared with another process, and the pure-PyTorch correlation rather than the faster CUDA kernel.</li>
+            <li>Rebuilding from a clean clone needs an NVIDIA GPU with CUDA (there is no CPU path) and about 280 MB of data and weight downloads.</li>
             <li>All scenes are ground-level. Nothing here says how either method does on aerial or motion-blurred imagery.</li>
         </ul>
 

@@ -132,7 +132,7 @@
         <figure><img src="../../images/voxel-collision-check.png" alt="Two simulated 3-DOF arms in a workcell with box obstacles and voxel occupancy"></figure>
 
         <h2>What it does</h2>
-        <p>Two 3-DOF arms with capsule links share a workcell with 5 boxes. A small PRM (60 nodes per arm) plans 200 two-arm queries, once with exact capsule distance checks and once with swept-voxel occupancy precomputed per roadmap edge, so a check is one bitwise AND. Over 31,355 checks, 13.0 % collide with an obstacle and 21.5 % arm against arm (exact checker).</p>
+        <p>Two 3-DOF arms with capsule links share a workcell with 5 boxes. A small PRM (60 nodes per arm) plans 200 two-arm queries, once with exact capsule distance checks and once with swept-voxel occupancy precomputed per roadmap edge, so a check is one bitwise AND. Over 31,355 checks, the exact checker finds 13.0 % of obstacle edge checks and 21.5 % of arm-against-arm checks colliding.</p>
         <h2>Results</h2>
         <div class="table-wrap"><table>
             <thead><tr><th>Checker</th><th>Planning success</th><th>Missed collisions (obstacle)</th><th>False positives (obstacle / arm-arm)</th></tr></thead>
@@ -146,7 +146,8 @@
         <p>Conservative 4 cm voxels take 5.4 MB per roadmap. Conservative voxels are safe but block edges near obstacles; centre-sampled voxels plan everything but miss real collisions. Every metric was re-run on Dec 10 and matched the committed results (107 of 107).</p>
         <h2>Limits</h2>
         <ul><li>Synthetic, easy workcell: 3-DOF arms and 5 boxes, no real robot or sensor data.</li>
-            <li>Check speed depends on the machine and is not compared here.</li></ul>
+            <li>Check speed depends on the machine and is not compared here.</li>
+            <li>&ldquo;Exact&rdquo; is this repo&rsquo;s own conservative advancement (1 mm contact), not benchmarked against FCL or any other collision library. The roadmap is sparse (60 nodes per arm), and only one arm moves at a time.</li></ul>
     </div>
 </body>
 </html>

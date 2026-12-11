@@ -143,7 +143,8 @@
         <p>Accuracy counts segments, not items: segmentation finds 75.8 % of the items, and 34 segments merge touching items. Every metric was re-run on Dec 10 and matched the committed results (312 of 312).</p>
         <h2>Limits</h2>
         <ul><li>Synthetic frames only. PET and HDPE are separable here because of how the simulator draws them; real PET, HDPE and PP can look the same.</li>
-            <li>Per-class stream recovery is 64&ndash;80 %.</li></ul>
+            <li>Per-class stream recovery is 64&ndash;80 %.</li>
+            <li>Purity is optimistic: it is counted per segment by majority item, so minority items inside a merged segment are not counted as contamination. About a quarter of items are lost to merges.</li></ul>
     </div>
 </body>
 </html>

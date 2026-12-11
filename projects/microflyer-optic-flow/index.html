@@ -133,7 +133,7 @@
         <figure><img src="../../images/microflyer-optic-flow.png" alt="Estimated and true height and velocity over a synthetic flight"></figure>
 
         <h2>What it does</h2>
-        <p>Seeded hover-and-dash flights (height 0.25&ndash;1.4 m, speed up to 0.98 m/s, tilt and 1.5&ndash;6 Hz wobble) are rendered over synthetic ground textures for a downward 60&deg; camera at 64, 32 and 16 px with shot and read noise. Flow comes from pyramidal Lucas-Kanade or Srinivasan's image-interpolation (I2A) method, derotated with the 500 Hz gyro, and an EKF with state [vx, vy, h, vz] fuses it with an optional 10 Hz 1-D range sensor.</p>
+        <p>Seeded hover-and-dash flights (height 0.25&ndash;1.4 m, speed up to 0.98 m/s, tilt and 1.5&ndash;6 Hz wobble) are rendered over synthetic ground textures for a downward camera (60&deg; field of view) at 64, 32 and 16 px with shot and read noise. Flow comes from pyramidal Lucas-Kanade or Srinivasan's image-interpolation (I2A) method, derotated with the 500 Hz gyro, and an EKF with state [vx, vy, h, vz] fuses it with an optional 10 Hz 1-D range sensor.</p>
         <p>Over 20 seeds &times; 3 textures, LK at 64 px with range reaches 0.020 m/s velocity RMSE and 0.006 m height RMSE (I2A: 0.028 m/s). Gyro derotation matters most: flow error falls from 0.668 to 0.052 1/s, and without it velocity RMSE is 0.285 m/s, 14&times; worse. At 16 px LK reaches 0.118 m/s and I2A 0.056 m/s; without range, LK at 16 px diverges in 18% of flights.</p>
         <figure><img src="media/rmse_vs_resolution.png" alt="Velocity and height RMSE against camera resolution for LK and I2A, with and without range"><figcaption>RMSE vs camera resolution, LK and I2A, range on and off.</figcaption></figure>
         <h2>Height without a range sensor</h2>

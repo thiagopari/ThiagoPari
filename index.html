@@ -480,7 +480,7 @@
                     <div class="project-content">
                         <h3 class="project-title">Lidar &amp; Radar Odometry and Tracking <span class="pill">In progress</span></h3>
                         <p class="card-context">Personal projects &middot; Oct &ndash; Dec 2026 &middot; Solo &middot; Real KITTI scans (lidar odometry), synthetic data (radar, tracking)</p>
-                        <p class="project-description">Where range-sensor pipelines break. On real KITTI scans, KISS-ICP shrugs off 90% random point dropout while cutting to 8 rings breaks GICP. On synthetic radar scans, Doppler RANSAC drifts 1.1% against 11.3% for ICP, and a DBSCAN + Kalman lidar tracker reaches MOTA 0.820 on an easy synthetic scene.</p>
+                        <p class="project-description">Where range-sensor pipelines break. On real KITTI scans, KISS-ICP shrugs off 90% random point dropout while cutting to 8 rings breaks GICP. On synthetic radar scans, a 1&deg; mount-yaw error pushes Doppler RANSAC from 1.1% to 79% drift while ICP holds near 12.6%, and a DBSCAN + Kalman lidar tracker cuts ID switches from 1,826 to 24 on an easy synthetic scene.</p>
                         <ul class="exp-list">
                             <li><a href="projects/lidar-odometry/index.html">LiDAR Odometry Under Degradation</a></li>
                             <li><a href="projects/lidar-radar-tracking/index.html#radar-odometry">Radar Odometry: Doppler vs ICP</a></li>

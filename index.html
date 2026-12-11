@@ -659,6 +659,45 @@
                 </div>
             </a>
 
+            <!-- Project: Swept-Voxel vs Exact Collision Checking for a 2-Arm PRM (voxel-collision-check 8e7ac35, numbers from notes/portfolio_handoff_voxel-collision-check.md) -->
+            <a href="projects/voxel-collision-check/index.html" style="text-decoration: none; color: inherit;">
+                <div class="project-card">
+                    <div class="project-image"><img src="images/voxel-collision-check.png" alt="Two simulated 3-DOF arms in a workcell with box obstacles and voxel occupancy"></div>
+                    <div class="project-content">
+                        <h3 class="project-title">Swept-Voxel vs Exact Collision Checking for a 2-Arm PRM <span class="pill">In progress</span></h3>
+                        <p class="card-context">Personal project &middot; Dec 2026 &middot; AI-assisted &middot; Synthetic data</p>
+                        <p class="project-description">Two 3-DOF robot arms share a synthetic workcell, and the project compares exact capsule distance checks against precomputed swept-voxel occupancy (one bitwise AND per check) as the collision checker of a small 2-arm PRM. Conservative 4 cm voxels never miss a collision in 31,355 checks, at the cost of 29 % false positives on obstacle edges, and plan 31 % of the 200 queries vs 100 % for the exact checker. Centre-sampled voxels plan every query, but only 55 % of the 2 cm paths are actually collision-free.</p>
+                        <div class="tech-tags"><span class="tag">Python</span><span class="tag">NumPy</span><span class="tag">SciPy</span><span class="tag">Motion planning</span><span class="tag">PRM</span></div>
+                    </div>
+                </div>
+            </a>
+
+            <!-- Project: Conveyor Item Counting with Kalman + Hungarian Tracking (conveyor-item-count e22979a, numbers from notes/portfolio_handoff_conveyor-item-count.md) -->
+            <a href="projects/conveyor-item-count/index.html" style="text-decoration: none; color: inherit;">
+                <div class="project-card">
+                    <div class="project-image"><img src="images/conveyor-item-count.png" alt="Synthetic conveyor frame with tracked items, their IDs and the counting line"></div>
+                    <div class="project-content">
+                        <h3 class="project-title">Conveyor Item Counting with Kalman + Hungarian Tracking <span class="pill">In progress</span></h3>
+                        <p class="card-context">Personal project &middot; Dec 2026 &middot; AI-assisted &middot; Synthetic data</p>
+                        <p class="project-description">Counts items crossing a line on a simulated conveyor with classical segmentation, a constant-velocity Kalman tracker and Hungarian assignment, with no deep learning. Over 30 synthetic sequences the tracker's count error is 0.87 items per sequence vs 1.57 for a naive line-crossing counter, and it is exactly right on 47 % of sequences vs 23 %. MOTA 0.926.</p>
+                        <div class="tech-tags"><span class="tag">Python</span><span class="tag">OpenCV</span><span class="tag">NumPy</span><span class="tag">SciPy</span><span class="tag">Kalman filter</span></div>
+                    </div>
+                </div>
+            </a>
+
+            <!-- Project: Recyclables Sorting from One Overhead Camera (recyclables-stream 8dcd329, numbers from notes/portfolio_handoff_recyclables-stream.md) -->
+            <a href="projects/recyclables-stream/index.html" style="text-decoration: none; color: inherit;">
+                <div class="project-card">
+                    <div class="project-image"><img src="images/recyclables-stream.png" alt="Synthetic overhead conveyor frame with segmented recyclables and their predicted classes"></div>
+                    <div class="project-content">
+                        <h3 class="project-title">Recyclables Sorting from One Overhead Camera <span class="pill">In progress</span></h3>
+                        <p class="card-context">Personal project &middot; Dec 2026 &middot; AI-assisted &middot; Synthetic data</p>
+                        <p class="project-description">Sorts recyclables on a simulated conveyor from one overhead RGB camera. Belt subtraction segments the items, 23 shape/colour/texture features feed a small random forest, and five simulated pickers take their class. On 40 held-out synthetic frames the forest reaches 95.2 % accuracy (macro F1 0.944) and 93.7 % mean picked-stream purity, vs 38.7 % accuracy for a colour-only rule. With heavy dirt and stickers it still gets 86.3 %.</p>
+                        <div class="tech-tags"><span class="tag">Python</span><span class="tag">NumPy</span><span class="tag">scikit-learn</span><span class="tag">Segmentation</span><span class="tag">Classification</span></div>
+                    </div>
+                </div>
+            </a>
+
             <!-- Project: 12-DOF Quadruped -->
             <div style="color: inherit;">
                 <div class="project-card" data-circuit="yellow" style="--card-circuit: #f4c430;">

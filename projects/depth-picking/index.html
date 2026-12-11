@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Depth Perception for Picking - Thiago Pari</title>
+    <meta name="description" content="Four classical depth and vision projects for picking: RGB-D box faces, pallet fork pockets, sample-tube levels, and a time-of-flight depth camera simulator.">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #ffffff;
+        }
+        header {
+            background: #fff;
+            border-bottom: 1px solid #e0e0e0;
+            padding: 1.5rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .logo { font-size: 1.5rem; font-weight: 700; color: #222; text-decoration: none; }
+        nav ul { display: flex; gap: 2rem; list-style: none; }
+        nav a { color: #555; text-decoration: none; font-weight: 500; transition: color 0.3s; }
+        nav a:hover { color: #1565c0; }
+        .project-header { max-width: 900px; margin: 3rem auto 2rem; padding: 0 2rem; }
+        .project-header h1 { font-size: 2.5rem; font-weight: 700; color: #222; margin-bottom: 1rem; line-height: 1.2; }
+        .context { color: #666; margin-bottom: 1rem; }
+        .project-meta { display: flex; gap: 1rem; flex-wrap: wrap; margin-bottom: 1.5rem; }
+        .meta-tag {
+            background: #e3f2fd;
+            color: #1565c0;
+            padding: 0.4rem 1rem;
+            border-radius: 4px;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+        .btn-row { display: flex; gap: 1rem; flex-wrap: wrap; }
+        .btn {
+            display: inline-block;
+            padding: 0.6rem 1.2rem;
+            border-radius: 4px;
+            border: 1px solid #1976d2;
+            color: #1976d2;
+            text-decoration: none;
+            font-weight: 500;
+        }
+        .btn-primary { background: #1976d2; color: #fff; }
+        .btn:hover { background: #1565c0; border-color: #1565c0; color: #fff; }
+        .project-content { max-width: 900px; margin: 0 auto; padding: 0 2rem 4rem; }
+        .project-content h2 { font-size: 1.8rem; font-weight: 700; color: #222; margin: 3rem 0 1rem; }
+        .project-content p { color: #555; margin-bottom: 1rem; line-height: 1.8; }
+        .project-content ul, .project-content ol { margin-left: 2rem; margin-bottom: 1rem; }
+        .project-content li { color: #555; margin-bottom: 0.5rem; line-height: 1.8; }
+        figure { margin: 2rem 0; }
+        figure img { width: 100%; border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
+        figcaption { color: #666; font-size: 0.9rem; text-align: center; margin-top: 0.75rem; }
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+        .stat-card { background: #f5f5f5; padding: 1.5rem; border-radius: 8px; text-align: center; }
+        .stat-value { font-size: 2rem; font-weight: 700; color: #1976d2; margin-bottom: 0.5rem; }
+        .stat-label { color: #666; font-size: 0.9rem; }
+        .table-wrap { overflow-x: auto; margin: 1.5rem 0; }
+        table { border-collapse: collapse; width: 100%; font-size: 0.92rem; }
+        th, td { text-align: left; padding: 0.5rem 0.75rem; border-bottom: 1px solid #e0e0e0; color: #555; }
+        th { color: #222; background: #f5f5f5; }
+        .highlight-box {
+            background: #e8f5e9;
+            border-left: 4px solid #4caf50;
+            padding: 1rem 1.5rem;
+            margin: 1.5rem 0;
+            border-radius: 4px;
+        }
+        code {
+            background: #f5f5f5;
+            padding: 0.2rem 0.4rem;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9em;
+        }
+        @media (max-width: 768px) {
+            .header-content { flex-direction: column; gap: 1rem; }
+            nav ul { gap: 1rem; }
+            .project-header h1 { font-size: 2rem; }
+            header { position: static; }
+        }
+        @media print {
+            header { position: static; }
+            nav { display: none; }
+            figure, .stat-card, tr { break-inside: avoid; }
+        }
+    </style>
+    <link rel="stylesheet" href="../../assets/css/boulder.css">
+    <script src="../../assets/js/boulder.js" defer></script>
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <a href="../../index.html" class="logo">Thiago Pari</a>
+            <nav>
+                <ul>
+                    <li><a href="../../index.html#experience">Experience</a></li>
+                    <li><a href="../../index.html#projects">Projects</a></li>
+                    <li><a href="../../index.html#contact">Contact</a></li>
+                    <li><a href="../../Pari Resume.pdf" target="_blank">Resume</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <div class="project-header">
+        <h1>Depth Perception for Picking</h1>
+        <p class="context">Four classical (no deep learning) depth and vision projects on synthetic data. All are drafts with no public repo yet.</p>
+    </div>
+
+    <div class="project-content">
+
+        <h2 id="box-pose">RGB-D Box Face Detection and Pick Pose</h2>
+        <p class="context">Personal project &middot; Dec 2026 &middot; Synthetic data only</p>
+        <div class="project-meta"><span class="meta-tag">Python</span><span class="meta-tag">OpenCV</span><span class="meta-tag">RGB-D</span><span class="meta-tag">RANSAC</span><span class="meta-tag">Pose estimation</span></div>
+        <figure><img src="../../images/trailer-box-pose.jpg" alt="Synthetic box wall: RGB image, depth image, and detected box faces with the next pick in red"></figure>
+        <p>Classical RGB-D detection, with no deep learning, of cardboard box faces in a synthetic trailer wall, with face pose and a next-box-to-pick rule. On 20 synthetic scenes (240 boxes) it reaches precision and recall of 1.0, 2.11 mm mean face-centre error and 0.04&deg; mean face-normal error. The saturated results reflect an easy simulator (flat untextured faces, gaps between all boxes, Gaussian depth noise) and say nothing about a real trailer.</p>
+
+        <h2 id="pallet-pockets">Pallet Fork-Pocket Detection from Depth</h2>
+        <p class="context">Personal project &middot; Dec 2026 &middot; Synthetic data only</p>
+        <div class="project-meta"><span class="meta-tag">Python</span><span class="meta-tag">OpenCV</span><span class="meta-tag">Depth sensing</span><span class="meta-tag">RANSAC</span><span class="meta-tag">Template matching</span></div>
+        <figure><img src="../../images/pallet-pocket-detect.jpg" alt="Synthetic depth image of a pallet with measured fork targets, inferred targets and ground-truth pockets marked"></figure>
+        <p>Classical depth-only detection, with no deep learning, of pallet fork pockets for a forklift-mounted camera, with face pose and a simulated fork-insertion check. On 200 synthetic frames, pocket precision and recall are 1.0, with 0.30 cm mean centre error and 0.10&deg; mean yaw error; with 30 mm depth noise, recall is 0.975 and insertion success 0.966. The saturated numbers reflect an easy simulator (one standard pallet, flat floor, Gaussian noise) and say nothing about a real forklift.</p>
+
+        <h2 id="tube-level">Sample-Tube Presence and Liquid-Level Reading</h2>
+        <p class="context">Personal project &middot; Dec 2026 &middot; Synthetic images only</p>
+        <div class="project-meta"><span class="meta-tag">Python</span><span class="meta-tag">OpenCV</span><span class="meta-tag">Color analysis</span><span class="meta-tag">Lab automation</span></div>
+        <figure><img src="../../images/lab-tube-level.jpg" alt="Synthetic tube rack image beside detections: tube boxes, detected liquid surfaces, caps and empty slots"></figure>
+        <p>Classical vision, with no deep learning, that reads a sample-tube rack from one front-view camera image: whether each tube is present and capped, and how full it is, flagging tubes under 30% fill. On 400 synthetic slots (318 tubes), presence and cap accuracy are 1.0 and the mean level error is 0.2% of tube height. The near-perfect numbers mostly reflect the simulator (exact rack geometry, plain background); nearly clear liquids are the weak point, with one 26% error when every liquid is nearly transparent.</p>
+
+        <h2 id="tof-simulator">Time-of-Flight Depth Camera Simulator</h2>
+        <p class="context">Personal project &middot; Dec 2026 &middot; Simulation only</p>
+        <div class="project-meta"><span class="meta-tag">Python</span><span class="meta-tag">NumPy</span><span class="meta-tag">ROS 2</span><span class="meta-tag">Time-of-flight</span><span class="meta-tag">Sensor simulation</span></div>
+        <figure><img src="../../images/tof-sensor-sim.jpg" alt="Simulated time-of-flight point cloud of a box in front of a wall, with a top view marking flying pixels in red between box and wall"></figure>
+        <p>A continuous-wave time-of-flight depth camera simulator with a ROS 2 point-cloud publisher. It is an idealised simulated sensor, and no number here was measured on hardware. Dual-frequency unwrapping has a 0.9% error rate at 4 m and 20.5% at 6 m, and a filter cuts flying pixels from 544 to 0.3 per frame. Negative result: the multipath (MPI) flag scores AUROC 0.44 against final-range error above 1 cm, no better than chance.</p>
+
+    </div>
+</body>
+</html>

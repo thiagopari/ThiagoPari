@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3D Reconstruction Under Degradation - Thiago Pari</title>
+    <meta name="description" content="Three reconstruction studies: underwater SfM degradation, robustness of convex bundle adjustment, and CPU Gaussian splatting.">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #ffffff;
+        }
+        header {
+            background: #fff;
+            border-bottom: 1px solid #e0e0e0;
+            padding: 1.5rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .logo { font-size: 1.5rem; font-weight: 700; color: #222; text-decoration: none; }
+        nav ul { display: flex; gap: 2rem; list-style: none; }
+        nav a { color: #555; text-decoration: none; font-weight: 500; transition: color 0.3s; }
+        nav a:hover { color: #1565c0; }
+        .project-header { max-width: 900px; margin: 3rem auto 2rem; padding: 0 2rem; }
+        .project-header h1 { font-size: 2.5rem; font-weight: 700; color: #222; margin-bottom: 1rem; line-height: 1.2; }
+        .context { color: #666; margin-bottom: 1rem; }
+        .project-meta { display: flex; gap: 1rem; flex-wrap: wrap; margin-bottom: 1.5rem; }
+        .meta-tag {
+            background: #e3f2fd;
+            color: #1565c0;
+            padding: 0.4rem 1rem;
+            border-radius: 4px;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+        .btn-row { display: flex; gap: 1rem; flex-wrap: wrap; }
+        .btn {
+            display: inline-block;
+            padding: 0.6rem 1.2rem;
+            border-radius: 4px;
+            border: 1px solid #1976d2;
+            color: #1976d2;
+            text-decoration: none;
+            font-weight: 500;
+        }
+        .btn-primary { background: #1976d2; color: #fff; }
+        .btn:hover { background: #1565c0; border-color: #1565c0; color: #fff; }
+        .project-content { max-width: 900px; margin: 0 auto; padding: 0 2rem 4rem; }
+        .project-content h2 { font-size: 1.8rem; font-weight: 700; color: #222; margin: 3rem 0 1rem; }
+        .project-content p { color: #555; margin-bottom: 1rem; line-height: 1.8; }
+        .project-content ul, .project-content ol { margin-left: 2rem; margin-bottom: 1rem; }
+        .project-content li { color: #555; margin-bottom: 0.5rem; line-height: 1.8; }
+        figure { margin: 2rem 0; }
+        figure img { width: 100%; border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
+        figcaption { color: #666; font-size: 0.9rem; text-align: center; margin-top: 0.75rem; }
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+        .stat-card { background: #f5f5f5; padding: 1.5rem; border-radius: 8px; text-align: center; }
+        .stat-value { font-size: 2rem; font-weight: 700; color: #1976d2; margin-bottom: 0.5rem; }
+        .stat-label { color: #666; font-size: 0.9rem; }
+        .table-wrap { overflow-x: auto; margin: 1.5rem 0; }
+        table { border-collapse: collapse; width: 100%; font-size: 0.92rem; }
+        th, td { text-align: left; padding: 0.5rem 0.75rem; border-bottom: 1px solid #e0e0e0; color: #555; }
+        th { color: #222; background: #f5f5f5; }
+        .highlight-box {
+            background: #e8f5e9;
+            border-left: 4px solid #4caf50;
+            padding: 1rem 1.5rem;
+            margin: 1.5rem 0;
+            border-radius: 4px;
+        }
+        code {
+            background: #f5f5f5;
+            padding: 0.2rem 0.4rem;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9em;
+        }
+        @media (max-width: 768px) {
+            .header-content { flex-direction: column; gap: 1rem; }
+            nav ul { gap: 1rem; }
+            .project-header h1 { font-size: 2rem; }
+            header { position: static; }
+        }
+        @media print {
+            header { position: static; }
+            nav { display: none; }
+            figure, .stat-card, tr { break-inside: avoid; }
+        }
+    </style>
+    <link rel="stylesheet" href="../../assets/css/boulder.css">
+    <script src="../../assets/js/boulder.js" defer></script>
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <a href="../../index.html" class="logo">Thiago Pari</a>
+            <nav>
+                <ul>
+                    <li><a href="../../index.html#experience">Experience</a></li>
+                    <li><a href="../../index.html#projects">Projects</a></li>
+                    <li><a href="../../index.html#contact">Contact</a></li>
+                    <li><a href="../../Pari Resume.pdf" target="_blank">Resume</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <div class="project-header">
+        <h1>3D Reconstruction Under Degradation</h1>
+        <p class="context">Three reconstruction studies on one page. The underwater SfM study has its own full page and the bundle-adjustment work has a report (PDF); the Gaussian splatting project is a draft with no public repo yet.</p>
+    </div>
+
+    <div class="project-content">
+
+        <h2 id="underwater-sfm">Underwater SfM Degradation Study</h2>
+        <p class="context">Personal research project &middot; Jul &ndash; Nov 2026 &middot; Solo</p>
+        <div class="project-meta"><span class="meta-tag">Python</span><span class="meta-tag">COLMAP</span><span class="meta-tag">PyTorch</span><span class="meta-tag">Computer Vision</span><span class="meta-tag">SfM</span></div>
+        <figure><img src="../../images/underwater-sfm-card.jpg" alt="Dense SfM point clouds of the same building from clear-air images and Jerlov 1C, 3C and 5C water renders: 30, 30, 16 and 5 of 30 cameras registered"></figure>
+        <p>Physics-based underwater renderer (measured Jerlov optics, camera noise) feeding COLMAP, scored against a clear-air reference over 64 seeded runs. SfM keeps one map up to optical depth 2.4 (attenuation &times; range), splits at 2.7 and loses cameras from 3.2. Relocalizing into a map built once in clear water keeps it in one piece at 2.7 (30 and 25 of 30 cameras, against 17 and 16 from scratch).</p>
+        <div class="btn-row"><a class="btn btn-primary" href="../underwater-sfm/index.html">Full project page &rarr;</a></div>
+
+        <h2 id="convex-ba">Robustness Analysis of Convex Bundle Adjustment</h2>
+        <p class="context">Course project, EECE 5550 Mobile Robotics &middot; Nov &ndash; Dec 2025 &middot; Team of 2</p>
+        <div class="project-meta"><span class="meta-tag">Python</span><span class="meta-tag">SDP Optimization</span><span class="meta-tag">Bundle Adjustment</span><span class="meta-tag">COLMAP</span><span class="meta-tag">UniDepth</span></div>
+        <figure><img src="../../images/bundle-adjustment-unidepth.jpg" alt="Convex Bundle Adjustment Analysis"></figure>
+        <p>Stress-tested XM, a convex SDP bundle-adjustment pipeline, under severe image blur and ill-conditioned problems. COLMAP feature matching was the bottleneck (match retention fell to 5.7% under severe blur), while the SDP relaxation stayed tight (rank &le; 3) in every tested case (tight is not the same as correct, as the report notes). Report (PDF).</p>
+        <div class="btn-row"><a class="btn btn-primary" href="../../When%20Does%20Convex%20Bundle%20Adjustment%20Fail.pdf" target="_blank">Report (PDF) &rarr;</a></div>
+
+        <h2 id="gaussian-splatting">CPU Gaussian Splatting Reconstruction</h2>
+        <p class="context">Personal project &middot; Dec 2026 &middot; Synthetic scene only</p>
+        <div class="project-meta"><span class="meta-tag">Python</span><span class="meta-tag">NumPy</span><span class="meta-tag">Gaussian splatting</span><span class="meta-tag">3D reconstruction</span></div>
+        <figure><img src="../../images/gaussian-splat-recon.jpg" alt="Held-out view: ground truth, unoptimized Gaussians, and optimized Gaussians side by side"></figure>
+        <p>3D Gaussian splatting written in NumPy, with no torch and no GPU, fit to renders of a synthetic scene from a robot-style camera path. On held-out views, 1000 Adam iterations take 500 Gaussians from 15.08 to 20.64 dB PSNR (SSIM 0.476 to 0.834) against the unoptimized start. The scene is simple and the images are 64&times;48, so the reconstructions are blurry and say nothing about real captures.</p>
+
+    </div>
+</body>
+</html>

@@ -618,6 +618,45 @@
                 </div>
             </div>
 
+            <!-- Lidar-camera calibration check (draft; no link until the repo is public) -->
+            <div style="color: inherit;">
+                <div class="project-card">
+                    <div class="project-image"><img src="images/lidar-camera-calib-check.jpg" alt="Camera image with lidar edge points projected through the candidate extrinsic"></div>
+                    <div class="project-content">
+                        <h3 class="project-title">Lidar&ndash;Camera Extrinsic Calibration Check</h3>
+                        <p class="card-context">Personal project &middot; Dec 2026 &middot; Synthetic data only</p>
+                        <p class="project-description">Checks whether a lidar-camera extrinsic is still correct, on a synthetic ray-cast scene with no real dataset. A combined edge and checkerboard score reaches AUROC 0.993 over all perturbations, and at 5% false positives it detects 92.5% of 0.1&deg; rotations and 95% of 1 cm translations. Caveat: the checkerboard term uses ground-truth board geometry, so it is close to an oracle. The more realistic edge-only score reaches AUROC 0.90 overall and separates 0.1&deg; and 1 cm poorly (about 0.64 and 0.67).</p>
+                        <div class="tech-tags"><span class="tag">Python</span><span class="tag">OpenCV</span><span class="tag">NumPy</span><span class="tag">Lidar</span><span class="tag">Calibration</span></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Lidar 3D tracking (draft; no link until the repo is public) -->
+            <div style="color: inherit;">
+                <div class="project-card">
+                    <div class="project-image"><img src="images/lidar-3d-tracking.jpg" alt="Bird's-eye view of synthetic lidar points with detected boxes and object tracks"></div>
+                    <div class="project-content">
+                        <h3 class="project-title">Lidar 3D Detection and Multi-Object Tracking</h3>
+                        <p class="card-context">Personal project &middot; Dec 2026 &middot; Synthetic data only</p>
+                        <p class="project-description">A synthetic lidar detection and tracking baseline: DBSCAN clusters with fitted boxes, then a constant-velocity Kalman filter with Hungarian assignment. On 10 synthetic test sequences, detection mAP is 0.966 (car and pedestrian, 2 m BEV centre distance) and MOTA is 0.820 with the tracker. The scene is easy (flat ground, no clutter, static ego), so real-data numbers would be far lower, and the tracker's MOTA gain over raw detections comes entirely from keeping IDs.</p>
+                        <div class="tech-tags"><span class="tag">Python</span><span class="tag">scikit-learn</span><span class="tag">SciPy</span><span class="tag">Kalman filter</span><span class="tag">Multi-object tracking</span></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Gaussian splat reconstruction (draft; no link until the repo is public) -->
+            <div style="color: inherit;">
+                <div class="project-card">
+                    <div class="project-image"><img src="images/gaussian-splat-recon.jpg" alt="Held-out view: ground truth, unoptimized Gaussians, and optimized Gaussians side by side"></div>
+                    <div class="project-content">
+                        <h3 class="project-title">CPU Gaussian Splatting Reconstruction</h3>
+                        <p class="card-context">Personal project &middot; Dec 2026 &middot; Synthetic scene only</p>
+                        <p class="project-description">3D Gaussian splatting written in NumPy, with no torch and no GPU, fit to renders of a synthetic scene from a robot-style camera path. On held-out views, 1000 Adam iterations take 500 Gaussians from 15.08 to 20.64 dB PSNR (SSIM 0.476 to 0.834) against the unoptimized start. The scene is simple and the images are 64&times;48, so the reconstructions are blurry and say nothing about real captures.</p>
+                        <div class="tech-tags"><span class="tag">Python</span><span class="tag">NumPy</span><span class="tag">Gaussian splatting</span><span class="tag">3D reconstruction</span></div>
+                    </div>
+                </div>
+            </div>
+
             <!-- Project: Bundle Adjustment -->
             <a href="When Does Convex Bundle Adjustment Fail.pdf" target="_blank" style="text-decoration: none; color: inherit;">
                 <div class="project-card">

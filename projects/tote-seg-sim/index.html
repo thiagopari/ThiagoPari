@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Item Segmentation in Cluttered Totes from RGB-D (Synthetic) | Thiago Pari</title>
+    <meta name="description" content="Item Segmentation in Cluttered Totes from RGB-D (Synthetic): Personal project · Dec 2026 · AI-assisted · Synthetic data.">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #ffffff;
+        }
+        header {
+            background: #fff;
+            border-bottom: 1px solid #e0e0e0;
+            padding: 1.5rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .logo { font-size: 1.5rem; font-weight: 700; color: #222; text-decoration: none; }
+        nav ul { display: flex; gap: 2rem; list-style: none; }
+        nav a { color: #555; text-decoration: none; font-weight: 500; transition: color 0.3s; }
+        nav a:hover { color: #1565c0; }
+        .project-header { max-width: 900px; margin: 3rem auto 2rem; padding: 0 2rem; }
+        .project-header h1 { font-size: 2.5rem; font-weight: 700; color: #222; margin-bottom: 1rem; line-height: 1.2; }
+        .context { color: #666; margin-bottom: 1rem; }
+        .project-meta { display: flex; gap: 1rem; flex-wrap: wrap; margin-bottom: 1.5rem; }
+        .meta-tag {
+            background: #e3f2fd;
+            color: #1565c0;
+            padding: 0.4rem 1rem;
+            border-radius: 4px;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+        .btn-row { display: flex; gap: 1rem; flex-wrap: wrap; }
+        .btn {
+            display: inline-block;
+            padding: 0.6rem 1.2rem;
+            border-radius: 4px;
+            border: 1px solid #1976d2;
+            color: #1976d2;
+            text-decoration: none;
+            font-weight: 500;
+        }
+        .btn-primary { background: #1976d2; color: #fff; }
+        .btn:hover { background: #1565c0; border-color: #1565c0; color: #fff; }
+        .project-content { max-width: 900px; margin: 0 auto; padding: 0 2rem 4rem; }
+        .project-content h2 { font-size: 1.8rem; font-weight: 700; color: #222; margin: 3rem 0 1rem; }
+        .project-content p { color: #555; margin-bottom: 1rem; line-height: 1.8; }
+        .project-content ul, .project-content ol { margin-left: 2rem; margin-bottom: 1rem; }
+        .project-content li { color: #555; margin-bottom: 0.5rem; line-height: 1.8; }
+        figure { margin: 2rem 0; }
+        figure img { width: 100%; border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
+        figcaption { color: #666; font-size: 0.9rem; text-align: center; margin-top: 0.75rem; }
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+        .stat-card { background: #f5f5f5; padding: 1.5rem; border-radius: 8px; text-align: center; }
+        .stat-value { font-size: 2rem; font-weight: 700; color: #1976d2; margin-bottom: 0.5rem; }
+        .stat-label { color: #666; font-size: 0.9rem; }
+        .table-wrap { overflow-x: auto; margin: 1.5rem 0; }
+        table { border-collapse: collapse; width: 100%; font-size: 0.92rem; }
+        th, td { text-align: left; padding: 0.5rem 0.75rem; border-bottom: 1px solid #e0e0e0; color: #555; }
+        th { color: #222; background: #f5f5f5; }
+        .highlight-box {
+            background: #e8f5e9;
+            border-left: 4px solid #4caf50;
+            padding: 1rem 1.5rem;
+            margin: 1.5rem 0;
+            border-radius: 4px;
+        }
+        code {
+            background: #f5f5f5;
+            padding: 0.2rem 0.4rem;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9em;
+        }
+        @media (max-width: 768px) {
+            .header-content { flex-direction: column; gap: 1rem; }
+            nav ul { gap: 1rem; }
+            .project-header h1 { font-size: 2rem; }
+            header { position: static; }
+        }
+        @media print {
+            header { position: static; }
+            nav { display: none; }
+            figure, .stat-card, tr { break-inside: avoid; }
+        }
+    </style>
+    <link rel="stylesheet" href="../../assets/css/boulder.css">
+    <script src="../../assets/js/boulder.js" defer></script>
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <a href="../../index.html" class="logo">Thiago Pari</a>
+            <nav>
+                <ul>
+                    <li><a href="../../index.html#experience">Experience</a></li>
+                    <li><a href="../../index.html#projects">Projects</a></li>
+                    <li><a href="../../index.html#contact">Contact</a></li>
+                    <li><a href="../../Pari Resume.pdf" target="_blank">Resume</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <div class="project-header">
+        <h1>Item Segmentation in Cluttered Totes from RGB-D (Synthetic)</h1>
+        <p class="context">Personal project &middot; Dec 2026 &middot; AI-assisted &middot; Synthetic data</p>
+    </div>
+
+    <div class="project-content">
+        <div class="project-meta"><span class="meta-tag">Python</span><span class="meta-tag">PyTorch</span><span class="meta-tag">Mask R-CNN</span><span class="meta-tag">MuJoCo</span><span class="meta-tag">RGB-D</span></div>
+        <figure><img src="../../images/tote-seg-sim.jpg" alt="Synthetic tote frames: ground-truth item masks next to predicted masks"></figure>
+
+        <h2>What it does</h2>
+        <p>Seeded MuJoCo scenes drop 8&ndash;25 boxes, cylinders and ellipsoids into an open tote; an overhead camera records 640x480 RGB and noisy metric depth with visible instance masks. A torchvision Mask R-CNN (COCO weights) is fine-tuned on 4-channel RGB-D and compared with a classical baseline: depth discontinuities, normal creases and RGB edges, then marker-based watershed. Splits are 1,500 train, 200 val, 200 test and 200 shift frames; the shift split has 25&ndash;35 items, capsules the model never saw, and one low-angle hard light.</p>
+        <p>On the test split the model reaches AP50 0.990 and AP[.5:.95] 0.852, against 0.750 and 0.351 for the baseline. On the shift split it drops to AP50 0.905 and AP[.5:.95] 0.695 (baseline 0.568 AP50). Most of the loss is heavily occluded items: recall on items under 50% visible falls from 0.771 to 0.393, while mostly visible items stay at 0.965. The unseen capsules are recalled at 0.897, close to the other shapes, so the darker light and denser piles matter more than the new shape.</p>
+        <figure><img src="media/shift_failures.jpg" alt="The four shift-split frames with the lowest recall, missed items in red"><figcaption>The four shift frames with the lowest recall; missed items in red.</figcaption></figure>
+        <h2>Limits</h2>
+        <ul><li>Synthetic only: no real tote images were used anywhere, so these are sim-to-sim numbers. Evaluating on real data (OCID or ARMBench) is the next step.</li><li>The in-distribution numbers are near saturated, which shows the synthetic task is easy, not that the model is ready for real totes.</li><li>MuJoCo primitives only: no bags, transparent or reflective items, labels or real sensor artefacts; depth noise is a simple Gaussian plus edge dropout.</li><li>One training run, one seed, no hyperparameter search, so no confidence intervals.</li><li>The baseline relies on known camera calibration and tote geometry and was only lightly tuned.</li></ul>
+    </div>
+</body>
+</html>

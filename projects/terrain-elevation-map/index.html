@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Terrain elevation map: viewer | Thiago Pari</title>
+<style>
+  :root {
+    --fg: #1d2330;
+    --muted: #5b6475;
+    --line: #d9dde4;
+    --bg: #ffffff;
+    --panel: #f6f7f9;
+    --accent: #2457c5;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--fg);
+    font: 15px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  }
+  main {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 20px 16px 40px;
+  }
+  h1 { font-size: 1.5rem; margin: 0 0 6px; line-height: 1.25; }
+  .intro { margin: 0 0 16px; color: var(--muted); }
+  .controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 16px;
+    margin-bottom: 10px;
+  }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; border: 0; padding: 0; margin: 0; }
+  .chips legend { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .chip {
+    font: inherit;
+    font-size: 0.875rem;
+    padding: 4px 11px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: #fff;
+    color: var(--fg);
+    cursor: pointer;
+  }
+  .chip:hover { border-color: #aab2c0; }
+  .chip[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .chip:focus-visible, input:focus-visible, canvas:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+  .toggle { font-size: 0.875rem; display: inline-flex; align-items: center; gap: 6px; cursor: pointer; }
+  .map-wrap { width: 100%; }
+  canvas#map {
+    display: block;
+    width: 100%;
+    box-shadow: 0 0 0 1px var(--line); /* no border, so the backing store maps 1:1 */
+    cursor: crosshair;
+    touch-action: manipulation;
+  }
+  .axis {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.75rem;
+    color: var(--muted);
+    margin-top: 2px;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 14px;
+    margin: 10px 0;
+    font-size: 0.8125rem;
+  }
+  .legend .title { font-weight: 600; }
+  .bar-wrap { display: flex; align-items: center; gap: 6px; flex: 1 1 200px; min-width: 0; max-width: 420px; }
+  .bar { flex: 1 1 auto; height: 12px; border: 1px solid var(--line); border-radius: 2px; min-width: 60px; position: relative; }
+  .bar .tick { position: absolute; top: -3px; bottom: -3px; width: 2px; background: var(--fg); }
+  .swatch { display: inline-flex; align-items: center; gap: 5px; }
+  .swatch i { display: inline-block; width: 14px; height: 14px; border: 1px solid rgba(0,0,0,0.15); border-radius: 2px; }
+  .hatch {
+    background: repeating-linear-gradient(45deg, #eceff3 0 3px, #c9ced6 3px 4px);
+  }
+  .readout {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: 8px 12px;
+    font-size: 0.8125rem;
+    font-variant-numeric: tabular-nums;
+    min-height: 2.6em;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2px 16px;
+  }
+  .readout b { font-weight: 600; }
+  .stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    list-style: none;
+    padding: 0;
+    margin: 14px 0;
+  }
+  .stats li {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: 6px 10px;
+    font-size: 0.875rem;
+    font-variant-numeric: tabular-nums;
+  }
+  .note { color: var(--muted); font-size: 0.8125rem; margin: 14px 0 0; }
+  .error { color: #a0251b; }
+</style>
+</head>
+<body>
+<main>
+  <p class="note" style="margin:0 0 6px"><a href="../../index.html#projects" style="display:inline-block;padding:6px 0">&larr; Back to projects</a></p>
+  <h1>Terrain elevation map: viewer</h1>
+  <p class="intro">A simulated depth camera moves along a walking-height path over an 8 m course in MuJoCo. Its frames are fused into a 5 cm height grid, and each cell gets a foothold score.</p>
+
+  <div class="controls">
+    <fieldset class="chips" id="layers">
+      <legend>Map layer</legend>
+    </fieldset>
+    <label class="toggle"><input type="checkbox" id="showPath"> Show camera path</label>
+  </div>
+
+  <div class="map-wrap" id="mapWrap">
+    <canvas id="map" tabindex="0" aria-label="Height map. Hover or tap a cell to read its values; when focused, arrow keys move the selected cell." aria-describedby="readout"></canvas>
+    <div class="axis" id="axis"></div>
+  </div>
+
+  <div class="legend" id="legend" aria-live="polite"></div>
+
+  <div class="readout" id="readout" aria-live="polite">Hover or tap the map, or focus it and use the arrow keys.</div>
+
+  <ul class="stats" id="stats"></ul>
+
+  <p class="note">Simulation, not a real robot: a MuJoCo depth camera with known pose and Gaussian depth noise, on a seeded course (stairs, blocks, a 0.3 m gap, a slope). The full-map RMSE is dominated by the gap, whose floor the camera never sees. Precision and recall compare the fused map's safe cells with ground truth's, on confident cells; thresholds were hand-tuned on this one course, so they are optimistic. AI-assisted work in progress.</p>
+</main>
+
+<script>
+(function () {
+  "use strict";
+
+  // ---------- colour helpers ----------
+  function hexToRgb(h) {
+    var n = parseInt(h.slice(1), 16);
+    return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+  }
+  function ramp(hexStops) {
+    var stops = hexStops.map(hexToRgb);
+    return function (t) {
+      if (!(t >= 0)) t = 0;
+      if (t > 1) t = 1;
+      var s = t * (stops.length - 1);
+      var i = Math.min(Math.floor(s), stops.length - 2);
+      var f = s - i, a = stops[i], b = stops[i + 1];
+      return [
+        Math.round(a[0] + (b[0] - a[0]) * f),
+        Math.round(a[1] + (b[1] - a[1]) * f),
+        Math.round(a[2] + (b[2] - a[2]) * f)
+      ];
+    };
+  }
+  function css(rgb) { return "rgb(" + rgb[0] + "," + rgb[1] + "," + rgb[2] + ")"; }
+  function gradientCss(fn) {
+    var parts = [];
+    for (var i = 0; i <= 10; i++) parts.push(css(fn(i / 10)) + " " + (i * 10) + "%");
+    return "linear-gradient(to right, " + parts.join(", ") + ")";
+  }
+
+  var VIRIDIS = ramp(["#440154", "#482878", "#3e4a89", "#31688e", "#26828e", "#1f9e89", "#35b779", "#6ece58", "#b5de2b", "#fde725"]);
+  var DIVERGING = ramp(["#2166ac", "#67a9cf", "#d1e5f0", "#f7f7f7", "#fddbc7", "#ef8a62", "#b2182b"]);
+  var STD = ramp(["#fcfdbf", "#feb078", "#f1605d", "#b73779", "#721f81", "#2c115f"]);
+  var SCORE = ramp(["#d73027", "#fc8d59", "#fee08b", "#d9ef8b", "#91cf60", "#1a9850"]);
+  var MASK = {
+    TP: { label: "TP (both safe)", color: "#1a9850" },
+    TN: { label: "TN (both unsafe)", color: "#4a6fa5" },
+    FP: { label: "FP (map safe, truth unsafe)", color: "#d7301f" },
+    FN: { label: "FN (map unsafe, truth safe)", color: "#f4a259" }
+  };
+  var ERR_LIM = 0.10; // symmetric colour range for the error layer, in m
+
+  // ---------- DOM ----------
+  var canvas = document.getElementById("map");
+  var ctx = canvas.getContext("2d");
+  var wrap = document.getElementById("mapWrap");
+  var legendEl = document.getElementById("legend");
+  var readoutEl = document.getElementById("readout");
+  var statsEl = document.getElementById("stats");
+  var axisEl = document.getElementById("axis");
+  var layersEl = document.getElementById("layers");
+  var pathBox = document.getElementById("showPath");
+
+  var D = null;          // data
+  var rows = 0, cols = 0;
+  var layers = [];       // layer descriptors
+  var active = null;     // active layer
+  var sel = null;        // selected cell {r, c}
+  var hatchPattern = null;
+
+  function isNum(v) { return typeof v === "number" && isFinite(v); }
+  function fmt(v, dp, unit) { return isNum(v) ? v.toFixed(dp) + (unit || "") : "n/a"; }
+
+  function gridRange(grids) {
+    var lo = Infinity, hi = -Infinity;
+    grids.forEach(function (g) {
+      for (var r = 0; r < g.length; r++) for (var c = 0; c < g[r].length; c++) {
+        var v = g[r][c];
+        if (isNum(v)) { if (v < lo) lo = v; if (v > hi) hi = v; }
+      }
+    });
+    return [lo, hi];
+  }
+
+  function maskClass(r, c) {
+    var m = D.map_score[r][c], g = D.gt_score[r][c];
+    if (!isNum(m) || !isNum(g)) return null;
+    var th = D.safe_threshold;
+    var ms = m >= th, gs = g >= th;
+    return ms ? (gs ? "TP" : "FP") : (gs ? "FN" : "TN");
+  }
+
+  function buildLayers() {
+    var hRange = gridRange([D.gt_height, D.fused_height]);
+    var sRange = gridRange([D.std]);
+    function norm(v, rg) { return rg[1] > rg[0] ? (v - rg[0]) / (rg[1] - rg[0]) : 0.5; }
+
+    var counts = { TP: 0, TN: 0, FP: 0, FN: 0 };
+    for (var r = 0; r < rows; r++) for (var c = 0; c < cols; c++) {
+      var k = maskClass(r, c);
+      if (k) counts[k]++;
+    }
+
+    layers = [
+      {
+        id: "fused", label: "Fused height",
+        value: function (r, c) { return D.fused_height[r][c]; },
+        color: function (v) { return VIRIDIS(norm(v, hRange)); },
+        text: function (v) { return fmt(v, 3, " m"); },
+        legend: { kind: "bar", title: "Height (m), shared with ground truth", fn: VIRIDIS, lo: hRange[0].toFixed(3), hi: hRange[1].toFixed(3) }
+      },
+      {
+        id: "gt", label: "Ground truth",
+        value: function (r, c) { return D.gt_height[r][c]; },
+        color: function (v) { return VIRIDIS(norm(v, hRange)); },
+        text: function (v) { return fmt(v, 3, " m"); },
+        legend: { kind: "bar", title: "Height (m), shared with fused", fn: VIRIDIS, lo: hRange[0].toFixed(3), hi: hRange[1].toFixed(3) }
+      },
+      {
+        id: "error", label: "Error (fused \u2212 truth)",
+        value: function (r, c) {
+          var f = D.fused_height[r][c], g = D.gt_height[r][c];
+          return isNum(f) && isNum(g) ? f - g : null;
+        },
+        color: function (v) { return DIVERGING((Math.max(-ERR_LIM, Math.min(ERR_LIM, v)) + ERR_LIM) / (2 * ERR_LIM)); },
+        text: function (v) { return isNum(v) ? (v >= 0 ? "+" : "") + v.toFixed(3) + " m" : "n/a"; },
+        legend: { kind: "bar", title: "Error (m), clamped", fn: DIVERGING, lo: "\u2212" + ERR_LIM.toFixed(2), hi: "+" + ERR_LIM.toFixed(2) }
+      },
+      {
+        id: "std", label: "Std",
+        value: function (r, c) { return D.std[r][c]; },
+        color: function (v) { return STD(norm(v, sRange)); },
+        text: function (v) { return fmt(v, 4, " m"); },
+        legend: { kind: "bar", title: "Height std (m)", fn: STD, lo: sRange[0].toFixed(4), hi: sRange[1].toFixed(4) }
+      },
+      {
+        id: "score", label: "Foothold score",
+        value: function (r, c) { return D.map_score[r][c]; },
+        color: function (v) { return SCORE(v); },
+        text: function (v) { return fmt(v, 3); },
+        legend: { kind: "bar", title: "Map foothold score", fn: SCORE, lo: "0", hi: "1", tick: D.safe_threshold, tickLabel: "safe \u2265 " + D.safe_threshold }
+      },
+      {
+        id: "mask", label: "Safe mask",
+        value: function (r, c) { return maskClass(r, c); },
+        color: function (v) { return hexToRgb(MASK[v].color); },
+        text: function (v) { return v ? MASK[v].label : "unseen"; },
+        legend: { kind: "mask", counts: counts }
+      }
+    ];
+    active = layers[0];
+  }
+
+  // ---------- controls ----------
+  function buildChips() {
+    layers.forEach(function (L) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "chip";
+      b.textContent = L.label;
+      b.setAttribute("aria-pressed", L === active ? "true" : "false");
+      b.addEventListener("click", function () {
+        active = L;
+        Array.prototype.forEach.call(layersEl.querySelectorAll(".chip"), function (x) {
+          x.setAttribute("aria-pressed", x === b ? "true" : "false");
+        });
+        renderLegend();
+        draw();
+        renderReadout();
+      });
+      layersEl.appendChild(b);
+    });
+    pathBox.addEventListener("change", draw);
+  }
+
+  function renderLegend() {
+    var lg = active.legend;
+    legendEl.textContent = "";
+    if (lg.kind === "bar") {
+      var t = document.createElement("span");
+      t.className = "title";
+      t.textContent = lg.title;
+      legendEl.appendChild(t);
+      var bw = document.createElement("span");
+      bw.className = "bar-wrap";
+      var lo = document.createElement("span"); lo.textContent = lg.lo;
+      var bar = document.createElement("span"); bar.className = "bar";
+      bar.style.background = gradientCss(lg.fn);
+      if (isNum(lg.tick)) {
+        var tk = document.createElement("span");
+        tk.className = "tick";
+        tk.style.left = "calc(" + (lg.tick * 100) + "% - 1px)";
+        bar.appendChild(tk);
+      }
+      var hi = document.createElement("span"); hi.textContent = lg.hi;
+      bw.appendChild(lo); bw.appendChild(bar); bw.appendChild(hi);
+      legendEl.appendChild(bw);
+      if (lg.tickLabel) {
+        var tl = document.createElement("span"); tl.textContent = "| " + lg.tickLabel;
+        legendEl.appendChild(tl);
+      }
+    } else {
+      Object.keys(MASK).forEach(function (k) {
+        var s = document.createElement("span");
+        s.className = "swatch";
+        var i = document.createElement("i"); i.style.background = MASK[k].color;
+        s.appendChild(i);
+        s.appendChild(document.createTextNode(MASK[k].label + ": " + lg.counts[k]));
+        legendEl.appendChild(s);
+      });
+      var th = document.createElement("span");
+      th.textContent = "safe = score \u2265 " + D.safe_threshold;
+      legendEl.appendChild(th);
+    }
+    var u = document.createElement("span");
+    u.className = "swatch";
+    var ui = document.createElement("i"); ui.className = "hatch";
+    u.appendChild(ui);
+    u.appendChild(document.createTextNode("unseen / unconfident"));
+    legendEl.appendChild(u);
+  }
+
+  function renderStats() {
+    var m = D.metrics || {};
+    var items = [
+      "RMSE outside the gap: " + fmt(isNum(m.rmse_excl_gap_m) ? m.rmse_excl_gap_m * 100 : null, 2, " cm"),
+      "Foothold precision / recall: " + fmt(m.foothold_precision, 3) + " / " + fmt(m.foothold_recall, 3),
+      "Gap cells scored safe: " + (isNum(m.gap_cells_scored_safe) ? m.gap_cells_scored_safe : "n/a"),
+      "Coverage: " + fmt(m.coverage_pct, 1, " %"),
+      "frames " + D.frames + ", noise \u03c3 " + D.noise_m + " m @ 1 m"
+    ];
+    items.forEach(function (s) {
+      var li = document.createElement("li");
+      li.textContent = s;
+      statsEl.appendChild(li);
+    });
+  }
+
+  function renderAxis() {
+    var e = D.extent;
+    axisEl.textContent = "";
+    [
+      "x = " + e[0].toFixed(2) + " m (left) \u2192 " + e[1].toFixed(2) + " m (right)",
+      "y = " + e[2].toFixed(2) + " m (bottom) \u2192 " + e[3].toFixed(2) + " m (top)",
+      "gap x " + D.gap_x[0] + "\u2013" + D.gap_x[1] + " m (dashed)"
+    ].forEach(function (s) {
+      var sp = document.createElement("span"); sp.textContent = s; axisEl.appendChild(sp);
+    });
+  }
+
+  // ---------- geometry ----------
+  var Wd = 0, Hd = 0, dpr = 1;
+  function cellW() { return (D.extent[1] - D.extent[0]) / cols; }
+  function cellH() { return (D.extent[3] - D.extent[2]) / rows; }
+  function colEdge(c) { return Math.round(c * Wd / cols); }
+  function rowEdgeTop(r) { return Math.round(Hd - r * Hd / rows); } // y of bottom edge of row r
+  function worldToPx(x, y) {
+    var e = D.extent;
+    return [(x - e[0]) / (e[1] - e[0]) * Wd, Hd - (y - e[2]) / (e[3] - e[2]) * Hd];
+  }
+  function cellCentre(r, c) {
+    return [D.extent[0] + (c + 0.5) * cellW(), D.extent[2] + (r + 0.5) * cellH()];
+  }
+
+  var lastW = -1, lastDpr = -1;
+  function resize() {
+    if (!D) return;
+    var cssW = wrap.clientWidth;
+    var ratio = window.devicePixelRatio || 1;
+    if (cssW === lastW && ratio === lastDpr) return; // only width/dpr matter
+    lastW = cssW; lastDpr = ratio;
+    // Equal x/y scale: height follows the world aspect ratio of the extent.
+    var cssH = cssW * (D.extent[3] - D.extent[2]) / (D.extent[1] - D.extent[0]);
+    dpr = ratio;
+    canvas.style.height = cssH + "px";
+    Wd = Math.max(1, Math.round(cssW * dpr));
+    Hd = Math.max(1, Math.round(cssH * dpr));
+    canvas.width = Wd;
+    canvas.height = Hd;
+    hatchPattern = makeHatch();
+    draw();
+  }
+
+  function makeHatch() {
+    var s = Math.max(4, Math.round(5 * dpr));
+    var p = document.createElement("canvas");
+    p.width = s; p.height = s;
+    var g = p.getContext("2d");
+    g.fillStyle = "#eceff3";
+    g.fillRect(0, 0, s, s);
+    g.strokeStyle = "#c9ced6";
+    g.lineWidth = Math.max(1, dpr * 0.8);
+    g.beginPath();
+    g.moveTo(0, s); g.lineTo(s, 0);
+    g.moveTo(-s / 2, s / 2); g.lineTo(s / 2, -s / 2);
+    g.moveTo(s / 2, s * 1.5); g.lineTo(s * 1.5, s / 2);
+    g.stroke();
+    return ctx.createPattern(p, "repeat");
+  }
+
+  // ---------- drawing ----------
+  function draw() {
+    if (!D || !Wd) return;
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.fillStyle = hatchPattern || "#eceff3";
+    ctx.fillRect(0, 0, Wd, Hd);
+
+    for (var r = 0; r < rows; r++) {
+      var yTop = rowEdgeTop(r + 1), yBot = rowEdgeTop(r);
+      for (var c = 0; c < cols; c++) {
+        var v = active.value(r, c);
+        if (v === null || v === undefined || (typeof v === "number" && !isFinite(v))) continue;
+        var x0 = colEdge(c), x1 = colEdge(c + 1);
+        ctx.fillStyle = css(active.color(v));
+        ctx.fillRect(x0, yTop, x1 - x0, yBot - yTop);
+      }
+    }
+
+    // gap columns outline
+    var g0 = worldToPx(D.gap_x[0], D.extent[3]), g1 = worldToPx(D.gap_x[1], D.extent[2]);
+    ctx.save();
+    ctx.fillStyle = "rgba(255,255,255,0.12)";
+    ctx.fillRect(g0[0], 0, g1[0] - g0[0], Hd);
+    ctx.strokeStyle = "rgba(20,30,50,0.45)";
+    ctx.lineWidth = Math.max(1, dpr);
+    ctx.setLineDash([4 * dpr, 3 * dpr]);
+    ctx.strokeRect(g0[0] + 0.5, 0.5, g1[0] - g0[0] - 1, Hd - 1);
+    ctx.restore();
+
+    // camera path
+    if (pathBox.checked && D.path && D.path.length) {
+      ctx.save();
+      ctx.strokeStyle = "rgba(0,0,0,0.85)";
+      ctx.lineWidth = Math.max(1, 1.5 * dpr);
+      ctx.beginPath();
+      D.path.forEach(function (p, i) {
+        var q = worldToPx(p[0], p[1]);
+        if (i === 0) ctx.moveTo(q[0], q[1]); else ctx.lineTo(q[0], q[1]);
+      });
+      ctx.stroke();
+      ctx.fillStyle = "#ffffff";
+      var rad = Math.max(1.5, 2 * dpr);
+      D.path.forEach(function (p) {
+        var q = worldToPx(p[0], p[1]);
+        ctx.beginPath();
+        ctx.arc(q[0], q[1], rad, 0, 2 * Math.PI);
+        ctx.fill();
+        ctx.stroke();
+      });
+      ctx.restore();
+    }
+
+    // selected cell
+    if (sel) {
+      var sx0 = colEdge(sel.c), sx1 = colEdge(sel.c + 1);
+      var sy0 = rowEdgeTop(sel.r + 1), sy1 = rowEdgeTop(sel.r);
+      ctx.save();
+      ctx.lineWidth = Math.max(2, 2 * dpr);
+      ctx.strokeStyle = "#ffffff";
+      ctx.strokeRect(sx0 - 1.5 * dpr, sy0 - 1.5 * dpr, sx1 - sx0 + 3 * dpr, sy1 - sy0 + 3 * dpr);
+      ctx.lineWidth = Math.max(1, dpr);
+      ctx.strokeStyle = "#000000";
+      ctx.strokeRect(sx0 - 1.5 * dpr, sy0 - 1.5 * dpr, sx1 - sx0 + 3 * dpr, sy1 - sy0 + 3 * dpr);
+      ctx.restore();
+    }
+  }
+
+  // ---------- readout ----------
+  function renderReadout() {
+    if (!sel) return;
+    var r = sel.r, c = sel.c;
+    var xy = cellCentre(r, c);
+    var parts = [
+      ["x", xy[0].toFixed(3) + " m"],
+      ["y", xy[1].toFixed(3) + " m"],
+      ["GT height", fmt(D.gt_height[r][c], 3, " m")],
+      ["Fused height", fmt(D.fused_height[r][c], 3, " m")],
+      ["GT score", fmt(D.gt_score[r][c], 3)],
+      ["Map score", fmt(D.map_score[r][c], 3)]
+    ];
+    // the active layer's value, unless it is already one of the fixed fields
+    if (["fused", "gt", "score"].indexOf(active.id) < 0) parts.splice(2, 0, [active.label, active.text(active.value(r, c))]);
+    readoutEl.textContent = "";
+    parts.forEach(function (p) {
+      var s = document.createElement("span");
+      var b = document.createElement("b");
+      b.textContent = p[0] + ": ";
+      s.appendChild(b);
+      s.appendChild(document.createTextNode(p[1]));
+      readoutEl.appendChild(s);
+    });
+  }
+
+  function select(r, c) {
+    r = Math.max(0, Math.min(rows - 1, r));
+    c = Math.max(0, Math.min(cols - 1, c));
+    if (sel && sel.r === r && sel.c === c) return;
+    sel = { r: r, c: c };
+    draw();
+    renderReadout();
+  }
+
+  function cellFromEvent(ev) {
+    var rect = canvas.getBoundingClientRect();
+    var fx = (ev.clientX - rect.left) / rect.width;
+    var fy = (ev.clientY - rect.top) / rect.height;
+    if (fx < 0 || fx >= 1 || fy < 0 || fy >= 1) return null;
+    return { r: rows - 1 - Math.floor(fy * rows), c: Math.floor(fx * cols) };
+  }
+
+  function bindCanvas() {
+    function onPoint(ev) {
+      var cell = cellFromEvent(ev);
+      if (cell) select(cell.r, cell.c);
+    }
+    canvas.addEventListener("pointermove", onPoint);
+    canvas.addEventListener("pointerdown", onPoint);
+    canvas.addEventListener("focus", function () {
+      if (!sel) select(Math.floor(rows / 2), 0);
+    });
+    canvas.addEventListener("keydown", function (ev) {
+      if (!sel) sel = { r: Math.floor(rows / 2), c: 0 };
+      var step = ev.shiftKey ? 10 : 1;
+      var r = sel.r, c = sel.c;
+      switch (ev.key) {
+        case "ArrowLeft": c -= step; break;
+        case "ArrowRight": c += step; break;
+        case "ArrowUp": r += step; break;   // y up
+        case "ArrowDown": r -= step; break;
+        default: return;
+      }
+      ev.preventDefault();
+      select(r, c);
+    });
+  }
+
+  // ---------- boot ----------
+  function showError(msg) {
+    readoutEl.textContent = "";
+    var s = document.createElement("span");
+    s.className = "error";
+    s.textContent = msg;
+    readoutEl.appendChild(s);
+  }
+
+  fetch("viewer.json")
+    .then(function (res) {
+      if (!res.ok) throw new Error("HTTP " + res.status);
+      return res.json();
+    })
+    .then(function (data) {
+      D = data;
+      rows = D.shape[0];
+      cols = D.shape[1];
+      buildLayers();
+      buildChips();
+      renderLegend();
+      renderStats();
+      renderAxis();
+      bindCanvas();
+      resize();
+      window.addEventListener("resize", resize);
+      // Catches width changes that do not fire window resize (e.g. a scrollbar
+      // appearing). Deferred to the next frame to avoid ResizeObserver loop errors.
+      if (window.ResizeObserver) {
+        new ResizeObserver(function () { requestAnimationFrame(resize); }).observe(wrap);
+      }
+    })
+    .catch(function (err) {
+      showError("Could not load viewer.json (" + err.message + "). Serve this folder over HTTP, e.g. python3 -m http.server.");
+    });
+})();
+</script>
+</body>
+</html>

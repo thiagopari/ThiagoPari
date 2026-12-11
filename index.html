@@ -579,7 +579,7 @@
                             ROS 2 EKF and UKF that fuse odometry, IMU and simulated GPS and keep running through a simulated 15 s GPS outage.
                             Recorded Gazebo runs with drifting odometry (not reproduced by ./run.sh) give EKF RMS 0.060 m vs 0.370 m for dead
                             reckoning, mean of 3 held-out 90 s runs; with clean odometry it wins narrowly. The C++ port (rclcpp + Eigen)
-                            matches the Python EKF to 2.2e-16, and its UKF is bit-identical over 3000 steps in the gtest golden test.
+                            matches the Python EKF to 2.2e-16 in the committed run, and its UKF is bit-identical over 3000 steps in the gtest golden test.
                         </p>
                         <div class="tech-tags">
                             <span class="tag">ROS 2</span>

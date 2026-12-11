@@ -802,6 +802,45 @@
                 </div>
             </a>
 
+            <!-- Project: Slip-Aware Localization for a Hull-Inspection Crawler (hull-crawler-localization 4df7013, numbers from notes/portfolio_handoff_hull-crawler-localization.md) -->
+            <a href="projects/hull-crawler-localization/index.html" style="text-decoration: none; color: inherit;">
+                <div class="project-card">
+                    <div class="project-image"><img src="images/hull-crawler-localization.png" alt="Simulated crawler trajectories on a curved hull for dead reckoning, EKF and slip-gated EKF"></div>
+                    <div class="project-content">
+                        <h3 class="project-title">Slip-Aware Localization for a Hull-Inspection Crawler <span class="pill">In progress</span></h3>
+                        <p class="card-context">Personal project &middot; Dec 2026 &middot; AI-assisted &middot; Simulation only</p>
+                        <p class="project-description">Localizing a magnetic-wheel inspection crawler on a curved ship hull from wheel encoders, a gyro and an accelerometer, in a seeded simulator with wheel slip, gyro bias and wheel-scale error. Over 5 seeds (about 108 m each), drift per metre falls on average from 7.6% with dead reckoning to 4.5% with an EKF, and to 3.8% when a chi-square + accelerometer slip detector (precision 0.97, recall 0.96) gates the odometry. The ordering doesn't hold on every seed.</p>
+                        <div class="tech-tags"><span class="tag">Python</span><span class="tag">NumPy</span><span class="tag">EKF</span><span class="tag">IMU</span><span class="tag">Localization</span></div>
+                    </div>
+                </div>
+            </a>
+
+            <!-- Project: Particle-Filter Localization Against a Subsurface Signature Map (subsurface-pf-loc 0907a7c, numbers from notes/portfolio_handoff_subsurface-pf-loc.md) -->
+            <a href="projects/subsurface-pf-loc/index.html" style="text-decoration: none; color: inherit;">
+                <div class="project-card">
+                    <div class="project-image"><img src="images/subsurface-pf-loc.png" alt="Simulated drive with particle-filter, odometry and GNSS position estimates over a subsurface map"></div>
+                    <div class="project-content">
+                        <h3 class="project-title">Particle-Filter Localization Against a Subsurface Signature Map <span class="pill">In progress</span></h3>
+                        <p class="card-context">Personal project &middot; Dec 2026 &middot; AI-assisted &middot; Synthetic data</p>
+                        <p class="project-description">A particle filter that localizes a vehicle against a prior map of synthetic subsurface (ground-penetrating-radar-style) signatures read by an 11-channel sensor array, while wheel odometry drifts and GNSS drops out. Over 20 seeded 800 m drives, map matching holds centimetre-level error in this simulator, against metres for odometry or GNSS alone, because the synthetic map is far more distinctive than real ground. A moisture stress test (echoes 30% deeper) raises error to 10&ndash;15 cm, and at 50% deeper the filter loses lock on some drives.</p>
+                        <div class="tech-tags"><span class="tag">Python</span><span class="tag">NumPy</span><span class="tag">Particle filter</span><span class="tag">Localization</span><span class="tag">Map matching</span></div>
+                    </div>
+                </div>
+            </a>
+
+            <!-- Project: Motion-Artifact Removal for a Synthetic Wrist PPG Signal (ppg-hr-motion cfe1d60, numbers from notes/portfolio_handoff_ppg-hr-motion.md) -->
+            <a href="projects/ppg-hr-motion/index.html" style="text-decoration: none; color: inherit;">
+                <div class="project-card">
+                    <div class="project-image"><img src="images/ppg-hr-motion.png" alt="Heart-rate traces for one synthetic arm-swing recording and error by activity for four methods"></div>
+                    <div class="project-content">
+                        <h3 class="project-title">Motion-Artifact Removal for a Synthetic Wrist PPG Signal <span class="pill">In progress</span></h3>
+                        <p class="card-context">Personal project &middot; Dec 2026 &middot; AI-assisted &middot; Synthetic data</p>
+                        <p class="project-description">Ablations on a synthetic wrist PPG signal show where motion-artifact removal breaks, using a 3-axis accelerometer as the motion reference: spectral subtraction fails first under accelerometer noise, and a multi-channel NLMS adaptive filter fails on coupling the accelerometer can't see. With the default near-linear leak, which matches NLMS's assumption, NLMS with peak tracking cuts running error from 12.7 to 1.44 bpm against a plain spectral peak that locks onto step cadence. Walking is its weak spot (3.72 vs 3.41 bpm for spectral subtraction).</p>
+                        <div class="tech-tags"><span class="tag">Python</span><span class="tag">NumPy</span><span class="tag">Signal processing</span><span class="tag">Adaptive filtering</span></div>
+                    </div>
+                </div>
+            </a>
+
             <!-- Project: 12-DOF Quadruped -->
             <div style="color: inherit;">
                 <div class="project-card" data-circuit="yellow" style="--card-circuit: #f4c430;">

@@ -750,6 +750,58 @@
                 </div>
             </a>
 
+            <!-- Project: Hand-and-Tool Tracking for Lab-Bench Step Logs (lab-hand-tool-track d0ba38c, numbers from notes/portfolio_handoff_lab-hand-tool-track.md) -->
+            <a href="projects/lab-hand-tool-track/index.html" style="text-decoration: none; color: inherit;">
+                <div class="project-card">
+                    <div class="project-image"><img src="images/lab-hand-tool-track.jpg" alt="Synthetic top-down lab bench with hand tracks, tool tracks and association links"></div>
+                    <div class="project-content">
+                        <h3 class="project-title">Hand-and-Tool Tracking for Lab-Bench Step Logs <span class="pill">In progress</span></h3>
+                        <p class="card-context">Personal project &middot; Dec 2026 &middot; AI-assisted &middot; Synthetic data</p>
+                        <p class="project-description">Hand-and-tool tracking on synthetic top-down lab-bench video, with no deep learning. Colour/shape detection, a Kalman filter and Hungarian assignment produce a step log: which hand holds which tool, and pick/place events with timestamps. Hand-tool association logic does not improve box tracking (MOTA 0.911 vs 0.914) but slightly lifts the step log: event precision 0.47 &rarr; 0.52, recall 0.56 &rarr; 0.60, holder accuracy 0.65 &rarr; 0.69. Event recall stays near 0.6; crossing hands and occluded thin tools cause the misses.</p>
+                        <div class="tech-tags"><span class="tag">Python</span><span class="tag">OpenCV</span><span class="tag">Kalman filter</span><span class="tag">Hungarian assignment</span><span class="tag">Tracking</span></div>
+                    </div>
+                </div>
+            </a>
+
+            <!-- Project: Low-False-Alarm Person Detection for a Low-Res Camera (edge-person-alarm 6e97c12, numbers from notes/portfolio_handoff_edge-person-alarm.md) -->
+            <a href="projects/edge-person-alarm/index.html" style="text-decoration: none; color: inherit;">
+                <div class="project-card">
+                    <div class="project-image"><img src="images/edge-person-alarm.png" alt="Six synthetic low-res camera frames with person and other foreground blobs"></div>
+                    <div class="project-content">
+                        <h3 class="project-title">Low-False-Alarm Person Detection for a Low-Res Camera <span class="pill">In progress</span></h3>
+                        <p class="card-context">Personal project &middot; Dec 2026 &middot; AI-assisted &middot; Synthetic data</p>
+                        <p class="project-description">Person alarms for a low-res (160x120) grayscale camera, built to cut false alarms with lightweight methods and no deep learning: background subtraction, 12 blob features, a small gradient-boosted classifier, a centroid tracker and a temporal persistence rule. On 2.5 synthetic camera-hours packed with pets, shadows, headlights, plants and lighting changes, it catches 97% of 109 person events at 1.2 false alarms per camera-hour. Without the temporal rule it would raise 74 false alarms. Same simulator for training and test.</p>
+                        <div class="tech-tags"><span class="tag">Python</span><span class="tag">Background subtraction</span><span class="tag">Gradient boosting</span><span class="tag">Tracking</span></div>
+                    </div>
+                </div>
+            </a>
+
+            <!-- Project: Person Following with Re-ID Through Occlusions (person-follow-reid cd2fb1f, numbers from notes/portfolio_handoff_person-follow-reid.md) -->
+            <a href="projects/person-follow-reid/index.html" style="text-decoration: none; color: inherit;">
+                <div class="project-card">
+                    <div class="project-image"><img src="images/person-follow-reid.png" alt="Top-down simulated paths of the target, a nearest-neighbour follower and the re-ID follower"></div>
+                    <div class="project-content">
+                        <h3 class="project-title">Person Following with Re-ID Through Occlusions <span class="pill">In progress</span></h3>
+                        <p class="card-context">Personal project &middot; Dec 2026 &middot; AI-assisted &middot; 2D simulation</p>
+                        <p class="project-description">A person-following robot in a small 2D NumPy simulation: it has to keep the right person through occlusions, crossings, look-alikes and exits/re-entries among 8 walkers. A gated Kalman tracker is compared with the same tracker plus cosine appearance re-ID and a re-acquire step. Re-ID raises per-frame target accuracy from 0.81 to 0.93, cuts wrong-person follow time 2.7x (338 &rarr; 127 s of 1,800), and re-acquires 76% of losses within 3 s vs 29%. In a dense 16-walker crowd both trackers still lose the target for long stretches.</p>
+                        <div class="tech-tags"><span class="tag">Python</span><span class="tag">NumPy</span><span class="tag">Kalman filter</span><span class="tag">Re-identification</span><span class="tag">Tracking</span></div>
+                    </div>
+                </div>
+            </a>
+
+            <!-- Project: Truck Localization in a Container Yard Under GNSS Multipath (yard-truck-localization af0899b, numbers from notes/portfolio_handoff_yard-truck-localization.md) -->
+            <a href="projects/yard-truck-localization/index.html" style="text-decoration: none; color: inherit;">
+                <div class="project-card">
+                    <div class="project-image"><img src="images/yard-truck-localization.png" alt="Simulated truck trajectories in a container yard, with GNSS outage lanes in orange"></div>
+                    <div class="project-content">
+                        <h3 class="project-title">Truck Localization in a Container Yard Under GNSS Multipath <span class="pill">In progress</span></h3>
+                        <p class="card-context">Personal project &middot; Dec 2026 &middot; AI-assisted &middot; 2D simulation</p>
+                        <p class="project-description">A 2D simulation of localizing a truck in a container yard where GNSS drops out and picks up 5&ndash;10 m multipath bias between the stacks. Over 5 held-out seeds (the filter was tuned on separate seeds), open-loop odometry drifts to 29.6 m RMSE and a gated EKF with GNSS reaches 4.7 m (7.3 m in the outage lanes). Map-based lidar correction then removes the GNSS multipath error in simulation, a best case because the wall map is exact.</p>
+                        <div class="tech-tags"><span class="tag">Python</span><span class="tag">NumPy</span><span class="tag">EKF</span><span class="tag">ICP</span><span class="tag">Localization</span></div>
+                    </div>
+                </div>
+            </a>
+
             <!-- Project: 12-DOF Quadruped -->
             <div style="color: inherit;">
                 <div class="project-card" data-circuit="yellow" style="--card-circuit: #f4c430;">

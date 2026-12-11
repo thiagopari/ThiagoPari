@@ -576,9 +576,10 @@
                         <h3 class="project-title">Multi-Sensor Fusion Localization</h3>
                         <p class="card-context">Nov 2025 &ndash; Oct 2026 &middot; Solo</p>
                         <p class="project-description">
-                            50 Hz ROS 2 EKF and UKF fusing wheel odometry, IMU and simulated GPS in Gazebo, cutting RMS position error
-                            28.8% vs. dead reckoning, and riding through simulated 15 s GPS outages. Ported to C++ (rclcpp + Eigen), matching the
-                            Python filters to 3e-16 in gtest, with CI.
+                            ROS 2 EKF and UKF that fuse odometry, IMU and simulated GPS and keep running through a simulated 15 s GPS outage.
+                            Recorded Gazebo runs with drifting odometry (not reproduced by ./run.sh) give EKF RMS 0.060 m vs 0.370 m for dead
+                            reckoning, mean of 3 held-out 90 s runs; with clean odometry it wins narrowly. The C++ port (rclcpp + Eigen)
+                            matches the Python EKF to 2.2e-16, and its UKF is bit-identical over 3000 steps in the gtest golden test.
                         </p>
                         <div class="tech-tags">
                             <span class="tag">ROS 2</span>

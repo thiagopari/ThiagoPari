@@ -646,6 +646,19 @@
                 </div>
             </a>
 
+            <!-- Project: Robot-Vacuum Coverage (vacuum-coverage-slam 57f8575, numbers from notes/portfolio_handoff_vacuum-coverage-slam.md) -->
+            <a href="projects/vacuum-coverage-slam/index.html" style="text-decoration: none; color: inherit;">
+                <div class="project-card">
+                    <div class="project-image"><img src="images/vacuum-coverage-slam.gif" alt="Simulated robot vacuum sweeping an apartment in lanes"></div>
+                    <div class="project-content">
+                        <h3 class="project-title">Robot-Vacuum Coverage with 2D-Lidar SLAM <span class="pill">In progress</span></h3>
+                        <p class="card-context">Personal project &middot; Dec 2026 &middot; AI-assisted &middot; Simulation only</p>
+                        <p class="project-description">Robot-vacuum coverage in a headless Python sim. A 2D-lidar robot explores an unknown apartment, builds its own map with scan-to-map SLAM, splits it into rooms, and sweeps each room in lanes joined by continuous U-turn arcs. On seed 0 it covers 91.6 % of the reachable floor with 1 bump, vs 61.4 % and 307 bumps for a random-bounce baseline. SLAM pose error is 2.0 cm RMSE; raw odometry alone is 6.86 m. No loop closure.</p>
+                        <div class="tech-tags"><span class="tag">Python</span><span class="tag">NumPy</span><span class="tag">SciPy</span><span class="tag">SLAM</span><span class="tag">Coverage planning</span></div>
+                    </div>
+                </div>
+            </a>
+
             <!-- Project: 12-DOF Quadruped -->
             <div style="color: inherit;">
                 <div class="project-card" data-circuit="yellow" style="--card-circuit: #f4c430;">

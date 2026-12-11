@@ -529,7 +529,7 @@
                     <div class="project-image"><img class="crop-left" src="images/mission-preflight.jpg" alt="Simulated ROV over a red waypoint grid: one bad waypoint can lose the vehicle"></div>
                     <div class="project-content">
                         <h3 class="project-title">Hackathon Builds <span class="pill">&#9654; Demo videos</span></h3>
-                        <p class="card-context">Vultr Agent Rush + PayPal AI Hackathon (lablab.ai) &middot; Nov 2026 &middot; Solo and team of 3</p>
+                        <p class="card-context">Vultr Agent Rush (lablab.ai) + PayPal AI Hackathon (Devpost) &middot; Nov 2026 &middot; Solo and team of 3</p>
                         <p class="project-description">Three agent builds where plain code, not the model, makes the final call. Mission Preflight tests each ROV mission in throwaway Kata microVMs before it goes in the water. Pierside has Claude quote an underwater inspection and books it only after a verified PayPal deposit; Mandate Wallet lets Claude spend only inside a signed mandate, and all 20 red-team attacks were stopped.</p>
                         <ul class="exp-list">
                             <li><a href="projects/mission-preflight/index.html">Mission Preflight: Sandboxed Checks for ROV Missions</a></li>
@@ -658,7 +658,7 @@
                         <p class="project-description">
                             Printed, wired and calibrated a 12-servo quadruped (Raspberry Pi, PCA9685, BNO055 IMU) that stood stably in Feb 2026;
                             IK and gait code developed on a MuJoCo model. Since Oct 2026: an RL-ready Isaac Lab model of the real leg mechanism, and a
-                            sim-first VIO study where OpenVINS reaches 0.015 m ATE over a 10.46 m path (mono VO: 0.027 m) but diverges with a 20 ms camera&ndash;IMU offset.
+                            sim-first VIO study where OpenVINS reaches 0.015 m ATE over a 10.43 m path (mono VO: 0.027 m) but diverges with a 20 ms camera&ndash;IMU offset.
                         </p>
                         <p class="project-description">Learned walk: a bench kit measures each servo&rsquo;s latency, free play and stiffness for the simulator&rsquo;s servo model; it has hard safety limits and has not run on the robot yet. The retrain found why an earlier walk policy crawled at 0.015 m/s and now ramps its penalties in. Feature: Leash, a top-priority QNX guard, runs the learned policy untrusted and ramps the robot to a crouch on any fault. In the MuJoCo host reference run, all 6 injected faults went to safe on the same tick with no falls, while the bypassed robot fell. Simulation; the QNX run is next.</p>
                         <div class="telemetry" aria-label="Quadruped telemetry summary">

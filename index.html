@@ -620,6 +620,32 @@
                 </div>
             </div>
 
+            <!-- Project: Stereo Depth -->
+            <a href="projects/stereo-depth/index.html" style="text-decoration: none; color: inherit;">
+                <div class="project-card">
+                    <div class="project-image"><img src="images/stereo-depth.jpg" alt="Middlebury Adirondack scene: left image, ground-truth disparity, SGBM disparity (bad-2.0 9.0%) and RAFT-Stereo disparity (bad-2.0 0.8%)"></div>
+                    <div class="project-content">
+                        <h3 class="project-title">Stereo Depth: Classical SGBM vs RAFT-Stereo on Real Data <span class="pill">In progress</span></h3>
+                        <p class="card-context">Personal project &middot; Dec 2026 &middot; AI-assisted</p>
+                        <p class="project-description">OpenCV SGBM against RAFT-Stereo, trained only on synthetic data and tested zero-shot on real pairs with measured ground truth: all 15 Middlebury 2014 training scenes and all 27 ETH3D two-view pairs. On Middlebury it cuts bad-2.0 from 17.4% to 7.4% and EPE from 2.78 to 0.92 px; on ETH3D it beats SGBM on 26 of 27 pairs on bad-1.0 and on all 27 on EPE. It still fails on a blank wall, a lighting change between views and thin branches.</p>
+                        <div class="tech-tags"><span class="tag">Python</span><span class="tag">OpenCV</span><span class="tag">PyTorch</span><span class="tag">RAFT-Stereo</span><span class="tag">Stereo depth</span></div>
+                    </div>
+                </div>
+            </a>
+
+            <!-- Project: Robot Log Pipeline (to review: Thiago has not reviewed robolog-pipeline yet) -->
+            <a href="projects/robolog-pipeline/index.html" style="text-decoration: none; color: inherit;">
+                <div class="project-card">
+                    <div class="project-image"><img src="images/robolog-drop-cause.jpg" alt="Bar chart of why 2,351 tracker drops happened, from a SQL query over Parquet"></div>
+                    <div class="project-content">
+                        <h3 class="project-title">Robot Log Pipeline: Parquet + SQL on S3-Style Storage <span class="pill">In progress</span></h3>
+                        <p class="card-context">Personal project &middot; Dec 2026 &middot; AI-assisted &middot; Local MinIO, not AWS</p>
+                        <p class="project-description">Drone-tracker output, a simulated ROV mission and 20 real PX4 flight logs (about 740k rows) as partitioned Parquet in an S3-compatible store, queried with DuckDB. One query showed 65.5% of tracker drops had a detection just below the score cut, not a missed object.</p>
+                        <div class="tech-tags"><span class="tag">Python</span><span class="tag">DuckDB</span><span class="tag">Parquet</span><span class="tag">MinIO</span><span class="tag">Docker</span><span class="tag">SQL</span></div>
+                    </div>
+                </div>
+            </a>
+
             <!-- Project: 12-DOF Quadruped -->
             <div style="color: inherit;">
                 <div class="project-card" data-circuit="yellow" style="--card-circuit: #f4c430;">

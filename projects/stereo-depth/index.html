@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stereo Depth: SGBM vs RAFT-Stereo - Thiago Pari</title>
+    <meta name="description" content="Classical OpenCV SGBM against zero-shot RAFT-Stereo on real Middlebury 2014 and ETH3D stereo pairs with measured ground truth: where the learned model wins, and where it still fails.">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #ffffff;
+        }
+        header {
+            background: #fff;
+            border-bottom: 1px solid #e0e0e0;
+            padding: 1.5rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .logo { font-size: 1.5rem; font-weight: 700; color: #222; text-decoration: none; }
+        nav ul { display: flex; gap: 2rem; list-style: none; }
+        nav a { color: #555; text-decoration: none; font-weight: 500; transition: color 0.3s; }
+        nav a:hover { color: #1565c0; }
+        .project-header { max-width: 900px; margin: 3rem auto 2rem; padding: 0 2rem; }
+        .project-header h1 { font-size: 2.5rem; font-weight: 700; color: #222; margin-bottom: 1rem; line-height: 1.2; }
+        .context { color: #666; margin-bottom: 1rem; }
+        .project-meta { display: flex; gap: 1rem; flex-wrap: wrap; margin-bottom: 1.5rem; }
+        .meta-tag {
+            background: #e3f2fd;
+            color: #1565c0;
+            padding: 0.4rem 1rem;
+            border-radius: 4px;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+        .btn-row { display: flex; gap: 1rem; flex-wrap: wrap; }
+        .btn {
+            display: inline-block;
+            padding: 0.6rem 1.2rem;
+            border-radius: 4px;
+            border: 1px solid #1976d2;
+            color: #1976d2;
+            text-decoration: none;
+            font-weight: 500;
+        }
+        .btn-primary { background: #1976d2; color: #fff; }
+        .btn:hover { background: #1565c0; border-color: #1565c0; color: #fff; }
+        .project-content { max-width: 900px; margin: 0 auto; padding: 0 2rem 4rem; }
+        .project-content h2 { font-size: 1.8rem; font-weight: 700; color: #222; margin: 3rem 0 1rem; }
+        .project-content p { color: #555; margin-bottom: 1rem; line-height: 1.8; }
+        .project-content ul, .project-content ol { margin-left: 2rem; margin-bottom: 1rem; }
+        .project-content li { color: #555; margin-bottom: 0.5rem; line-height: 1.8; }
+        figure { margin: 2rem 0; }
+        figure img { width: 100%; border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
+        figcaption { color: #666; font-size: 0.9rem; text-align: center; margin-top: 0.75rem; }
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+        .stat-card { background: #f5f5f5; padding: 1.5rem; border-radius: 8px; text-align: center; }
+        .stat-value { font-size: 2rem; font-weight: 700; color: #1976d2; margin-bottom: 0.5rem; }
+        .stat-label { color: #666; font-size: 0.9rem; }
+        .table-wrap { overflow-x: auto; margin: 1.5rem 0; }
+        table { border-collapse: collapse; width: 100%; font-size: 0.92rem; }
+        th, td { text-align: left; padding: 0.5rem 0.75rem; border-bottom: 1px solid #e0e0e0; color: #555; }
+        th { color: #222; background: #f5f5f5; }
+        .highlight-box {
+            background: #e8f5e9;
+            border-left: 4px solid #4caf50;
+            padding: 1rem 1.5rem;
+            margin: 1.5rem 0;
+            border-radius: 4px;
+        }
+        code {
+            background: #f5f5f5;
+            padding: 0.2rem 0.4rem;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9em;
+        }
+        @media (max-width: 768px) {
+            .header-content { flex-direction: column; gap: 1rem; }
+            nav ul { gap: 1rem; }
+            .project-header h1 { font-size: 2rem; }
+            header { position: static; }
+        }
+        @media print {
+            header { position: static; }
+            nav { display: none; }
+            figure, .stat-card, tr { break-inside: avoid; }
+        }
+            @media (max-width: 480px) { th, td { padding: 0.4rem 0.3rem; } table { font-size: 0.8rem; } td:first-child { min-width: 7.5rem; } }
+    </style>
+    <link rel="stylesheet" href="../../assets/css/boulder.css">
+    <script src="../../assets/js/boulder.js" defer></script>
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <a href="../../index.html" class="logo">Thiago Pari</a>
+            <nav>
+                <ul>
+                    <li><a href="../../index.html#experience">Experience</a></li>
+                    <li><a href="../../index.html#projects">Projects</a></li>
+                    <li><a href="../../index.html#contact">Contact</a></li>
+                    <li><a href="../../Pari Resume.pdf" target="_blank">Resume</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <div class="project-header">
+        <h1>Stereo Depth: Classical SGBM vs RAFT-Stereo on Real Data</h1>
+        <p class="context">Personal project &middot; Dec 2026 &middot; AI-assisted &middot; In progress &middot; Real stereo pairs with measured ground truth, no simulation</p>
+        <div class="project-meta">
+            <span class="meta-tag">Python</span>
+            <span class="meta-tag">OpenCV SGBM</span>
+            <span class="meta-tag">PyTorch</span>
+            <span class="meta-tag">RAFT-Stereo</span>
+            <span class="meta-tag">Middlebury 2014</span>
+            <span class="meta-tag">ETH3D</span>
+        </div>
+    </div>
+
+    <div class="project-content">
+
+        <figure>
+            <a href="media/side_by_side.jpg" target="_blank"><img src="media/side_by_side.jpg" alt="Middlebury 2014 Adirondack, PianoL and Vintage scenes: left image, ground-truth disparity, SGBM disparity and RAFT-Stereo disparity, each labelled with its bad-2.0 and EPE"></a>
+            <figcaption>Middlebury 2014 training, quarter resolution: left image, ground truth, SGBM and RAFT-Stereo (SceneFlow) disparity, same colour scale per row. Click to enlarge.</figcaption>
+        </figure>
+
+        <h2>Question</h2>
+        <p>How much does a small learned stereo model gain over a reasonably set-up classical matcher on real images it has never seen, and where does it still fail?</p>
+
+        <h2>Approach</h2>
+        <ul>
+            <li><strong>Classical:</strong> OpenCV <code>StereoSGBM</code> (full 8-path <code>MODE_HH</code>, 5&times;5 blocks), set by hand once and not tuned per scene. Its holes are filled per scanline from the background side.</li>
+            <li><strong>Learned:</strong> RAFT-Stereo (Lipson, Teed and Deng, 3DV 2021; about 11 M parameters) with the official SceneFlow checkpoint, trained on synthetic data only, so every test here is zero-shot. The Middlebury fine-tuned checkpoint was deliberately not used, because it was trained on these pairs. The official realtime checkpoint is a third row.</li>
+            <li><strong>Data:</strong> all 15 Middlebury 2014 training pairs at quarter resolution (structured-light ground truth) and all 27 ETH3D low-res two-view training pairs, indoor and outdoor (laser-scanner ground truth). Nothing was tuned on the test pairs.</li>
+            <li><strong>Scoring:</strong> non-occluded pixels only. bad-T is the percentage of pixels off by more than T px; EPE is the mean absolute disparity error.</li>
+        </ul>
+
+        <h2>Key Results: Middlebury 2014 (mean of 15 scenes)</h2>
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr><th>Method</th><th>bad-2.0</th><th>bad-0.5</th><th>EPE</th><th>s / pair</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>SGBM (OpenCV, HH, hole-filled)</td><td>17.35%</td><td>31.70%</td><td>2.78 px</td><td>0.106 (CPU)</td></tr>
+                    <tr><td>RAFT-Stereo SceneFlow, 32 iterations</td><td><strong>7.42%</strong></td><td><strong>23.22%</strong></td><td><strong>0.92 px</strong></td><td>0.288 (GPU)</td></tr>
+                    <tr><td>RAFT-Stereo realtime, 7 iterations</td><td>9.08%</td><td>32.89%</td><td>1.03 px</td><td><strong>0.046</strong> (GPU)</td></tr>
+                </tbody>
+            </table>
+        </div>
+        <ul>
+            <li><strong>Zero-shot, the learned model cuts bad-2.0 by about 2.3&times; and EPE by about 3&times;</strong>, and beats SGBM on all 15 scenes on bad-2.0, bad-0.5 and EPE.</li>
+            <li><strong>Weak texture explains one scene, not the pattern.</strong> The biggest bad-2.0 gap is Shelves, a weakly textured scene (30.0% vs 3.6%). The next largest gaps, PianoL, Jadeplant and Vintage, are not weak-texture cases.</li>
+            <li><strong>RAFT-Stereo still fails in places:</strong> Vintage's blank white wall (22.3% bad-2.0), PianoL's lighting change between the two views (16.8%) and Jadeplant's thin branches (16.2%).</li>
+            <li><strong>The realtime model is about 6&times; faster</strong> and keeps most of the accuracy at 2 px (9.1% vs 7.4%), but loses sub-pixel precision: its bad-0.5 (32.9%) is worse than SGBM's (31.7%).</li>
+        </ul>
+
+        <h2>Second Real Dataset: ETH3D Two-View (mean of 27 pairs)</h2>
+        <figure>
+            <a href="media/side_by_side_eth3d.jpg" target="_blank"><img src="media/side_by_side_eth3d.jpg" alt="ETH3D two-view pairs: left image, ground-truth disparity, SGBM disparity and RAFT-Stereo disparity"></a>
+            <figcaption>ETH3D low-res two-view training pairs, native resolution, same models and settings. Click to enlarge.</figcaption>
+        </figure>
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr><th>Method</th><th>bad-2.0</th><th>bad-1.0</th><th>bad-0.5</th><th>EPE</th><th>s / pair</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>SGBM (OpenCV, HH, hole-filled)</td><td>8.61%</td><td>14.03%</td><td>26.09%</td><td>2.23 px</td><td>0.165 (CPU)</td></tr>
+                    <tr><td>RAFT-Stereo SceneFlow, 32 iterations</td><td><strong>1.01%</strong></td><td><strong>2.29%</strong></td><td><strong>7.65%</strong></td><td><strong>0.24 px</strong></td><td>0.327 (GPU)</td></tr>
+                    <tr><td>RAFT-Stereo realtime, 7 iterations</td><td>2.80%</td><td>5.21%</td><td>13.52%</td><td>0.53 px</td><td><strong>0.044</strong> (GPU)</td></tr>
+                </tbody>
+            </table>
+        </div>
+        <ul>
+            <li><strong>The SceneFlow model beats SGBM on 26 of 27 pairs on bad-1.0</strong> (ETH3D's headline metric) and on all 27 on EPE. The exception is forest_2s, where SGBM wins (2.6% vs 5.1%).</li>
+            <li><strong>The realtime model breaks down on playground_2l</strong> (34.9% bad-1.0, worse than SGBM) and loses to SGBM on bad-1.0 on 4 of 27 pairs.</li>
+            <li><strong>SGBM's mean EPE is driven by a few bad pairs:</strong> electro_3s reaches 22.3 px, while its median EPE is 0.68 px.</li>
+        </ul>
+
+        <h2>Limitations</h2>
+        <ul>
+            <li>Middlebury is scored at quarter resolution, so 2 px here is about 8 px at full resolution. Neither set can be compared with its online leaderboard: these are training splits with a plain mean, scored by this repo's code.</li>
+            <li>One hand-set SGBM configuration with no WLS or other post-filter. Filling its holes changes its numbers; before filling it covers 75.0% (Middlebury) and 77.3% (ETH3D) of pixels.</li>
+            <li>Occluded pixels, where stereo is hardest, are not scored. ETH3D's ground truth covers only 30&ndash;89% of pixels per pair.</li>
+            <li>Timing is a rough guide: batch 1, a laptop GPU shared with another process, and the pure-PyTorch correlation rather than the faster CUDA kernel.</li>
+            <li>All scenes are ground-level. Nothing here says how either method does on aerial or motion-blurred imagery.</li>
+        </ul>
+
+        <h2>How It Was Built</h2>
+        <ul>
+            <li>One script, <code>run.py</code>, with a self-check (hole fill, and ground truth scored against itself = 0). Each dataset runs in about 15&ndash;20 s and writes per-scene and mean metrics. Built with AI assistance.</li>
+            <li>Middlebury 2014 data: Scharstein et al., <em>High-resolution stereo datasets with subpixel-accurate ground truth</em>, GCPR 2014; the site grants permission to use and publish its images and disparity maps.</li>
+            <li>ETH3D data: Sch&ouml;ps et al., <em>A Multi-View Stereo Benchmark with High-Resolution Images and Multi-Camera Videos</em>, CVPR 2017, licensed CC BY-NC-SA 4.0. The ETH3D figure on this page is derived from it and shared under the same terms.</li>
+            <li>RAFT-Stereo code: Princeton Vision &amp; Learning Lab, MIT licence; weights from the authors' official download, with no separate licence stated. No dataset or weights are redistributed.</li>
+        </ul>
+
+        <h2>Next Steps</h2>
+        <ul>
+            <li>Aerial stereo, the case that matters for flying robots.</li>
+            <li>Half and full resolution, and the all-pixels mask that includes occlusions.</li>
+            <li>A second learned model (IGEV-Stereo or CREStereo) and SGBM with a WLS filter.</li>
+            <li>Export the realtime model to ONNX/TensorRT and time it on embedded hardware.</li>
+        </ul>
+    </div>
+</body>
+</html>

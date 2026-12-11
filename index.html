@@ -591,6 +591,32 @@
                 </div>
             </a>
 
+            <!-- ToF depth simulator (draft; no link until the repo is public) -->
+            <div style="color: inherit;">
+                <div class="project-card">
+                    <div class="project-image"><img class="crop-left" src="images/tof-sensor-sim.jpg" alt="Simulated time-of-flight point cloud of a box in front of a wall, with a top view marking flying pixels in red between box and wall"></div>
+                    <div class="project-content">
+                        <h3 class="project-title">Time-of-Flight Depth Camera Simulator</h3>
+                        <p class="card-context">Personal project &middot; Dec 2026 &middot; Simulation only</p>
+                        <p class="project-description">A continuous-wave time-of-flight depth camera simulator with a ROS 2 point-cloud publisher. It is an idealised simulated sensor, and no number here was measured on hardware. Dual-frequency unwrapping has a 0.9% error rate at 4 m and 20.5% at 6 m, and a filter cuts flying pixels from 544 to 0.3 per frame. Negative result: the multipath (MPI) flag scores AUROC 0.44 against final-range error above 1 cm, no better than chance.</p>
+                        <div class="tech-tags"><span class="tag">Python</span><span class="tag">NumPy</span><span class="tag">ROS 2</span><span class="tag">Time-of-flight</span><span class="tag">Sensor simulation</span></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CT-to-tracker registration (draft; no link until the repo is public) -->
+            <div style="color: inherit;">
+                <div class="project-card">
+                    <div class="project-image"><img src="images/ct-tracker-registration.jpg" alt="Plot of target registration error against number of fiducials: spread layouts stay under the red 2 mm line, clustered layouts stay above it at p95"></div>
+                    <div class="project-content">
+                        <h3 class="project-title">CT-to-Tracker Fiducial Registration</h3>
+                        <p class="card-context">Personal project &middot; Dec 2026 &middot; One public CT, simulated tracker</p>
+                        <p class="project-description">Rigid fiducial registration of one public CT scan to an optical tracker, scored by target registration error (TRE). Everything except the CT is simulated, the results come from that one CT, and the 0.25 mm tracker &sigma; is assumed. Spread fiducial layouts reach p95 TRE 0.48&ndash;0.77 mm and clustered ones 2.16&ndash;3.79 mm, against a 2 mm criterion. Not a medical device and not clinically validated. CT: Medical Segmentation Decathlon Task09_Spleen, CC BY-SA 4.0.</p>
+                        <div class="tech-tags"><span class="tag">Python</span><span class="tag">NumPy</span><span class="tag">Point registration</span><span class="tag">Monte Carlo</span><span class="tag">CT imaging</span></div>
+                    </div>
+                </div>
+            </div>
+
             <!-- Project: Bundle Adjustment -->
             <a href="When Does Convex Bundle Adjustment Fail.pdf" target="_blank" style="text-decoration: none; color: inherit;">
                 <div class="project-card">

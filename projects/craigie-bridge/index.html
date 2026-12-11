@@ -139,13 +139,13 @@
         <div class="highlight-box"><strong>Real vs. simulated:</strong> Everything runs in an NVIDIA Isaac Sim twin of Boston&rsquo;s Charles River Dam. The thermal camera is simulated, and the defect flags come from ground truth.</div>
 
         <h2>The Problem</h2>
-        <p>Massachusetts has 778 bridges that need an underwater inspection, and MassDOT has 7 divers. The water is so murky that divers often work by touch, scour is worst in a flood, when nobody can go in, and federal rules keep the diver: sonar can only supplement. So what if a robot went first, and divers went only where the map says?</p>
+        <p>Massachusetts has 778 bridges that need an underwater inspection, and MassDOT has 7 full-time divers. The water is so murky that divers often work by touch, scour is worst in a flood, when nobody can go in, and federal rules keep the diver: sonar can only supplement. So what if a robot went first, and divers went only where the map says?</p>
 
         <h2>How It Works</h2>
         <ol>
             <li>Above the water, a drone flown by real ArduPilot SITL maps the canal wall with a 128-beam lidar, a gimbal camera and a simulated thermal camera. Under the deck, 12 GPS satellites drop to 7.</li>
             <li>At the waterline, the drone flags damage and hands the spot to the robot below.</li>
-            <li>Below, a BlueROV2 Heavy on ArduSub has no GPS, so it navigates by a simulated DVL (about 0.4 m drift over 60 m). Its sonar finds a missing granite block, a scour pit and exposed timber piles.</li>
+            <li>Below, a BlueROV2 Heavy on ArduSub has no GPS, so it navigates by a simulated DVL. Its sonar finds a missing granite block, a scour pit and exposed timber piles.</li>
             <li>Lidar and sonar join into one 3D model above and below the water. Every finding lands in one dashboard with the camera footage, the GPS track and a report written by Kiro that waits for an engineer to sign off.</li>
         </ol>
 
@@ -170,10 +170,10 @@
             <p class="explorer-note">Data: FHWA National Bridge Inventory 2022, Massachusetts: 5,252 records grouped into 5,226 bridges, each scored by its highest-scoring record. &ldquo;Overdue&rdquo; is measured as of the snapshot (March 2022).</p>
         </section>
 
+        <!-- Burn 42 w5: dropped the ROV "0.4 m drift over 60 m" claim per R5_FACT_CHECK_2026-12-04.md:9 (no log behind it); "7 full-time divers" wording per :8 -->
         <h2>Results</h2>
         <div class="stats-grid">
             <div class="stat-card"><div class="stat-value">4 / 4</div><div class="stat-label">Waterline defects flagged by the drone and inspected by the ROV</div></div>
-            <div class="stat-card"><div class="stat-value">0.4 m</div><div class="stat-label">ROV drift after 60 m with no GPS</div></div>
             <div class="stat-card"><div class="stat-value">20&ndash;30%</div><div class="stat-label">Lower cost per bridge with the robot first (our estimate)</div></div>
         </div>
 

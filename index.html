@@ -709,6 +709,32 @@
                 </div>
             </div>
 
+            <!-- Wrist PPG heart rate (draft; no link until the repo is public) -->
+            <div style="color: inherit;">
+                <div class="project-card">
+                    <div class="project-image"><img src="images/ppg-hr-motion.jpg" alt="Bar chart of heart-rate error by activity for the baseline, spectral-subtraction and NLMS estimators on synthetic data"></div>
+                    <div class="project-content">
+                        <h3 class="project-title">Wrist PPG Heart Rate Under Motion</h3>
+                        <p class="card-context">Personal project &middot; Dec 2026 &middot; Synthetic signals only</p>
+                        <p class="project-description">Heart-rate estimation from a synthetic wrist PPG signal while the wearer moves, using a 3-axis accelerometer as a motion reference. On 30 held-out synthetic recordings per activity, an NLMS adaptive filter with peak tracking cuts mean error from 12.7 to 1.44 bpm when running and from 18.05 to 1.38 bpm with arm swing, compared with a plain spectral peak. The motion leak is nearly linear in the accelerometer by construction, which is exactly what NLMS assumes, so these numbers mostly reflect the simulator. Not a heart-rate monitor, and no medical claim.</p>
+                        <div class="tech-tags"><span class="tag">Python</span><span class="tag">SciPy</span><span class="tag">Signal processing</span><span class="tag">Adaptive filtering</span><span class="tag">Wearables</span></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Radar odometry (draft; no link until the repo is public) -->
+            <div style="color: inherit;">
+                <div class="project-card">
+                    <div class="project-image"><img src="images/radar-odometry-sim.jpg" alt="Trajectories for one synthetic run: ground truth with the ICP, Doppler least-squares, Doppler RANSAC and fused estimates"></div>
+                    <div class="project-content">
+                        <h3 class="project-title">Radar Odometry: Doppler vs ICP</h3>
+                        <p class="card-context">Personal project &middot; Dec 2026 &middot; Synthetic data only</p>
+                        <p class="project-description">2D automotive-radar ego-motion on synthetic scans, comparing scan-to-scan ICP, Doppler least squares, Doppler 2-point RANSAC and a fused variant. Over 10 synthetic 30 s runs (about 300 m each), Doppler RANSAC drifts 1.1% against 11.3% for ICP, while plain least-squares Doppler fails once clutter and moving targets appear (93.9%). The simulator flatters Doppler: zero side slip and an exactly known radar mount make yaw rate observable, and real radar adds multipath and ghost targets.</p>
+                        <div class="tech-tags"><span class="tag">Python</span><span class="tag">NumPy</span><span class="tag">Radar</span><span class="tag">Odometry</span><span class="tag">RANSAC</span></div>
+                    </div>
+                </div>
+            </div>
+
             <!-- Project: Bundle Adjustment -->
             <a href="When Does Convex Bundle Adjustment Fail.pdf" target="_blank" style="text-decoration: none; color: inherit;">
                 <div class="project-card">

@@ -461,6 +461,10 @@
             <li><strong>Policy in the plant:</strong> at a 0.2 m/s command it walks at a mean 0.237 m/s for 10 s without falling.</li>
         </ul>
 
+        <h2 id="dr-walker">Tool: Domain Randomization on a Toy Walker</h2>
+        <p>A small side study run before the learned walk: linear ARS policies for a toy planar two-legged walker (NumPy only), trained on one simulator or with randomized mass, friction, motor strength, latency and sensor noise, then tested on 50 held-out perturbed simulators. Randomization lowers the held-out fall rate from 0.19 to 0.07 but does not buy speed (0.49 vs 0.50 m/s), mean of 3 seeds. Most differences are within the seed spread, and the held-out set is just another simulator, so it does not measure a sim-to-real gap.</p>
+        <figure><img src="../../images/sim2real-dr-locomotion.jpg" alt="Speed and fall-rate bars per evaluation set for nominal-trained and domain-randomized walker policies" class="project-image"></figure>
+
         <h2>Limitations: Learned Walk and QNX Guard</h2>
         <ul>
             <li>Every learned-walk and guard number above is from simulation. The servo model stays an estimate until the bench system ID runs.</li>

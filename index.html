@@ -148,6 +148,11 @@
             object-fit: cover;
         }
         .project-image img.crop-left { object-position: left center; }
+        .card-link { color: inherit; text-decoration: none; }
+        .card-link::after { content: ""; position: absolute; inset: 0; z-index: 1; }
+        .slide-next { all: unset; position: relative; z-index: 2; display: inline-block; margin-left: .35em; padding: 0 .6em; border: 1px solid #cfc8b8; border-radius: 999px; background: #fffefa; color: #1c1d20; font-size: .8rem; font-weight: 600; line-height: 1.7; vertical-align: middle; cursor: pointer; white-space: nowrap; }
+        .slide-next:hover { background: #f1ede2; }
+        .slide-next:focus-visible { outline: 2px solid #14a098; outline-offset: 2px; }
         .project-content {
             padding: 1.5rem;
         }
@@ -461,212 +466,250 @@
         <h2 class="section-title">Projects</h2>
         <div class="projects-grid">
 
+            <!-- Quadruped (learned walk, Leash QNX guard, VIO; DR toy-walker study now a section on its page) -->
+            <a href="projects/quadruped/index.html" style="text-decoration: none; color: inherit;">
+                <div class="project-card" data-circuit="yellow" style="--card-circuit: #f4c430;">
+                    <div class="project-image"><img src="images/robofox-quadruped.jpg" alt="12-DOF quadruped robot"></div>
+                    <div class="project-content">
+                        <h3 class="project-title">Quadruped <span class="pill">In progress</span></h3>
+                        <p class="card-context">Personal project &middot; Oct 2025 &ndash; present &middot; Based on Will Cogley&rsquo;s RoboFox design</p>
+                        <p class="project-description">A 12-servo quadruped I printed, wired and calibrated (Raspberry Pi, PCA9685, BNO055 IMU), with IK and gaits built on a MuJoCo model. Its walk policy, trained in Isaac Lab, runs under Leash, a QNX safety guard that sent all 6 injected faults to a safe crouch with no falls in simulation. A sim-first VIO study reaches 0.015 m ATE with OpenVINS.</p>
+                        <div class="tech-tags"><span class="tag">Raspberry Pi</span><span class="tag">MuJoCo</span><span class="tag">Isaac Lab</span><span class="tag">QNX 8.0</span><span class="tag">C99</span><span class="tag">Python</span></div>
+                    </div>
+                </div>
+            </a>
+
+            <!-- Craigie Bridge Inspector -->
             <a href="projects/craigie-bridge/index.html" style="text-decoration: none; color: inherit;">
                 <div class="project-card">
                     <div class="project-image"><img class="crop-left" src="images/craigie-bridge.jpg" alt="3D lidar map of the canal with 4 of 4 waterline defects flagged and inspected"></div>
                     <div class="project-content">
                         <h3 class="project-title">Craigie Bridge Inspector: Drone Above the Waterline, Robot Below <span class="pill">2nd in Robotics</span> <span class="pill">&#9654; Demo video</span></h3>
                         <p class="card-context">Hackachusetts &middot; Oct 2026 &middot; Team of 3</p>
-                        <p class="project-description">A drone flown by real ArduPilot SITL inspects Boston&rsquo;s Craigie Drawbridge and Charles River Dam canal in Isaac Sim, threading under the deck where GNSS degrades; ROS 2 / RViz2 and QGroundControl, with simulated thermal labelled as simulated. My part: the Kiro-specced triage step that merges nearby detections into one row per bridge (33 tests pass).</p>
-                        <div class="tech-tags"><span class="tag">Isaac Sim</span><span class="tag">ArduPilot SITL</span><span class="tag">ROS 2</span><span class="tag">RViz2</span><span class="tag">Kiro</span></div>
+                        <p class="project-description">A drone flown by real ArduPilot SITL inspects Boston&rsquo;s Craigie Drawbridge in Isaac Sim, threading under the deck where GNSS degrades. My part: the Kiro-specced triage step that merges nearby detections into one row per bridge (33 tests pass).</p>
+                        <div class="tech-tags"><span class="tag">Isaac Sim</span><span class="tag">ArduPilot SITL</span><span class="tag">ROS 2</span><span class="tag">Kiro</span></div>
                     </div>
                 </div>
             </a>
-            <!-- Lidar & Radar Odometry and Tracking (LiDAR odometry + radar odometry + lidar 3D tracking) -->
+
+            <!-- Lidar & Radar Odometry and Tracking (4 slides) -->
             <div style="color: inherit;">
                 <div class="project-card" data-circuit="teal" style="--card-circuit: #14a098;">
-                    <div class="project-image"><img src="images/lidar-odometry-card.jpg" alt="Top-down map of KITTI sequence 07 built from its LiDAR scans, with ground truth (dashed) and four odometry trajectories"></div>
+                <div class="slide">
+                    <div class="project-image"><img src="images/lidar-odometry-card.jpg" alt="Top-down map of KITTI sequence 07 built from its LiDAR scans, with four odometry trajectories"></div>
                     <div class="project-content">
-                        <h3 class="project-title">Lidar &amp; Radar Odometry and Tracking <span class="pill">In progress</span></h3>
-                        <p class="card-context">Personal projects &middot; Oct &ndash; Dec 2026 &middot; Solo &middot; Real KITTI scans (lidar odometry), synthetic data (radar, tracking)</p>
-                        <p class="project-description">Where range-sensor pipelines break. On real KITTI scans, KISS-ICP shrugs off 90% random point dropout while cutting to 8 rings breaks GICP. On synthetic radar scans, a 1&deg; mount-yaw error pushes Doppler RANSAC from 1.1% to 79% drift while ICP holds near 12.6%, and a DBSCAN + Kalman lidar tracker cuts ID switches from 1,826 to 24 on an easy synthetic scene.</p>
-                        <ul class="exp-list">
-                            <li><a href="projects/lidar-odometry/index.html">LiDAR Odometry Under Degradation</a></li>
-                            <li><a href="projects/lidar-radar-tracking/index.html#radar-odometry">Radar Odometry: Doppler vs ICP</a></li>
-                            <li><a href="projects/lidar-radar-tracking/index.html#lidar-tracking">Lidar 3D Detection and Multi-Object Tracking</a></li>
-                            <li><a href="projects/lidar-radar-tracking/index.html#aerial-mot">Drone-Video Tracking + C++ Tracker Port</a></li>
-                        </ul>
-                        <div class="tech-tags"><span class="tag">Python</span><span class="tag">KISS-ICP</span><span class="tag">small_gicp</span><span class="tag">KITTI</span><span class="tag">Radar</span><span class="tag">Kalman filter</span></div>
+                        <h3 class="project-title"><a class="card-link" href="projects/lidar-odometry/index.html">LiDAR Odometry Under Degradation</a> <span class="pill">In progress</span> <button type="button" class="slide-next" aria-label="Next: Radar Odometry">1/4 &rarr;</button></h3>
+                        <p class="card-context">Lidar &amp; radar series &middot; Oct 2026 &middot; Real KITTI scans</p>
+                        <p class="project-description">How lidar odometry breaks as scans get worse, on real KITTI data. KISS-ICP shrugs off 90% random point dropout, while cutting the scan to 8 rings breaks GICP.</p>
+                        <div class="tech-tags"><span class="tag">Python</span><span class="tag">KISS-ICP</span><span class="tag">small_gicp</span><span class="tag">KITTI</span></div>
                     </div>
                 </div>
+                <div class="slide" hidden>
+                    <div class="project-image"><img src="images/radar-odometry-sim.jpg" alt="Synthetic radar odometry trajectories"></div>
+                    <div class="project-content">
+                        <h3 class="project-title"><a class="card-link" href="projects/lidar-radar-tracking/index.html#radar-odometry">Radar Odometry: Doppler vs ICP</a> <button type="button" class="slide-next" aria-label="Next: Lidar 3D Detection and Multi-Object Tracking">2/4 &rarr;</button></h3>
+                        <p class="card-context">Lidar &amp; radar series &middot; Dec 2026 &middot; Synthetic data</p>
+                        <p class="project-description">Radar ego-motion on synthetic scans: Doppler RANSAC drifts 1.1% against 11.3% for ICP. A 1&deg; mount-yaw error pushes Doppler to 79% drift while ICP holds near 12.6%.</p>
+                        <div class="tech-tags"><span class="tag">Python</span><span class="tag">Radar</span><span class="tag">RANSAC</span><span class="tag">ICP</span></div>
+                    </div>
+                </div>
+                <div class="slide" hidden>
+                    <div class="project-image"><img src="images/lidar-3d-tracking.jpg" alt="Synthetic lidar scene with tracked boxes"></div>
+                    <div class="project-content">
+                        <h3 class="project-title"><a class="card-link" href="projects/lidar-radar-tracking/index.html#lidar-tracking">Lidar 3D Detection and Multi-Object Tracking</a> <button type="button" class="slide-next" aria-label="Next: Drone-Video Tracking + C++ Tracker Port">3/4 &rarr;</button></h3>
+                        <p class="card-context">Lidar &amp; radar series &middot; Dec 2026 &middot; Synthetic data</p>
+                        <p class="project-description">DBSCAN boxes tracked by a Kalman filter with Hungarian matching. On an easy synthetic scene it cuts ID switches from 1,826 to 24.</p>
+                        <div class="tech-tags"><span class="tag">Python</span><span class="tag">DBSCAN</span><span class="tag">Kalman filter</span><span class="tag">Hungarian</span></div>
+                    </div>
+                </div>
+                <div class="slide" hidden>
+                    <div class="project-image"><img src="images/aerial-mot-tracks.jpg" alt="Tracked objects in VisDrone drone footage"></div>
+                    <div class="project-content">
+                        <h3 class="project-title"><a class="card-link" href="projects/lidar-radar-tracking/index.html#aerial-mot">Drone-Video Tracking + C++ Tracker Port</a> <button type="button" class="slide-next" aria-label="Next: LiDAR Odometry Under Degradation">4/4 &rarr;</button></h3>
+                        <p class="card-context">Lidar &amp; radar series &middot; Dec 2026 &middot; Real drone footage (VisDrone)</p>
+                        <p class="project-description">SORT written from the paper in NumPy, fed by a YOLO11s detector, on all 7 VisDrone2019-MOT val sequences. Tuned, it reaches MOTA 38.9 and IDF1 54.7; the detector is the bottleneck.</p>
+                        <div class="tech-tags"><span class="tag">Python</span><span class="tag">C++</span><span class="tag">YOLO11</span><span class="tag">SORT</span></div>
+                    </div>
+                </div>
+                </div>
             </div>
-            <!-- 3D Reconstruction Under Degradation (underwater SfM + convex BA + Gaussian splatting) -->
+
+            <!-- 3D Reconstruction Under Degradation (3 slides) -->
             <div style="color: inherit;">
                 <div class="project-card" data-circuit="teal" style="--card-circuit: #14a098;">
-                    <div class="project-image"><img src="images/underwater-sfm-card.jpg" alt="Dense SfM point clouds of the same building from clear-air images and Jerlov 1C, 3C and 5C water renders: 30, 30, 16 and 5 of 30 cameras registered"></div>
+                <div class="slide">
+                    <div class="project-image"><img src="images/underwater-sfm-card.jpg" alt="Dense SfM point clouds of the same building from clear-air and Jerlov water renders"></div>
                     <div class="project-content">
-                        <h3 class="project-title">3D Reconstruction Under Degradation</h3>
-                        <p class="card-context">Personal research + course project (EECE 5550) &middot; Nov 2025 &ndash; Dec 2026 &middot; Solo and team of 2</p>
-                        <p class="project-description">How reconstruction fails as images get worse. Underwater SfM on physics-based renders keeps one map up to optical depth 2.4, and relocalizing into a clear-water map holds it together at 2.7. In convex bundle adjustment, COLMAP matching (5.7% retention under severe blur) broke before the SDP relaxation did; a NumPy-only Gaussian splatting fit lifts held-out PSNR from 15.08 to 20.64 dB on a small synthetic scene.</p>
-                        <ul class="exp-list">
-                            <li><a href="projects/underwater-sfm/index.html">Underwater SfM Degradation Study</a></li>
-                            <li><a href="When Does Convex Bundle Adjustment Fail.pdf" target="_blank">Robustness Analysis of Convex Bundle Adjustment (report, PDF)</a></li>
-                            <li><a href="projects/3d-reconstruction/index.html#gaussian-splatting">CPU Gaussian Splatting Reconstruction</a></li>
-                        </ul>
-                        <div class="tech-tags"><span class="tag">Python</span><span class="tag">COLMAP</span><span class="tag">PyTorch</span><span class="tag">SfM</span><span class="tag">SDP Optimization</span><span class="tag">Gaussian splatting</span></div>
+                        <h3 class="project-title"><a class="card-link" href="projects/underwater-sfm/index.html">Underwater SfM Degradation Study</a> <button type="button" class="slide-next" aria-label="Next: Robustness of Convex Bundle Adjustment (report)">1/3 &rarr;</button></h3>
+                        <p class="card-context">Personal research &middot; Jul &ndash; Nov 2026 &middot; Solo</p>
+                        <p class="project-description">How structure-from-motion fails as water gets murkier, on physics-based renders. One map holds up to optical depth 2.4, and relocalizing into a clear-water map holds it together at 2.7.</p>
+                        <div class="tech-tags"><span class="tag">Python</span><span class="tag">COLMAP</span><span class="tag">SfM</span><span class="tag">Underwater</span></div>
                     </div>
                 </div>
+                <div class="slide" hidden>
+                    <div class="project-image"><img src="images/bundle-adjustment-unidepth.jpg" alt="Bundle adjustment reconstruction"></div>
+                    <div class="project-content">
+                        <h3 class="project-title"><a class="card-link" href="When Does Convex Bundle Adjustment Fail.pdf" target="_blank">Robustness of Convex Bundle Adjustment (report)</a> <button type="button" class="slide-next" aria-label="Next: CPU Gaussian Splatting Reconstruction">2/3 &rarr;</button></h3>
+                        <p class="card-context">Course project, EECE 5550 &middot; Nov &ndash; Dec 2025 &middot; Team of 2</p>
+                        <p class="project-description">Stress-tests a convex (SDP) relaxation of bundle adjustment under image blur. COLMAP matching broke first (5.7% retention under severe blur), before the relaxation did.</p>
+                        <div class="tech-tags"><span class="tag">Python</span><span class="tag">COLMAP</span><span class="tag">SDP Optimization</span></div>
+                    </div>
+                </div>
+                <div class="slide" hidden>
+                    <div class="project-image"><img src="images/gaussian-splat-recon.jpg" alt="Gaussian splatting reconstruction of a synthetic scene"></div>
+                    <div class="project-content">
+                        <h3 class="project-title"><a class="card-link" href="projects/3d-reconstruction/index.html#gaussian-splatting">CPU Gaussian Splatting Reconstruction</a> <button type="button" class="slide-next" aria-label="Next: Underwater SfM Degradation Study">3/3 &rarr;</button></h3>
+                        <p class="card-context">Personal project &middot; Dec 2026 &middot; Synthetic scene</p>
+                        <p class="project-description">Gaussian splatting written in NumPy, with no GPU. On held-out views it lifts PSNR from 15.08 to 20.64 dB on a small synthetic scene.</p>
+                        <div class="tech-tags"><span class="tag">Python</span><span class="tag">NumPy</span><span class="tag">Gaussian splatting</span></div>
+                    </div>
+                </div>
+                </div>
             </div>
-            <!-- Warehouse Robot Fleet (fleet sim + Skill Gate + Hyperion x Fo + Learner's Permit) -->
+
+            <!-- Warehouse Robot Fleet (fleet sim + Skill Gate + Hyperion x Fo + Learner's Permit); thumbnail = Hyperion demo 0:14 -->
             <a href="projects/warehouse-fleet/index.html" style="text-decoration: none; color: inherit;">
                 <div class="project-card">
-                    <div class="project-image"><img class="crop-left" src="images/warehouse-fleet-sim.jpg" alt="Grid warehouse map with 20 simulated robots coloured by state, queue lanes beside the four pick stations"></div>
+                    <div class="project-image"><img src="images/warehouse-fleet-isaac.jpg" alt="Isaac Sim warehouse with simulated Nova Carter robots driving between the shelves, from the Hyperion demo"></div>
                     <div class="project-content">
                         <h3 class="project-title">Warehouse Robot Fleet: Paths, Skill Gates and Technician Dispatch <span class="pill">2nd place</span> <span class="pill">&#9654; Demos</span></h3>
-                        <p class="card-context">Personal project (Dec 2026) + 3 hackathons (Oct 2026) &middot; Solo and teams of 3&ndash;4 &middot; Robots simulated</p>
-                        <p class="project-description">Four builds on one theme. A 20-robot grid fleet sim where FIFO station queues raised throughput from 485 to 898 tasks/h with 0 path conflicts; a Bayesian gate that lets an AI agent run a GR00T skill only after trials support it (Dell &times; NVIDIA); Fo phoning real technicians when a simulated robot faults (2nd place, Wajo AI &times; Anthropic); and Cedar-enforced licences for robot skills (Nebius &times; NVIDIA).</p>
-                        <div class="tech-tags"><span class="tag">Python</span><span class="tag">Multi-robot path planning</span><span class="tag">GR00T N1.7</span><span class="tag">Isaac Sim</span><span class="tag">Cedar</span></div>
+                        <p class="card-context">Personal project + 3 hackathons &middot; Oct &ndash; Dec 2026 &middot; Robots simulated</p>
+                        <p class="project-description">A 20-robot fleet sim where FIFO station queues raised throughput from 485 to 898 tasks/h with 0 path conflicts. Around it: a gate that lets an AI agent run a robot skill only after trials support it, Fo phoning real technicians when a simulated robot faults (2nd place), and licences for robot skills.</p>
+                        <div class="tech-tags"><span class="tag">Python</span><span class="tag">Multi-robot path planning</span><span class="tag">Isaac Sim</span><span class="tag">GR00T N1.7</span></div>
                     </div>
                 </div>
             </a>
-            <!-- Kiroween 2026 (Graveyard Shift + Lazarus) -->
+
+            <!-- Kiroween 2026 (2 slides: Graveyard Shift default, Lazarus) -->
             <div style="color: inherit;">
                 <div class="project-card">
+                <div class="slide">
                     <div class="project-image"><img src="images/graveyard-shift.jpg" alt="Results from the project video: 16 simulated flights, 6 of 6 planted problems caught, 0 false alarms"></div>
                     <div class="project-content">
-                        <h3 class="project-title">Kiroween 2026: Graveyard Shift + Lazarus <span class="pill">&#9654; Demo videos</span></h3>
-                        <p class="card-context">Built for Kiroween 2026 &middot; Nov 2026 &middot; Built with Kiro</p>
-                        <p class="project-description">Two Kiro-built checkers. Graveyard Shift compiles Kiro&rsquo;s EARS requirements into runtime monitors that catch 6 of 6 planted rule breaks across 16 simulated PX4 flights with 0 false FAILs. Lazarus ports hector_mapping from ROS 1 Noetic to ROS 2 Jazzy, and an oracle replaying both stacks gets identical maps on two datasets while 3 planted porting bugs all FAIL.</p>
-                        <ul class="exp-list">
-                            <li><a href="projects/graveyard-shift/index.html">Graveyard Shift: Specs That Work the Night Shift</a></li>
-                            <li><a href="projects/lazarus/index.html">Lazarus: A ROS 1 Mapping Node Brought Back on ROS 2</a></li>
-                        </ul>
-                        <div class="tech-tags"><span class="tag">TypeScript</span><span class="tag">PX4</span><span class="tag">MCP</span><span class="tag">ROS 2</span><span class="tag">C++</span><span class="tag">Kiro</span></div>
+                        <h3 class="project-title"><a class="card-link" href="projects/graveyard-shift/index.html">Graveyard Shift: Specs That Work the Night Shift</a> <span class="pill">&#9654; Demo video</span> <button type="button" class="slide-next" aria-label="Next: Lazarus">1/2 &rarr;</button></h3>
+                        <p class="card-context">Kiroween 2026 &middot; Nov 2026 &middot; Built with Kiro</p>
+                        <p class="project-description">Turns Kiro&rsquo;s written requirements into runtime monitors for drone flights. Across 16 simulated PX4 flights it caught 6 of 6 planted rule breaks with 0 false alarms.</p>
+                        <div class="tech-tags"><span class="tag">TypeScript</span><span class="tag">PX4</span><span class="tag">MCP</span><span class="tag">Kiro</span></div>
                     </div>
                 </div>
+                <div class="slide" hidden>
+                    <div class="project-image"><img src="projects/lazarus/media/demo-poster.jpg" alt="Lazarus demo video poster"></div>
+                    <div class="project-content">
+                        <h3 class="project-title"><a class="card-link" href="projects/lazarus/index.html">Lazarus: A ROS 1 Mapping Node Brought Back on ROS 2</a> <span class="pill">&#9654; Demo video</span> <button type="button" class="slide-next" aria-label="Next: Graveyard Shift">2/2 &rarr;</button></h3>
+                        <p class="card-context">Kiroween 2026 &middot; Nov 2026 &middot; Built with Kiro</p>
+                        <p class="project-description">Ports hector_mapping from ROS 1 Noetic to ROS 2 Jazzy. An oracle replaying both stacks gets identical maps on two datasets, and all 3 planted porting bugs fail it.</p>
+                        <div class="tech-tags"><span class="tag">C++</span><span class="tag">ROS 2</span><span class="tag">Kiro</span></div>
+                    </div>
+                </div>
+                </div>
             </div>
-            <!-- Project: Sensor Fusion -->
+
+            <!-- Multi-Sensor Fusion Localization -->
             <a href="projects/ekf-localization/index.html" style="text-decoration: none; color: inherit;">
                 <div class="project-card">
-                    <div class="project-image">
-                        <img src="images/ekf-sensor-fusion.png" alt="EKF Sensor Fusion">
-                    </div>
+                    <div class="project-image"><img src="images/ekf-sensor-fusion.png" alt="EKF Sensor Fusion"></div>
                     <div class="project-content">
                         <h3 class="project-title">Multi-Sensor Fusion Localization</h3>
-                        <p class="card-context">Nov 2025 &ndash; Nov 2026 &middot; Solo</p>
-                        <p class="project-description">
-                            ROS 2 EKF and UKF that fuse odometry, IMU and simulated GPS and keep running through a simulated 15 s GPS outage.
-                            Recorded Gazebo runs with drifting odometry (not reproduced by ./run.sh) give EKF RMS 0.060 m vs 0.370 m for dead
-                            reckoning, mean of 3 held-out 90 s runs; with clean odometry it wins narrowly. The C++ port (rclcpp + Eigen)
-                            matches the Python EKF to 2.2e-16 in the committed run, and its UKF is bit-identical over 3000 steps in the gtest golden test.
-                        </p>
-                        <div class="tech-tags">
-                            <span class="tag">ROS 2</span>
-                            <span class="tag">C++</span>
-                            <span class="tag">Python</span>
-                            <span class="tag">EKF / UKF</span>
-                            <span class="tag">Gazebo</span>
-                        </div>
+                        <p class="card-context">Personal project &middot; Nov 2025 &ndash; Nov 2026 &middot; Solo</p>
+                        <p class="project-description">ROS 2 EKF and UKF that fuse odometry, IMU and simulated GPS, and keep running through a 15 s GPS outage. On recorded Gazebo runs with drifting odometry, EKF RMS error is 0.060 m vs 0.370 m for dead reckoning. A C++ port (rclcpp + Eigen) matches the Python filters to machine precision.</p>
+                        <div class="tech-tags"><span class="tag">ROS 2</span><span class="tag">C++</span><span class="tag">Python</span><span class="tag">EKF / UKF</span><span class="tag">Gazebo</span></div>
                     </div>
                 </div>
             </a>
-            <!-- Depth Perception for Picking (box pose + pallet pockets + tube level + ToF simulator; drafts) -->
+
+            <!-- Depth Perception for Picking (4 slides) -->
             <div style="color: inherit;">
                 <div class="project-card">
+                <div class="slide">
                     <div class="project-image"><img src="images/trailer-box-pose.jpg" alt="Synthetic box wall: RGB image, depth image, and detected box faces with the next pick in red"></div>
                     <div class="project-content">
-                        <h3 class="project-title">Depth Perception for Picking</h3>
-                        <p class="card-context">Personal projects &middot; Dec 2026 &middot; Solo &middot; Synthetic data and simulation only</p>
-                        <p class="project-description">Classical depth and vision, with no deep learning: box faces and the next pick in a trailer wall, pallet fork pockets for a forklift camera, and tube presence and liquid level in a sample rack. All score near-perfect on easy synthetic scenes that say little about real hardware. A time-of-flight camera simulator covers the sensor side; its multipath flag does no better than chance (AUROC 0.44).</p>
-                        <ul class="exp-list">
-                            <li><a href="projects/depth-picking/index.html#box-pose">RGB-D Box Face Detection and Pick Pose</a></li>
-                            <li><a href="projects/depth-picking/index.html#pallet-pockets">Pallet Fork-Pocket Detection from Depth</a></li>
-                            <li><a href="projects/depth-picking/index.html#tube-level">Sample-Tube Presence and Liquid-Level Reading</a></li>
-                            <li><a href="projects/depth-picking/index.html#tof-simulator">Time-of-Flight Depth Camera Simulator</a></li>
-                        </ul>
-                        <div class="tech-tags"><span class="tag">Python</span><span class="tag">OpenCV</span><span class="tag">RGB-D</span><span class="tag">RANSAC</span><span class="tag">Time-of-flight</span><span class="tag">ROS 2</span></div>
+                        <h3 class="project-title"><a class="card-link" href="projects/depth-picking/index.html#box-pose">RGB-D Box Face Detection and Pick Pose</a> <button type="button" class="slide-next" aria-label="Next: Pallet Fork-Pocket Detection from Depth">1/4 &rarr;</button></h3>
+                        <p class="card-context">Depth for picking &middot; Dec 2026 &middot; Synthetic data</p>
+                        <p class="project-description">Finds cardboard box faces in a synthetic trailer wall from RGB-D, with no deep learning, and picks the next box. Face centres land within about 2 mm, on an easy simulator that says little about real hardware.</p>
+                        <div class="tech-tags"><span class="tag">Python</span><span class="tag">OpenCV</span><span class="tag">RGB-D</span><span class="tag">RANSAC</span></div>
                     </div>
                 </div>
+                <div class="slide" hidden>
+                    <div class="project-image"><img src="images/pallet-pocket-detect.jpg" alt="Pallet fork pockets detected in a synthetic depth image"></div>
+                    <div class="project-content">
+                        <h3 class="project-title"><a class="card-link" href="projects/depth-picking/index.html#pallet-pockets">Pallet Fork-Pocket Detection from Depth</a> <button type="button" class="slide-next" aria-label="Next: Sample-Tube Presence and Liquid-Level Reading">2/4 &rarr;</button></h3>
+                        <p class="card-context">Depth for picking &middot; Dec 2026 &middot; Synthetic data</p>
+                        <p class="project-description">Finds pallet fork pockets from a forklift camera&rsquo;s depth image and checks a simulated fork insertion. At 30 mm depth noise, insertion succeeds 97% of the time on synthetic frames.</p>
+                        <div class="tech-tags"><span class="tag">Python</span><span class="tag">Depth</span><span class="tag">RANSAC</span></div>
+                    </div>
+                </div>
+                <div class="slide" hidden>
+                    <div class="project-image"><img src="images/lab-tube-level.jpg" alt="Synthetic sample-tube rack with presence, cap and liquid level read per slot"></div>
+                    <div class="project-content">
+                        <h3 class="project-title"><a class="card-link" href="projects/depth-picking/index.html#tube-level">Sample-Tube Presence and Liquid-Level Reading</a> <button type="button" class="slide-next" aria-label="Next: Time-of-Flight Depth Camera Simulator">3/4 &rarr;</button></h3>
+                        <p class="card-context">Depth for picking &middot; Dec 2026 &middot; Synthetic images</p>
+                        <p class="project-description">Reads a sample-tube rack from one camera image: tube present, capped, and how full. Near-perfect on 400 synthetic slots, which mostly reflects the simple simulator.</p>
+                        <div class="tech-tags"><span class="tag">Python</span><span class="tag">OpenCV</span></div>
+                    </div>
+                </div>
+                <div class="slide" hidden>
+                    <div class="project-image"><img src="images/tof-sensor-sim.jpg" alt="Simulated time-of-flight depth frame"></div>
+                    <div class="project-content">
+                        <h3 class="project-title"><a class="card-link" href="projects/depth-picking/index.html#tof-simulator">Time-of-Flight Depth Camera Simulator</a> <button type="button" class="slide-next" aria-label="Next: RGB-D Box Face Detection and Pick Pose">4/4 &rarr;</button></h3>
+                        <p class="card-context">Depth for picking &middot; Dec 2026 &middot; Simulation only</p>
+                        <p class="project-description">A time-of-flight depth camera simulator with a ROS 2 point-cloud publisher. Its flying-pixel filter works; its multipath flag does no better than chance (AUROC 0.44).</p>
+                        <div class="tech-tags"><span class="tag">Python</span><span class="tag">Time-of-flight</span><span class="tag">ROS 2</span></div>
+                    </div>
+                </div>
+                </div>
             </div>
-            <!-- Project: Stereo Depth -->
+
+            <!-- Stereo Depth -->
             <a href="projects/stereo-depth/index.html" style="text-decoration: none; color: inherit;">
                 <div class="project-card">
-                    <div class="project-image"><img src="images/stereo-depth.jpg" alt="Middlebury Adirondack scene: left image, ground-truth disparity, SGBM disparity (bad-2.0 9.0%) and RAFT-Stereo disparity (bad-2.0 0.8%)"></div>
+                    <div class="project-image"><img src="images/stereo-depth.jpg" alt="Middlebury Adirondack scene: left image, reference disparity, SGBM disparity (bad-2.0 9.0%) and RAFT-Stereo disparity (bad-2.0 0.8%)"></div>
                     <div class="project-content">
                         <h3 class="project-title">Stereo Depth: Classical SGBM vs RAFT-Stereo on Real Data <span class="pill">In progress</span></h3>
                         <p class="card-context">Personal project &middot; Dec 2026</p>
-                        <p class="project-description">OpenCV SGBM against RAFT-Stereo, trained only on synthetic data and tested zero-shot on real pairs with measured ground truth: all 15 Middlebury 2014 training scenes and all 27 ETH3D two-view pairs. On Middlebury it cuts bad-2.0 from 17.4% to 7.4% and EPE from 2.78 to 0.92 px; on ETH3D it beats SGBM on 26 of 27 pairs on bad-1.0 and on all 27 on EPE. The biggest scene gap is Shelves, weakly textured (26.5 points of bad-2.0). It still fails on a blank wall, a lighting change between views and thin branches.</p>
-                        <div class="tech-tags"><span class="tag">Python</span><span class="tag">OpenCV</span><span class="tag">PyTorch</span><span class="tag">RAFT-Stereo</span><span class="tag">Stereo depth</span></div>
+                        <p class="project-description">OpenCV SGBM against RAFT-Stereo, tested zero-shot on real stereo pairs with measured depth (Middlebury 2014 and ETH3D). On Middlebury, RAFT-Stereo cuts bad-2.0 from 17.4% to 7.4%, and on ETH3D it beats SGBM on 26 of 27 pairs. It still fails on blank walls, lighting changes and thin branches.</p>
+                        <div class="tech-tags"><span class="tag">Python</span><span class="tag">OpenCV</span><span class="tag">PyTorch</span><span class="tag">RAFT-Stereo</span></div>
                     </div>
                 </div>
             </a>
-            <!-- Project: Melt-Pool Anomaly Detection for Powder-Bed Fusion (meltpool-anomaly 5afbf12, numbers from notes/portfolio_handoff_meltpool-anomaly.md) -->
+
+            <!-- Melt-Pool Anomaly Detection -->
             <a href="projects/meltpool-anomaly/index.html" style="text-decoration: none; color: inherit;">
                 <div class="project-card">
-                    <div class="project-image"><img src="images/meltpool-anomaly.png" alt="Synthetic melt-pool frames with ground truth and per-method defect flags"></div>
+                    <div class="project-image"><img src="images/meltpool-anomaly.png" alt="Synthetic melt-pool frames with reference labels and per-method defect flags"></div>
                     <div class="project-content">
                         <h3 class="project-title">Melt-Pool Anomaly Detection for Powder-Bed Fusion <span class="pill">In progress</span></h3>
                         <p class="card-context">Personal project &middot; Dec 2026 &middot; Synthetic data</p>
-                        <p class="project-description">Frame-level anomaly detection for laser powder-bed fusion melt-pool images, on synthetic 32x32 coaxial-camera frames from a small energy-density simulator with four defect types (keyhole, lack of fusion, spatter, power dropout). Both feature methods, a hand-feature threshold rule and a Mahalanobis detector fitted on normal frames only, reach 0.997&ndash;0.998 AUROC and flag 104 and 103 of 104 defect segments at a pre-set 1% FPR. Pixel PCA reconstruction error scores only 0.78, because a dim dropout frame reconstructs too well. Easy synthetic cases, not field-ready.</p>
-                        <div class="tech-tags"><span class="tag">Python</span><span class="tag">NumPy</span><span class="tag">Anomaly detection</span><span class="tag">PCA</span><span class="tag">Mahalanobis</span></div>
+                        <p class="project-description">Flags defective frames in synthetic melt-pool camera images from laser powder-bed fusion, across four defect types. Two feature-based detectors reach 0.997&ndash;0.998 AUROC, while pixel PCA scores only 0.78. Easy synthetic cases, not field-ready.</p>
+                        <div class="tech-tags"><span class="tag">Python</span><span class="tag">NumPy</span><span class="tag">Anomaly detection</span><span class="tag">PCA</span></div>
                     </div>
                 </div>
             </a>
-            <!-- Project: Per-Layer Defect Detection for Camera-Watched 3D Printing (print-layer-defects 4530a49, numbers from notes/portfolio_handoff_print-layer-defects.md) -->
+
+            <!-- Per-Layer Defect Detection -->
             <a href="projects/print-layer-defects/index.html" style="text-decoration: none; color: inherit;">
                 <div class="project-card">
                     <div class="project-image"><img src="images/print-layer-defects.png" alt="Observed synthetic print layers above their expected cross-sections, one column per defect class"></div>
                     <div class="project-content">
                         <h3 class="project-title">Per-Layer Defect Detection for Camera-Watched 3D Printing <span class="pill">In progress</span></h3>
                         <p class="card-context">Personal project &middot; Dec 2026 &middot; Synthetic data</p>
-                        <p class="project-description">Per-layer defect detection for a camera-watched layer-by-layer 3D print: each layer image is compared with its sliced cross-section by a hand-tuned reference diff or by a small random forest on hand-made features, with a stop-the-print rule on top. Across 60 synthetic test prints with four defect types, the diff is very precise (0.98) but misses small debris (recall 0.29). The forest catches more (0.66) and stops 83% of defective prints on time. Under unseen lighting drift, the diff stops every clean print and the forest a third of them.</p>
-                        <div class="tech-tags"><span class="tag">Python</span><span class="tag">NumPy</span><span class="tag">OpenCV</span><span class="tag">scikit-learn</span><span class="tag">Inspection</span></div>
+                        <p class="project-description">Compares a camera image of each printed layer with its sliced cross-section and stops the print when a defect shows up. On 60 synthetic test prints, a small random forest stops 83% of defective prints in time. Unseen lighting drift still causes false stops.</p>
+                        <div class="tech-tags"><span class="tag">Python</span><span class="tag">OpenCV</span><span class="tag">scikit-learn</span><span class="tag">Inspection</span></div>
                     </div>
                 </div>
             </a>
-            <!-- Project: Classical Vision Alignment for a Wafer Handler (wafer-align-vision 0c8d7a0, numbers from notes/portfolio_handoff_wafer-align-vision.md) -->
+
+            <!-- Wafer Alignment -->
             <a href="projects/wafer-align-vision/index.html" style="text-decoration: none; color: inherit;">
                 <div class="project-card">
                     <div class="project-image"><img src="images/wafer-align-vision.png" alt="Synthetic wafer image with the fitted circle, centre and notch direction"></div>
                     <div class="project-content">
                         <h3 class="project-title">Classical Vision Alignment for a Wafer Handler <span class="pill">In progress</span></h3>
                         <p class="card-context">Personal project &middot; Dec 2026 &middot; Simulation only</p>
-                        <p class="project-description">Classical (no deep learning) vision alignment for a wafer handler, in simulation: from one top-down image it finds the wafer centre (outlier-rejecting circle fit) and the notch or flat angle, computes the corrective move, and checks a simulated place against tolerance. On 200 synthetic wafers the centre error is about 45x lower than a blob-centroid baseline (2.9 vs 130 &micro;m, but only at an assumed, uncalibrated 250 &micro;m/px scale), and 97% of places land within tolerance. Under blur or heavy edge chips the notch search picks the wrong dip, and placement drops to 54% and 67%.</p>
-                        <div class="tech-tags"><span class="tag">Python</span><span class="tag">NumPy</span><span class="tag">SciPy</span><span class="tag">OpenCV</span><span class="tag">Metrology</span></div>
+                        <p class="project-description">Finds a wafer&rsquo;s centre and notch angle from one top-down image, then computes the corrective move for a simulated handler. On 200 synthetic wafers, 97% of places land within tolerance. Blur or heavy edge chips fool the notch search.</p>
+                        <div class="tech-tags"><span class="tag">Python</span><span class="tag">NumPy</span><span class="tag">OpenCV</span><span class="tag">Metrology</span></div>
                     </div>
                 </div>
             </a>
-            <!-- Project: 12-DOF Quadruped -->
-            <div style="color: inherit;">
-                <div class="project-card" data-circuit="yellow" style="--card-circuit: #f4c430;">
-                    <div class="project-image">
-                        <img src="images/robofox-quadruped.jpg" alt="12-DOF Quadruped Robot">
-                    </div>
-                    <div class="project-content">
-                        <h3 class="project-title">Quadruped <span class="pill">In progress</span></h3>
-                        <p class="card-context">Personal project &middot; Oct 2025 &ndash; present &middot; Based on Will Cogley's RoboFox design &middot; Learned walk and QNX guard: Nov&ndash;Dec 2026, QNX guard entered in the QNX Global Hackathon</p>
-                        <p class="project-description">
-                            Printed, wired and calibrated a 12-servo quadruped (Raspberry Pi, PCA9685, BNO055 IMU) that stood stably in Feb 2026;
-                            IK and gait code developed on a MuJoCo model. Since Oct 2026: an RL-ready Isaac Lab model of the real leg mechanism, and a
-                            sim-first VIO study where OpenVINS reaches 0.015 m ATE over a 10.43 m path (mono VO: 0.027 m) but diverges with a 20 ms camera&ndash;IMU offset.
-                        </p>
-                        <p class="project-description">Learned walk: a bench kit measures each servo&rsquo;s latency, free play and stiffness for the simulator&rsquo;s servo model; it has hard safety limits and has not run on the robot yet. The retrain found why an earlier walk policy crawled at 0.015 m/s and now ramps its penalties in. Feature: Leash, a top-priority QNX guard, runs the learned policy untrusted and ramps the robot to a crouch on any fault. In the MuJoCo host reference run, all 6 injected faults went to safe on the same tick with no falls, while the bypassed robot fell. Simulation; the QNX run is next.</p>
-                        <div class="telemetry" aria-label="Quadruped telemetry summary">
-                            <div class="telemetry-chips"><span class="telemetry-chip">12 DOF</span><span class="telemetry-chip">PCA9685 · BNO055</span><span class="telemetry-chip">STATUS: RL MODEL + VIO</span></div>
-                            <div class="telemetry-gauges">
-                                <div class="telemetry-gauge">OpenVINS ATE 0.015 m<div class="telemetry-track"><div class="telemetry-fill" style="width:56%"></div></div></div>
-                                <div class="telemetry-gauge">Mono VO 0.027 m<div class="telemetry-track"><div class="telemetry-fill" style="width:100%"></div></div></div>
-                                <div class="telemetry-gauge">Path 10.46 m<div class="telemetry-track"><div class="telemetry-fill" style="width:100%"></div></div></div>
-                            </div>
-                            <div class="telemetry-chips" style="margin:.65rem 0 0"><span class="telemetry-chip telemetry-alert">20 ms cam–IMU offset → diverges</span></div>
-                        </div>
-                        <ul class="exp-list">
-                            <li><a href="projects/quadruped/index.html">Quadruped project page</a></li>
-                            <li><a href="projects/domain-randomization-walker/index.html">Sim-to-real: domain randomization for a toy walker</a> (toy simulator only; held-out fall rate 0.19 &rarr; 0.07)</li>
-                        </ul>
-                        <div class="tech-tags">
-                            <span class="tag">Python</span>
-                            <span class="tag">MuJoCo</span>
-                            <span class="tag">Raspberry Pi</span>
-                            <span class="tag">I2C</span>
-                            <span class="tag">Inverse Kinematics</span>
-                            <span class="tag">Isaac Lab</span>
-                            <span class="tag">QNX 8.0</span>
-                            <span class="tag">C99</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
 
         </div>
 
@@ -860,6 +903,13 @@
         };
         if ('requestIdleCallback' in window) requestIdleCallback(startCloud, { timeout: 1800 });
         else setTimeout(startCloud, 150);
+    </script>
+    <script>
+    document.querySelectorAll('.slide-next').forEach(b => b.addEventListener('click', e => {
+        e.preventDefault(); e.stopPropagation();
+        const s = b.closest('.slide'), n = s.nextElementSibling && s.nextElementSibling.classList.contains('slide') ? s.nextElementSibling : s.parentElement.querySelector('.slide');
+        s.hidden = true; n.hidden = false; n.querySelector('.slide-next').focus();
+    }));
     </script>
 </body>
 </html>

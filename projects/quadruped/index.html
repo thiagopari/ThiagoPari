@@ -249,7 +249,7 @@
 
     <div class="project-header">
         <h1>Quadruped</h1>
-        <p class="context">Personal project &middot; Oct 2025 &ndash; present &middot; Based on Will Cogley's RoboFox design &middot; Learned walk and QNX guard: AI-assisted, simulation only so far</p>
+        <p class="context">Personal project &middot; Oct 2025 &ndash; present &middot; Based on Will Cogley's RoboFox design &middot; Learned walk and QNX guard: simulation only so far</p>
         <div class="project-meta">
             <span class="meta-tag">Python</span>
             <span class="meta-tag">MuJoCo</span>
@@ -385,7 +385,7 @@
         </p>
 
         <h2 id="learned-walk">Learned Walk and Bench Kit</h2>
-        <p class="context">Nov&ndash;Dec 2026 &middot; AI-assisted &middot; In progress &middot; Simulation; the bench kit has not been run on the robot yet, and the run on QNX itself is next.</p>
+        <p class="context">Nov&ndash;Dec 2026 &middot; In progress &middot; Simulation; the bench kit has not been run on the robot yet, and the run on QNX itself is next.</p>
 
         <figure>
             <video src="media/walk_goal_vs_learned.mp4" poster="media/walk_goal_vs_learned.jpg" autoplay muted loop playsinline controls preload="metadata" aria-label="Top: a simulated Fox quadruped doing a slow scripted dog walk. Bottom: two simulated Fox quadrupeds on learned walking policies, side by side."></video>
@@ -473,8 +473,8 @@
 
         <h2>How the Learned Walk and Guard Were Built</h2>
         <ul>
-            <li>Training in Isaac Lab with 2048 simulated robots; the robot side runs on a Raspberry Pi with a BNO055 IMU and a PCA9685 servo driver. The MuJoCo replay uses the same plant as the <a href="#leash">QNX guard</a>. Built with AI coding assistance.</li>
-            <li>Spec first, then the plant and a C99 core with golden tests, then the Linux closed loop and fault suite, then the QNX sources, written before the SDP was available. Built with AI coding agents; the README's evidence table lists every QNX call with its file and line.</li>
+            <li>Training in Isaac Lab with 2048 simulated robots; the robot side runs on a Raspberry Pi with a BNO055 IMU and a PCA9685 servo driver. The MuJoCo replay uses the same plant as the <a href="#leash">QNX guard</a>.</li>
+            <li>Spec first, then the plant and a C99 core with golden tests, then the Linux closed loop and fault suite, then the QNX sources, written before the SDP was available. The README's evidence table lists every QNX call with its file and line.</li>
             <li>Inspired by the Simplex architecture (Sha, 2001). Apache-2.0.</li>
         </ul>
 

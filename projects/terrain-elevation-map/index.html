@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Terrain elevation map viewer: a simulated MuJoCo depth camera fused into a 5 cm height grid with foothold scores; 1.06 cm RMSE outside the unseen gap. Simulation, AI-assisted, in progress.">
+<meta name="description" content="Terrain elevation map viewer: a simulated MuJoCo depth camera fused into a 5 cm height grid with foothold scores; 1.06 cm RMSE outside the unseen gap. Simulation, in progress.">
 <title>Terrain elevation map: viewer | Thiago Pari</title>
 <style>
   :root {
@@ -146,7 +146,7 @@
 
   <ul class="stats" id="stats"></ul>
 
-  <p class="note">Simulation, not a real robot: a MuJoCo depth camera with known pose and Gaussian depth noise, on a seeded course (stairs, blocks, a 0.3 m gap, a slope). The full-map RMSE is dominated by the gap, whose floor the camera never sees. Precision and recall compare the fused map's safe cells with ground truth's, on confident cells; thresholds were hand-tuned on this one course, so they are optimistic. AI-assisted work in progress.</p>
+  <p class="note">Simulation, not a real robot: a MuJoCo depth camera with known pose and Gaussian depth noise, on a seeded course (stairs, blocks, a 0.3 m gap, a slope). The full-map RMSE is dominated by the gap, whose floor the camera never sees. Precision and recall compare the fused map's safe cells with ground truth's, on confident cells; thresholds were hand-tuned on this one course, so they are optimistic. Work in progress.</p>
 </main>
 
 <script>

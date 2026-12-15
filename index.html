@@ -584,7 +584,7 @@
                     <div class="project-image"><img src="images/stereo-depth.jpg" alt="Middlebury Adirondack scene: left image, ground-truth disparity, SGBM disparity (bad-2.0 9.0%) and RAFT-Stereo disparity (bad-2.0 0.8%)"></div>
                     <div class="project-content">
                         <h3 class="project-title">Stereo Depth: Classical SGBM vs RAFT-Stereo on Real Data <span class="pill">In progress</span></h3>
-                        <p class="card-context">Personal project &middot; Dec 2026 &middot; AI-assisted</p>
+                        <p class="card-context">Personal project &middot; Dec 2026</p>
                         <p class="project-description">OpenCV SGBM against RAFT-Stereo, trained only on synthetic data and tested zero-shot on real pairs with measured ground truth: all 15 Middlebury 2014 training scenes and all 27 ETH3D two-view pairs. On Middlebury it cuts bad-2.0 from 17.4% to 7.4% and EPE from 2.78 to 0.92 px; on ETH3D it beats SGBM on 26 of 27 pairs on bad-1.0 and on all 27 on EPE. The biggest scene gap is Shelves, weakly textured (26.5 points of bad-2.0). It still fails on a blank wall, a lighting change between views and thin branches.</p>
                         <div class="tech-tags"><span class="tag">Python</span><span class="tag">OpenCV</span><span class="tag">PyTorch</span><span class="tag">RAFT-Stereo</span><span class="tag">Stereo depth</span></div>
                     </div>
@@ -596,7 +596,7 @@
                     <div class="project-image"><img src="images/meltpool-anomaly.png" alt="Synthetic melt-pool frames with ground truth and per-method defect flags"></div>
                     <div class="project-content">
                         <h3 class="project-title">Melt-Pool Anomaly Detection for Powder-Bed Fusion <span class="pill">In progress</span></h3>
-                        <p class="card-context">Personal project &middot; Dec 2026 &middot; AI-assisted &middot; Synthetic data</p>
+                        <p class="card-context">Personal project &middot; Dec 2026 &middot; Synthetic data</p>
                         <p class="project-description">Frame-level anomaly detection for laser powder-bed fusion melt-pool images, on synthetic 32x32 coaxial-camera frames from a small energy-density simulator with four defect types (keyhole, lack of fusion, spatter, power dropout). Both feature methods, a hand-feature threshold rule and a Mahalanobis detector fitted on normal frames only, reach 0.997&ndash;0.998 AUROC and flag 104 and 103 of 104 defect segments at a pre-set 1% FPR. Pixel PCA reconstruction error scores only 0.78, because a dim dropout frame reconstructs too well. Easy synthetic cases, not field-ready.</p>
                         <div class="tech-tags"><span class="tag">Python</span><span class="tag">NumPy</span><span class="tag">Anomaly detection</span><span class="tag">PCA</span><span class="tag">Mahalanobis</span></div>
                     </div>
@@ -608,7 +608,7 @@
                     <div class="project-image"><img src="images/print-layer-defects.png" alt="Observed synthetic print layers above their expected cross-sections, one column per defect class"></div>
                     <div class="project-content">
                         <h3 class="project-title">Per-Layer Defect Detection for Camera-Watched 3D Printing <span class="pill">In progress</span></h3>
-                        <p class="card-context">Personal project &middot; Dec 2026 &middot; AI-assisted &middot; Synthetic data</p>
+                        <p class="card-context">Personal project &middot; Dec 2026 &middot; Synthetic data</p>
                         <p class="project-description">Per-layer defect detection for a camera-watched layer-by-layer 3D print: each layer image is compared with its sliced cross-section by a hand-tuned reference diff or by a small random forest on hand-made features, with a stop-the-print rule on top. Across 60 synthetic test prints with four defect types, the diff is very precise (0.98) but misses small debris (recall 0.29). The forest catches more (0.66) and stops 83% of defective prints on time. Under unseen lighting drift, the diff stops every clean print and the forest a third of them.</p>
                         <div class="tech-tags"><span class="tag">Python</span><span class="tag">NumPy</span><span class="tag">OpenCV</span><span class="tag">scikit-learn</span><span class="tag">Inspection</span></div>
                     </div>
@@ -620,7 +620,7 @@
                     <div class="project-image"><img src="images/wafer-align-vision.png" alt="Synthetic wafer image with the fitted circle, centre and notch direction"></div>
                     <div class="project-content">
                         <h3 class="project-title">Classical Vision Alignment for a Wafer Handler <span class="pill">In progress</span></h3>
-                        <p class="card-context">Personal project &middot; Dec 2026 &middot; AI-assisted &middot; Simulation only</p>
+                        <p class="card-context">Personal project &middot; Dec 2026 &middot; Simulation only</p>
                         <p class="project-description">Classical (no deep learning) vision alignment for a wafer handler, in simulation: from one top-down image it finds the wafer centre (outlier-rejecting circle fit) and the notch or flat angle, computes the corrective move, and checks a simulated place against tolerance. On 200 synthetic wafers the centre error is about 45x lower than a blob-centroid baseline (2.9 vs 130 &micro;m, but only at an assumed, uncalibrated 250 &micro;m/px scale), and 97% of places land within tolerance. Under blur or heavy edge chips the notch search picks the wrong dip, and placement drops to 54% and 67%.</p>
                         <div class="tech-tags"><span class="tag">Python</span><span class="tag">NumPy</span><span class="tag">SciPy</span><span class="tag">OpenCV</span><span class="tag">Metrology</span></div>
                     </div>
@@ -634,7 +634,7 @@
                     </div>
                     <div class="project-content">
                         <h3 class="project-title">Quadruped <span class="pill">In progress</span></h3>
-                        <p class="card-context">Personal project &middot; Oct 2025 &ndash; present &middot; Based on Will Cogley's RoboFox design &middot; Learned walk and QNX guard: AI-assisted, Nov&ndash;Dec 2026, QNX guard entered in the QNX Global Hackathon</p>
+                        <p class="card-context">Personal project &middot; Oct 2025 &ndash; present &middot; Based on Will Cogley's RoboFox design &middot; Learned walk and QNX guard: Nov&ndash;Dec 2026, QNX guard entered in the QNX Global Hackathon</p>
                         <p class="project-description">
                             Printed, wired and calibrated a 12-servo quadruped (Raspberry Pi, PCA9685, BNO055 IMU) that stood stably in Feb 2026;
                             IK and gait code developed on a MuJoCo model. Since Oct 2026: an RL-ready Isaac Lab model of the real leg mechanism, and a
@@ -673,47 +673,47 @@
         <h3 class="project-title">More projects</h3>
         <ul class="compact-list">
             <li>
-                <a href="projects/tote-seg-sim/index.html">Item Segmentation in Cluttered Totes from RGB-D (Synthetic)</a> <span class="when">&middot; Dec 2026 &middot; AI-assisted &middot; Synthetic data</span><br>
+                <a href="projects/tote-seg-sim/index.html">Item Segmentation in Cluttered Totes from RGB-D (Synthetic)</a> <span class="when">&middot; Dec 2026 &middot; Synthetic data</span><br>
                 RGB-D Mask R-CNN vs a watershed baseline on synthetic MuJoCo totes: AP50 0.990 vs 0.750, and 0.905 vs 0.568 on a harder shift split.
             </li>
             <li>
-                <a href="projects/matlab-ros2bag-slam/index.html">ROS 2 Bag to MATLAB lidarSLAM on Public Lidar Data</a> <span class="when">&middot; Dec 2026 &middot; AI-assisted &middot; Public recorded data</span><br>
+                <a href="projects/matlab-ros2bag-slam/index.html">ROS 2 Bag to MATLAB lidarSLAM on Public Lidar Data</a> <span class="when">&middot; Dec 2026 &middot; Public recorded data</span><br>
                 MATLAB lidarSLAM on public Team Hector ROS 2 bags, scored against hector_mapping: 1.78 m RMSE on L101; 2.59 m in the RoboCup arena after leveling scans and a motion prior.
             </li>
             <li>
-                <a href="projects/terrain-elevation-map/index.html">Terrain Elevation Map and Foothold Picks</a> <span class="when">&middot; Dec 2026 &middot; AI-assisted &middot; Simulation only</span><br>
+                <a href="projects/terrain-elevation-map/index.html">Terrain Elevation Map and Foothold Picks</a> <span class="when">&middot; Dec 2026 &middot; Simulation only</span><br>
                 MuJoCo depth frames fused into a 5 cm height grid with foothold scores: 1.06 cm RMSE outside the unseen gap, foothold precision 0.989 and recall 0.928. Interactive viewer.
             </li>
             <li>
-                <a href="projects/multi-robot-frontier-map/index.html">Multi-Robot Frontier Exploration and Map Merging</a> <span class="when">&middot; Dec 2026 &middot; AI-assisted &middot; Synthetic data</span><br>
-                Hungarian frontier assignment gets 4 simulated robots to 95% coverage in 215.6 steps vs 269.4 greedy; phase correlation + ICP merges their maps to 0.0086 m mean error. Built with AI coding agents; my part was the spec and checking the results.
+                <a href="projects/multi-robot-frontier-map/index.html">Multi-Robot Frontier Exploration and Map Merging</a> <span class="when">&middot; Dec 2026 &middot; Synthetic data</span><br>
+                Hungarian frontier assignment gets 4 simulated robots to 95% coverage in 215.6 steps vs 269.4 greedy; phase correlation + ICP merges their maps to 0.0086 m mean error.
             </li>
             <li>
-                <a href="projects/microflyer-optic-flow/index.html">Optic-Flow Velocity and Height for an Insect-Scale Flyer (Synthetic)</a> <span class="when">&middot; Dec 2026 &middot; AI-assisted &middot; Synthetic data</span><br>
-                Gyro-derotated optic flow + EKF on a 64 px camera: 0.020 m/s velocity and 0.006 m height RMSE with range; without range, height needs an idealised acceleration input. Built with AI coding agents; my part was the spec and checking the results.
+                <a href="projects/microflyer-optic-flow/index.html">Optic-Flow Velocity and Height for an Insect-Scale Flyer (Synthetic)</a> <span class="when">&middot; Dec 2026 &middot; Synthetic data</span><br>
+                Gyro-derotated optic flow + EKF on a 64 px camera: 0.020 m/s velocity and 0.006 m height RMSE with range; without range, height needs an idealised acceleration input.
             </li>
             <li>
-                <a href="projects/micro-feature-metrology/index.html">Micro-Feature Metrology for Micro-Stereolithography Prints (Synthetic)</a> <span class="when">&middot; Dec 2026 &middot; AI-assisted &middot; Synthetic data</span><br>
-                Sub-pixel measurement of 10&ndash;500 &micro;m printed features vs CAD in simulated microscope images: 0.63 &micro;m mean abs error at 10&ndash;15 &micro;m, 0.08 &micro;m at 200&ndash;500 &micro;m. Built with AI coding agents; my part was the spec and checking the results.
+                <a href="projects/micro-feature-metrology/index.html">Micro-Feature Metrology for Micro-Stereolithography Prints (Synthetic)</a> <span class="when">&middot; Dec 2026 &middot; Synthetic data</span><br>
+                Sub-pixel measurement of 10&ndash;500 &micro;m printed features vs CAD in simulated microscope images: 0.63 &micro;m mean abs error at 10&ndash;15 &micro;m, 0.08 &micro;m at 200&ndash;500 &micro;m.
             </li>
             <li>
-                <a href="projects/inspection-triage/index.html">Inspection Triage: Jira App for Robot Inspection Findings (Codegeist 2026)</a> <span class="when">&middot; Codegeist 2026 &middot; AI-assisted &middot; Demo data</span><br>
-                Forge app for Jira: inspection findings become work items with a context card (past fixes, SOP, last owner, open findings) and a 4-action Rovo agent; 80 automated tests against a fake Jira. Not yet run on a live site; demo data only. Built with AI coding agents; my part was the spec and checking the results.
+                <a href="projects/inspection-triage/index.html">Inspection Triage: Jira App for Robot Inspection Findings (Codegeist 2026)</a> <span class="when">&middot; Codegeist 2026 &middot; Demo data</span><br>
+                Forge app for Jira: inspection findings become work items with a context card (past fixes, SOP, last owner, open findings) and a 4-action Rovo agent; 80 automated tests against a fake Jira. Not yet run on a live site; demo data only.
             </li>
             <li>
-                <a href="projects/mri-motion-artifact/index.html">MRI Motion-Artifact Detection and Correction (Synthetic k-space)</a> <span class="when">&middot; Dec 2026 &middot; AI-assisted &middot; Synthetic data</span><br>
-                Flags and corrects simulated rigid motion in synthetic multi-coil k-space: detection AUC 0.853, severe-motion SSIM 0.711 &rarr; 0.790 with autofocus. Not clinical data, not a medical device. Built with AI coding agents; my part was the spec and checking the results.
+                <a href="projects/mri-motion-artifact/index.html">MRI Motion-Artifact Detection and Correction (Synthetic k-space)</a> <span class="when">&middot; Dec 2026 &middot; Synthetic data</span><br>
+                Flags and corrects simulated rigid motion in synthetic multi-coil k-space: detection AUC 0.853, severe-motion SSIM 0.711 &rarr; 0.790 with autofocus. Not clinical data, not a medical device.
             </li>
             <li>
-                <a href="projects/needle-steering-sim/index.html">Bevel-Tip Needle Steering in Simulated Tissue</a> <span class="when">&middot; Dec 2026 &middot; AI-assisted &middot; Synthetic data</span><br>
-                RRT + EKF + three controllers for a simulated bevel-tip needle: 0.36 mm targeting error and 1.00 success with duty-cycle feedback vs 2.09 mm and 0.52 open-loop (100 scenes). Kinematics only. Built with AI coding agents; my part was the spec and checking the results.
+                <a href="projects/needle-steering-sim/index.html">Bevel-Tip Needle Steering in Simulated Tissue</a> <span class="when">&middot; Dec 2026 &middot; Synthetic data</span><br>
+                RRT + EKF + three controllers for a simulated bevel-tip needle: 0.36 mm targeting error and 1.00 success with duty-cycle feedback vs 2.09 mm and 0.52 open-loop (100 scenes). Kinematics only.
             </li>
             <li>
-                <a href="projects/food-grasp-depth/index.html">Food Grasp-Point Selection from Depth (Synthetic Trays)</a> <span class="when">&middot; Dec 2026 &middot; AI-assisted &middot; Synthetic data</span><br>
-                Suction and 3-finger grasp points from one noisy depth image of cluttered synthetic trays: first-pick success 0.897 / 0.873 (learned) vs 0.847 / 0.743 (highest point), scored by a hand-written proxy, not physics. Built with AI coding agents; my part was the spec and checking the results.
+                <a href="projects/food-grasp-depth/index.html">Food Grasp-Point Selection from Depth (Synthetic Trays)</a> <span class="when">&middot; Dec 2026 &middot; Synthetic data</span><br>
+                Suction and 3-finger grasp points from one noisy depth image of cluttered synthetic trays: first-pick success 0.897 / 0.873 (learned) vs 0.847 / 0.743 (highest point), scored by a hand-written proxy, not physics.
             </li>
             <li>
-                <a href="projects/layer-scan-heightmap/index.html">Simulated Layer Scanning and Nozzle Correction for Inkjet 3D Printing</a> <span class="when">&middot; Dec 2026 &middot; AI-assisted &middot; Synthetic data</span><br>
+                <a href="projects/layer-scan-heightmap/index.html">Simulated Layer Scanning and Nozzle Correction for Inkjet 3D Printing</a> <span class="when">&middot; Dec 2026 &middot; Synthetic data</span><br>
                 Simulated structured-light scans of each printed layer vs the sliced-CAD target, with bad-nozzle detection and per-nozzle correction.
             </li>
             <li>
@@ -725,55 +725,55 @@
                 Checks on whether two sensors agree on where things are.
             </li>
             <li>
-                <a href="projects/robolog-pipeline/index.html">Robot Log Pipeline: Parquet + SQL on S3-Style Storage</a> <span class="when">&middot; Dec 2026 &middot; AI-assisted &middot; Local MinIO, not AWS</span><br>
+                <a href="projects/robolog-pipeline/index.html">Robot Log Pipeline: Parquet + SQL on S3-Style Storage</a> <span class="when">&middot; Dec 2026 &middot; Local MinIO, not AWS</span><br>
                 Drone-tracker output, a simulated ROV mission and 20 real PX4 flight logs (about 740k rows) as partitioned Parquet in an S3-compatible store, queried with DuckDB.
             </li>
             <li>
-                <a href="projects/vacuum-coverage-slam/index.html">Robot-Vacuum Coverage with 2D-Lidar SLAM</a> <span class="when">&middot; Dec 2026 &middot; AI-assisted &middot; Simulation only</span><br>
+                <a href="projects/vacuum-coverage-slam/index.html">Robot-Vacuum Coverage with 2D-Lidar SLAM</a> <span class="when">&middot; Dec 2026 &middot; Simulation only</span><br>
                 Robot-vacuum coverage in a headless Python sim.
             </li>
             <li>
-                <a href="projects/voxel-collision-check/index.html">Swept-Voxel vs Exact Collision Checking for a 2-Arm PRM</a> <span class="when">&middot; Dec 2026 &middot; AI-assisted &middot; Synthetic data</span><br>
+                <a href="projects/voxel-collision-check/index.html">Swept-Voxel vs Exact Collision Checking for a 2-Arm PRM</a> <span class="when">&middot; Dec 2026 &middot; Synthetic data</span><br>
                 Two 3-DOF robot arms share a synthetic workcell, and the project compares exact capsule distance checks against precomputed swept-voxel occupancy (one bitwise AND per check) as the collision checker of a small 2-arm PRM.
             </li>
             <li>
-                <a href="projects/conveyor-item-count/index.html">Conveyor Item Counting with Kalman + Hungarian Tracking</a> <span class="when">&middot; Dec 2026 &middot; AI-assisted &middot; Synthetic data</span><br>
+                <a href="projects/conveyor-item-count/index.html">Conveyor Item Counting with Kalman + Hungarian Tracking</a> <span class="when">&middot; Dec 2026 &middot; Synthetic data</span><br>
                 Counts items crossing a line on a simulated conveyor with classical segmentation, a constant-velocity Kalman tracker and Hungarian assignment, with no deep learning.
             </li>
             <li>
-                <a href="projects/recyclables-stream/index.html">Recyclables Sorting from One Overhead Camera</a> <span class="when">&middot; Dec 2026 &middot; AI-assisted &middot; Synthetic data</span><br>
+                <a href="projects/recyclables-stream/index.html">Recyclables Sorting from One Overhead Camera</a> <span class="when">&middot; Dec 2026 &middot; Synthetic data</span><br>
                 Sorts recyclables on a simulated conveyor from one overhead RGB camera.
             </li>
             <li>
-                <a href="projects/solar-panel-pose/index.html">6-DoF Solar-Panel Pose for Rail Mounting</a> <span class="when">&middot; Dec 2026 &middot; AI-assisted &middot; Synthetic data</span><br>
+                <a href="projects/solar-panel-pose/index.html">6-DoF Solar-Panel Pose for Rail Mounting</a> <span class="when">&middot; Dec 2026 &middot; Synthetic data</span><br>
                 Classical (no deep learning) 6-DoF pose estimation of a solar panel being lowered onto a mounting rail, from one synthetic RGB frame: outline detection, edge and grid-line fitting, PnP, then the corrective move and a landing-tolerance check.
             </li>
             <li>
-                <a href="projects/lab-hand-tool-track/index.html">Hand-and-Tool Tracking for Lab-Bench Step Logs</a> <span class="when">&middot; Dec 2026 &middot; AI-assisted &middot; Synthetic data</span><br>
+                <a href="projects/lab-hand-tool-track/index.html">Hand-and-Tool Tracking for Lab-Bench Step Logs</a> <span class="when">&middot; Dec 2026 &middot; Synthetic data</span><br>
                 Hand-and-tool tracking on synthetic top-down lab-bench video, with no deep learning.
             </li>
             <li>
-                <a href="projects/edge-person-alarm/index.html">Low-False-Alarm Person Detection for a Low-Res Camera</a> <span class="when">&middot; Dec 2026 &middot; AI-assisted &middot; Synthetic data</span><br>
+                <a href="projects/edge-person-alarm/index.html">Low-False-Alarm Person Detection for a Low-Res Camera</a> <span class="when">&middot; Dec 2026 &middot; Synthetic data</span><br>
                 Person alarms for a low-res (160x120) grayscale camera, built to cut false alarms with lightweight methods and no deep learning: background subtraction, 12 blob features, a small gradient-boosted classifier, a centroid tracker and a temporal persistence rule.
             </li>
             <li>
-                <a href="projects/person-follow-reid/index.html">Person Following with Re-ID Through Occlusions</a> <span class="when">&middot; Dec 2026 &middot; AI-assisted &middot; 2D simulation</span><br>
+                <a href="projects/person-follow-reid/index.html">Person Following with Re-ID Through Occlusions</a> <span class="when">&middot; Dec 2026 &middot; 2D simulation</span><br>
                 A person-following robot in a small 2D NumPy simulation: it has to keep the right person through occlusions, crossings, look-alikes and exits/re-entries among 8 walkers.
             </li>
             <li>
-                <a href="projects/yard-truck-localization/index.html">Truck Localization in a Container Yard Under GNSS Multipath</a> <span class="when">&middot; Dec 2026 &middot; AI-assisted &middot; 2D simulation</span><br>
+                <a href="projects/yard-truck-localization/index.html">Truck Localization in a Container Yard Under GNSS Multipath</a> <span class="when">&middot; Dec 2026 &middot; 2D simulation</span><br>
                 A 2D simulation of localizing a truck in a container yard where GNSS drops out and picks up 5&ndash;10 m multipath bias between the stacks.
             </li>
             <li>
-                <a href="projects/hull-crawler-localization/index.html">Slip-Aware Localization for a Hull-Inspection Crawler</a> <span class="when">&middot; Dec 2026 &middot; AI-assisted &middot; Simulation only</span><br>
+                <a href="projects/hull-crawler-localization/index.html">Slip-Aware Localization for a Hull-Inspection Crawler</a> <span class="when">&middot; Dec 2026 &middot; Simulation only</span><br>
                 Localizing a magnetic-wheel inspection crawler on a curved ship hull from wheel encoders, a gyro and an accelerometer, in a seeded simulator with wheel slip, gyro bias and wheel-scale error.
             </li>
             <li>
-                <a href="projects/subsurface-pf-loc/index.html">Particle-Filter Localization Against a Subsurface Signature Map</a> <span class="when">&middot; Dec 2026 &middot; AI-assisted &middot; Synthetic data</span><br>
+                <a href="projects/subsurface-pf-loc/index.html">Particle-Filter Localization Against a Subsurface Signature Map</a> <span class="when">&middot; Dec 2026 &middot; Synthetic data</span><br>
                 A particle filter that localizes a vehicle against a prior map of synthetic subsurface (ground-penetrating-radar-style) signatures read by an 11-channel sensor array, while wheel odometry drifts and GNSS drops out.
             </li>
             <li>
-                <a href="projects/ppg-hr-motion/index.html">Motion-Artifact Removal for a Synthetic Wrist PPG Signal</a> <span class="when">&middot; Dec 2026 &middot; AI-assisted &middot; Synthetic data</span><br>
+                <a href="projects/ppg-hr-motion/index.html">Motion-Artifact Removal for a Synthetic Wrist PPG Signal</a> <span class="when">&middot; Dec 2026 &middot; Synthetic data</span><br>
                 Ablations on a synthetic wrist PPG signal show where motion-artifact removal breaks, using a 3-axis accelerometer as the motion reference: spectral subtraction fails first under accelerometer noise, and a multi-channel NLMS adaptive filter fails on coupling the accelerometer can't see.
             </li>
             <li>
@@ -813,7 +813,7 @@
             </div>
             <div>
                 <h3>Programming &amp; Tools</h3>
-                <p>Python, C++, MATLAB, SQL, Git, Linux, Docker, pytest, GitHub Actions CI, Claude Code (AI-assisted development)</p>
+                <p>Python, C++, MATLAB, SQL, Git, Linux, Docker, pytest, GitHub Actions CI, Claude Code</p>
             </div>
         </div>
     </section>

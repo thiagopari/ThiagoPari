@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>One-Camera Vision for Automation Cells (Simulated) | Thiago Pari</title>
+    <meta name="description" content="One-Camera Vision for Automation Cells (Simulated): Personal project · Dec 2026 · Simulation and synthetic images.">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #ffffff;
+        }
+        header {
+            background: #fff;
+            border-bottom: 1px solid #e0e0e0;
+            padding: 1.5rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .logo { font-size: 1.5rem; font-weight: 700; color: #222; text-decoration: none; }
+        nav ul { display: flex; gap: 2rem; list-style: none; }
+        nav a { color: #555; text-decoration: none; font-weight: 500; transition: color 0.3s; }
+        nav a:hover { color: #1565c0; }
+        .project-header { max-width: 900px; margin: 3rem auto 2rem; padding: 0 2rem; }
+        .project-header h1 { font-size: 2.5rem; font-weight: 700; color: #222; margin-bottom: 1rem; line-height: 1.2; }
+        .context { color: #666; margin-bottom: 1rem; }
+        .project-meta { display: flex; gap: 1rem; flex-wrap: wrap; margin-bottom: 1.5rem; }
+        .meta-tag {
+            background: #e3f2fd;
+            color: #1565c0;
+            padding: 0.4rem 1rem;
+            border-radius: 4px;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+        .btn-row { display: flex; gap: 1rem; flex-wrap: wrap; }
+        .btn {
+            display: inline-block;
+            padding: 0.6rem 1.2rem;
+            border-radius: 4px;
+            border: 1px solid #1976d2;
+            color: #1976d2;
+            text-decoration: none;
+            font-weight: 500;
+        }
+        .btn-primary { background: #1976d2; color: #fff; }
+        .btn:hover { background: #1565c0; border-color: #1565c0; color: #fff; }
+        .project-content { max-width: 900px; margin: 0 auto; padding: 0 2rem 4rem; }
+        .project-content h2 { font-size: 1.8rem; font-weight: 700; color: #222; margin: 3rem 0 1rem; }
+        .project-content p { color: #555; margin-bottom: 1rem; line-height: 1.8; }
+        .project-content ul, .project-content ol { margin-left: 2rem; margin-bottom: 1rem; }
+        .project-content li { color: #555; margin-bottom: 0.5rem; line-height: 1.8; }
+        figure { margin: 2rem 0; }
+        figure img { width: 100%; border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
+        figcaption { color: #666; font-size: 0.9rem; text-align: center; margin-top: 0.75rem; }
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+        .stat-card { background: #f5f5f5; padding: 1.5rem; border-radius: 8px; text-align: center; }
+        .stat-value { font-size: 2rem; font-weight: 700; color: #1976d2; margin-bottom: 0.5rem; }
+        .stat-label { color: #666; font-size: 0.9rem; }
+        .table-wrap { overflow-x: auto; margin: 1.5rem 0; }
+        table { border-collapse: collapse; width: 100%; font-size: 0.92rem; }
+        th, td { text-align: left; padding: 0.5rem 0.75rem; border-bottom: 1px solid #e0e0e0; color: #555; }
+        th { color: #222; background: #f5f5f5; }
+        .highlight-box {
+            background: #e8f5e9;
+            border-left: 4px solid #4caf50;
+            padding: 1rem 1.5rem;
+            margin: 1.5rem 0;
+            border-radius: 4px;
+        }
+        code {
+            background: #f5f5f5;
+            padding: 0.2rem 0.4rem;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9em;
+        }
+        @media (max-width: 768px) {
+            .header-content { flex-direction: column; gap: 1rem; }
+            nav ul { gap: 1rem; }
+            .project-header h1 { font-size: 2rem; }
+            header { position: static; }
+        }
+        @media print {
+            header { position: static; }
+            nav { display: none; }
+            figure, .stat-card, tr { break-inside: avoid; }
+        }
+    </style>
+    <link rel="stylesheet" href="../../assets/css/boulder.css">
+    <script src="../../assets/js/boulder.js" defer></script>
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <a href="../../index.html" class="logo">Thiago Pari</a>
+            <nav>
+                <ul>
+                    <li><a href="../../index.html#experience">Experience</a></li>
+                    <li><a href="../../index.html#projects">Projects</a></li>
+                    <li><a href="../../index.html#contact">Contact</a></li>
+                    <li><a href="../../Pari Resume.pdf" target="_blank">Resume</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <div class="project-header">
+        <h1>One-Camera Vision for Automation Cells (Simulated)</h1>
+        <p class="context">Personal project &middot; Dec 2026 &middot; Simulation and synthetic images</p>
+        <p class="context">Code: repo coming soon</p>
+    </div>
+
+    <div class="project-content">
+        <p>What can one fixed camera, with no depth sensor, tell an automation cell? Each study reads one cell from a single camera with classical vision (no deep learning): a top-down image of a wafer on an end effector gives its centre and notch angle and the corrective move for a simulated handler, and a front view of a sample-tube rack gives which tubes are present, capped and under-filled.<span data-review="pending" hidden> An overhead camera over a conveyor gives each item&rsquo;s material (the one study that uses a learned classifier, a small random forest) and how many items crossed a line, and a view of a solar panel being lowered onto a rail gives its 6-DoF pose and the corrective move.</span> All images are synthetic, made in code from fixed seeds.</p>
+
+        <h2>At a glance</h2>
+        <p>Every row is synthetic or simulated data; none comes from a real camera or cell.</p>
+        <div class="table-wrap"><table>
+<tr><th>Study</th><th>Data</th><th>Headline result (baseline)</th></tr>
+<tr><td><a href="#wafer-align-vision">Wafer alignment</a></td><td>Simulation only, 200 wafers</td><td>Centre error 2.9 vs 130 &micro;m for a blob-centroid baseline (at an assumed 250 &micro;m/px); 97% of places within tolerance</td></tr>
+<tr><td><a href="#tube-level">Tube presence and level</a></td><td>Synthetic images, 400 slots</td><td>Mean level error 0.2% of tube height (no baseline); one 26% error when every liquid is nearly transparent</td></tr>
+<tr data-review="pending" hidden><td><a href="#recyclables-stream">Conveyor sorting</a></td><td>Synthetic frames, 40 held-out frames</td><td>Accuracy 95.2 % vs 38.7 % for a colour-only rule</td></tr>
+<tr data-review="pending" hidden><td><a href="#conveyor-item-count">Conveyor counting</a></td><td>Synthetic sequences, 30 at normal density</td><td>Count error 0.87 vs 1.57 items per sequence for a naive line-crossing counter</td></tr>
+<tr data-review="pending" hidden><td><a href="#solar-panel-pose">Solar-panel pose</a></td><td>Synthetic frames, 200</td><td>Rotation error 0.036&deg; vs 0.092&deg; for corner-only PnP; 98.5% vs 96% within an assumed tolerance</td></tr>
+</table></div>
+
+        <section id="wafer-align-vision">
+        <h2>Classical Vision Alignment for a Wafer Handler</h2>
+        <p class="context">Personal project &middot; Dec 2026 &middot; Simulation only</p>
+        <div class="project-meta"><span class="meta-tag">Python</span><span class="meta-tag">NumPy</span><span class="meta-tag">SciPy</span><span class="meta-tag">OpenCV</span><span class="meta-tag">Metrology</span></div>
+        <figure><img src="../../images/wafer-align-vision.png" alt="Synthetic wafer image with the fitted circle, centre and notch direction"></figure>
+        <h3>What it does</h3>
+        <p>Classical (no deep learning) vision alignment for a wafer handler, in simulation: from one top-down image it finds the wafer centre (outlier-rejecting circle fit) and the notch or flat angle, computes the corrective move, and checks a simulated place against tolerance. On 200 synthetic wafers the centre error is about 45x lower than a blob-centroid baseline (2.9 vs 130 &micro;m, but only at an assumed, uncalibrated 250 &micro;m/px scale), and 97% of places land within tolerance. Under blur or heavy edge chips the notch search picks the wrong dip, and placement drops to 54% and 67%.</p>
+        <p>The 200 wafers are 147 notched and 53 flat. Median angle error is 0.066&deg; (p95 0.20&deg;), with gross failures on 0.5% of wafers. All 6 out-of-tolerance places are angle failures, none are centre failures. Every number was re-run from a clean copy of the repo on Dec 10 and matched the committed results.</p>
+        <h3>Limits</h3>
+        <ul><li>Simulation only: no real aligner or wafer images.</li><li>The &micro;m figures rest on an assumed pixel scale, not a measured calibration, in an ideal simulator with no lens distortion or camera-robot calibration error.</li><li>Tolerances (100 &micro;m / 0.25&deg;) and robot noise are illustrative, not from any standard or product.</li><li>There is no held-out split for the notch search.</li></ul>
+        </section>
+
+        <section id="tube-level">
+        <h2>Sample-Tube Presence and Liquid-Level Reading</h2>
+        <p class="context">Personal project &middot; Dec 2026 &middot; Synthetic images only</p>
+        <div class="project-meta"><span class="meta-tag">Python</span><span class="meta-tag">OpenCV</span><span class="meta-tag">Color analysis</span><span class="meta-tag">Lab automation</span></div>
+        <figure><img src="../../images/lab-tube-level.jpg" alt="Synthetic tube rack image beside detections: tube boxes, detected liquid surfaces, caps and empty slots"></figure>
+        <p>Classical vision, with no deep learning, that reads a sample-tube rack from one front-view camera image: whether each tube is present and capped, and how full it is, flagging tubes under 30% fill. On 400 synthetic slots (318 tubes), presence and cap accuracy are 1.0 and the mean level error is 0.2% of tube height. The near-perfect numbers mostly reflect the simulator (exact rack geometry, plain background); nearly clear liquids are the weak point, with one 26% error when every liquid is nearly transparent.</p>
+        </section>
+
+        <section id="recyclables-stream" data-review="pending" hidden>
+        <h2>Conveyor sorting: segment and classify</h2>
+        <p class="context">Personal project &middot; Dec 2026 &middot; Synthetic frames: no real conveyor or materials</p>
+        <div class="project-meta"><span class="meta-tag">Python</span><span class="meta-tag">NumPy</span><span class="meta-tag">scikit-learn</span><span class="meta-tag">Segmentation</span><span class="meta-tag">Classification</span></div>
+        <figure><img src="../../images/recyclables-stream.png" alt="Synthetic overhead conveyor frame with segmented recyclables and their predicted classes"></figure>
+        <h3>What it does</h3>
+        <p>One overhead RGB camera (480&times;320 frames) watches a simulated recycling belt carrying PET bottles, HDPE jugs, cans, cardboard, film and contaminants (some crushed, dirty, overlapping or motion-blurred). Belt subtraction segments the items, 23 shape, colour and texture features feed a small random forest (the learned classifier in this set of studies), and five simulated pickers each take one class. A colour-only rule (nearest mean training colour) is the baseline. Training uses 60 frames (443 items); testing uses 40 held-out frames (273 items, 207 segments). A heavy-dirt ablation keeps the same test items but adds large dirt blotches and a sticker to each.</p>
+        <h3>Results</h3>
+        <div class="table-wrap"><table>
+            <thead><tr><th>Classifier</th><th>Accuracy</th><th>Macro F1</th><th>Mean stream purity</th><th>Accuracy, heavy dirt</th></tr></thead>
+            <tbody>
+                <tr><td>Random forest</td><td>95.2 %</td><td>0.944</td><td>93.7 %</td><td>86.3 %</td></tr>
+                <tr><td>Colour-only rule</td><td>38.7 %</td><td>0.387</td><td>41.4 %</td><td>27.0 %</td></tr>
+            </tbody></table></div>
+        <p>Accuracy counts segments, not items: segmentation finds 75.8 % of the items, and 34 segments merge touching items. Every metric was re-run on Dec 10 and matched the committed results (312 of 312).</p>
+        <h3>Limits</h3>
+        <ul><li>Synthetic frames only. PET and HDPE are separable here because of how the simulator draws them; real PET, HDPE and PP can look the same.</li>
+            <li>Per-class stream recovery is 64&ndash;80 %.</li>
+            <li>Purity is optimistic: it is counted per segment by majority item, so minority items inside a merged segment are not counted as contamination. About a quarter of items are lost to merges.</li></ul>
+        </section>
+
+        <section id="conveyor-item-count" data-review="pending" hidden>
+        <h2>Conveyor counting: track and count</h2>
+        <p class="context">Personal project &middot; Dec 2026 &middot; Synthetic data: no real conveyor, camera or items</p>
+        <div class="project-meta"><span class="meta-tag">Python</span><span class="meta-tag">OpenCV</span><span class="meta-tag">NumPy</span><span class="meta-tag">SciPy</span><span class="meta-tag">Kalman filter</span><span class="meta-tag">Multi-object tracking</span></div>
+        <figure><img src="../../images/conveyor-item-count.png" alt="Synthetic conveyor frame with tracked items, their IDs and the counting line"></figure>
+        <h3>What it does</h3>
+        <p>Items move along a simulated belt past a counting line, with changing belt speed, lighting flicker, touching items, items that stick or slide back across the line, and an arm that reaches over it. Classical segmentation finds them in each frame, a constant-velocity Kalman filter predicts each track, and Hungarian assignment matches detections to tracks; an item is counted when its track crosses the line, and only once if it slides back and crosses again. A naive counter that counts line crossings frame by frame is the baseline.</p>
+        <h3>Results</h3>
+        <p>Normal density, 30 synthetic sequences of 240 frames at 320&times;120 (seeds 100&ndash;129), 568 items crossing.</p>
+        <div class="table-wrap"><table>
+            <thead><tr><th>Density</th><th>Tracker count error (items / sequence)</th><th>Naive count error</th><th>Tracker MOTA</th></tr></thead>
+            <tbody>
+                <tr><td>Sparse</td><td>0.40</td><td>0.93</td><td>0.940</td></tr>
+                <tr><td>Normal</td><td>0.87</td><td>1.57</td><td>0.926</td></tr>
+                <tr><td>Dense</td><td>1.00</td><td>1.83</td><td>0.917</td></tr>
+            </tbody></table></div>
+        <p>At normal density the tracker&rsquo;s count is exactly right on 46.7 % of sequences vs 23.3 % for the naive counter, so tracking roughly halves the count error. The tracker over-counts slightly (mean signed error +0.27) and the naive counter under-counts (&minus;1.23). It averages 13.7 ID switches per sequence. Every metric was re-run on Dec 10 and matched the committed results (49 of 49).</p>
+        <h3>Limits</h3>
+        <ul><li>Synthetic only: no real conveyor, camera or items.</li><li>Two fixes were made after looking at results on the evaluation seeds, so those seeds are not fully held out.</li></ul>
+        </section>
+
+        <section id="solar-panel-pose" data-review="pending" hidden>
+        <h2>6-DoF Solar-Panel Pose for Rail Mounting</h2>
+        <p class="context">Personal project &middot; Dec 2026 &middot; Synthetic data</p>
+        <div class="project-meta"><span class="meta-tag">Python</span><span class="meta-tag">NumPy</span><span class="meta-tag">OpenCV</span><span class="meta-tag">PnP</span><span class="meta-tag">Pose estimation</span></div>
+        <figure><img src="../../images/solar-panel-pose.jpg" alt="Synthetic frame of a solar panel above a mounting rail with the fitted outline and grid lines"></figure>
+        <h3>What it does</h3>
+        <p>Classical (no deep learning) 6-DoF pose estimation of a solar panel being lowered onto a mounting rail, from one synthetic RGB frame: outline detection, edge and grid-line fitting, PnP, then the corrective move and a landing-tolerance check. Over 200 frames with glare and a gripper partly covering the panel, refining with the grid lines cuts mean rotation error about 2.5x (0.092&deg; &rarr; 0.036&deg;). Tolerances are assumed and the scenes are easy (known intrinsics, no lens distortion).</p>
+        <p>The panel starts 78 mm and 3&deg; off, and is detected in 99% of frames. With the grid refinement, the pose error falls inside the assumed landing tolerance on 98.5% of frames (96% corner-only). Under strong glare the grid fit keeps the placement check much less sensitive (place rate 0.99 vs 0.94 for corners only), but its translation gain mostly disappears. Every number was re-run from a clean copy of the repo on Dec 10 and matched the committed results.</p>
+        <h3>Limits</h3>
+        <ul><li>Synthetic only, in easy scenes: known intrinsics and rail pose, no lens distortion, grid gaps widened to 6 mm. Translation accuracy will not carry over to real optics.</li><li>Tolerances are assumed and the actuator is ideal; the tolerance rate measures pose error only, not a physical placement.</li><li>The rail pose is used for corner ordering and as a fallback outline in 5 glare frames.</li></ul>
+        </section>
+
+        <h2>Run it</h2>
+        <p>Each study has one <code>./run.sh</code> that regenerates its images from fixed seeds and compares every number with the committed results, plus a <code>pytest</code> suite. Nothing needs downloading, and each runs on a laptop CPU.</p>
+
+        <h2>Limits</h2>
+        <ul><li>All data is synthetic or simulated. No real camera, cell, wafer or tube was used, so the numbers show what the algorithms do in these simulators, not on real hardware.</li><li>The simulators are easy and flatter the detectors: wafer size and rack geometry are known exactly and backgrounds are plain.<span data-review="pending" hidden> The belt is plain and seen exactly overhead, and the panel layout, camera intrinsics and rail pose are known.</span></li><li>Each study uses its own simulator; they are not chained into one cell.</li><li>Place tolerances are illustrative or assumed, not from any standard or product.</li><li>Code: repo coming soon.</li></ul>
+        <p>Not based on any company&rsquo;s data, products or methods.</p>
+    </div>
+</body>
+</html>

@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2D Lidar SLAM and Mapping | Thiago Pari</title>
+    <meta name="description" content="2D Lidar SLAM and Mapping: MATLAB lidarSLAM on real public Team Hector ROS 2 bags, scored against hector_mapping. Personal project · Dec 2026 · Public recorded data.">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #ffffff;
+        }
+        header {
+            background: #fff;
+            border-bottom: 1px solid #e0e0e0;
+            padding: 1.5rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .logo { font-size: 1.5rem; font-weight: 700; color: #222; text-decoration: none; }
+        nav ul { display: flex; gap: 2rem; list-style: none; }
+        nav a { color: #555; text-decoration: none; font-weight: 500; transition: color 0.3s; }
+        nav a:hover { color: #1565c0; }
+        .project-header { max-width: 900px; margin: 3rem auto 2rem; padding: 0 2rem; }
+        .project-header h1 { font-size: 2.5rem; font-weight: 700; color: #222; margin-bottom: 1rem; line-height: 1.2; }
+        .context { color: #666; margin-bottom: 1rem; }
+        .project-meta { display: flex; gap: 1rem; flex-wrap: wrap; margin-bottom: 1.5rem; }
+        .meta-tag {
+            background: #e3f2fd;
+            color: #1565c0;
+            padding: 0.4rem 1rem;
+            border-radius: 4px;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+        .btn-row { display: flex; gap: 1rem; flex-wrap: wrap; }
+        .btn {
+            display: inline-block;
+            padding: 0.6rem 1.2rem;
+            border-radius: 4px;
+            border: 1px solid #1976d2;
+            color: #1976d2;
+            text-decoration: none;
+            font-weight: 500;
+        }
+        .btn-primary { background: #1976d2; color: #fff; }
+        .btn:hover { background: #1565c0; border-color: #1565c0; color: #fff; }
+        .project-content { max-width: 900px; margin: 0 auto; padding: 0 2rem 4rem; }
+        .project-content h2 { font-size: 1.8rem; font-weight: 700; color: #222; margin: 3rem 0 1rem; }
+        .project-content p { color: #555; margin-bottom: 1rem; line-height: 1.8; }
+        .project-content ul, .project-content ol { margin-left: 2rem; margin-bottom: 1rem; }
+        .project-content li { color: #555; margin-bottom: 0.5rem; line-height: 1.8; }
+        figure { margin: 2rem 0; }
+        figure img { width: 100%; border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
+        figcaption { color: #666; font-size: 0.9rem; text-align: center; margin-top: 0.75rem; }
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+        .stat-card { background: #f5f5f5; padding: 1.5rem; border-radius: 8px; text-align: center; }
+        .stat-value { font-size: 2rem; font-weight: 700; color: #1976d2; margin-bottom: 0.5rem; }
+        .stat-label { color: #666; font-size: 0.9rem; }
+        .table-wrap { overflow-x: auto; margin: 1.5rem 0; }
+        table { border-collapse: collapse; width: 100%; font-size: 0.92rem; }
+        th, td { text-align: left; padding: 0.5rem 0.75rem; border-bottom: 1px solid #e0e0e0; color: #555; }
+        th { color: #222; background: #f5f5f5; }
+        .highlight-box {
+            background: #e8f5e9;
+            border-left: 4px solid #4caf50;
+            padding: 1rem 1.5rem;
+            margin: 1.5rem 0;
+            border-radius: 4px;
+        }
+        code {
+            background: #f5f5f5;
+            padding: 0.2rem 0.4rem;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9em;
+        }
+        @media (max-width: 768px) {
+            .header-content { flex-direction: column; gap: 1rem; }
+            nav ul { gap: 1rem; }
+            .project-header h1 { font-size: 2rem; }
+            header { position: static; }
+        }
+        @media print {
+            header { position: static; }
+            nav { display: none; }
+            figure, .stat-card, tr { break-inside: avoid; }
+        }
+    </style>
+    <link rel="stylesheet" href="../../assets/css/boulder.css">
+    <script src="../../assets/js/boulder.js" defer></script>
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <a href="../../index.html" class="logo">Thiago Pari</a>
+            <nav>
+                <ul>
+                    <li><a href="../../index.html#experience">Experience</a></li>
+                    <li><a href="../../index.html#projects">Projects</a></li>
+                    <li><a href="../../index.html#contact">Contact</a></li>
+                    <li><a href="../../Pari Resume.pdf" target="_blank">Resume</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <div class="project-header">
+        <h1>2D Lidar SLAM and Mapping</h1>
+        <p class="context">Personal project &middot; Dec 2026 &middot; Real public ROS 2 bags (Team Hector)<span data-review="pending" hidden> for the first study; the other two are simulated</span></p>
+        <p class="context">Code: repo coming soon</p>
+    </div>
+
+    <div class="project-content">
+        <p>How good a 2D lidar map can you get, and what limits it? On real recorded robot data, MATLAB lidarSLAM is run on public Team Hector ROS 2 bags and scored against hector_mapping, and the front end (scan leveling and a motion prior) turns out to matter more than loop closure.<span data-review="pending" hidden> In simulation, a robot vacuum maps and sweeps a whole apartment on its own, and teams of up to 4 robots explore office floors and then merge their separate maps into one.</span></p>
+
+        <h2>At a glance</h2>
+        <div class="table-wrap"><table>
+<tr><th>Study</th><th>Data</th><th>Headline result</th></tr>
+<tr><td>ROS 2 bag to MATLAB lidarSLAM</td><td>Real public data (Team Hector ROS 2 bags)</td><td>RoboCup arena: 2.59 m ATE RMSE against hector_mapping after leveling + motion prior, from 8.60 m before; L101 building: 1.78 m</td></tr>
+<tr data-review="pending" hidden><td>Robot-vacuum coverage with SLAM</td><td>Simulation only</td><td>Seed 0: 91.6 % coverage vs 61.4 % for a random-bounce baseline; SLAM ATE 2.0 cm vs 6.86 m for wheel odometry alone</td></tr>
+<tr data-review="pending" hidden><td>Multi-robot exploration and map merging</td><td>Synthetic data (simulated robots)</td><td>4 Hungarian robots reach 95% coverage in 215.6 steps vs 269.4 greedy and 795.4 for 1 robot; map merge error 0.0086 m mean</td></tr>
+</table></div>
+
+        <section>
+        <h2 id="matlab-ros2bag-slam">ROS 2 Bag to MATLAB lidarSLAM on Public Lidar Data</h2>
+        <p class="context">Dec 2026 &middot; Public recorded data</p>
+        <div class="project-meta"><span class="meta-tag">MATLAB</span><span class="meta-tag">ROS 2</span><span class="meta-tag">lidarSLAM</span><span class="meta-tag">Navigation Toolbox</span><span class="meta-tag">rosbag2</span></div>
+        <figure><img src="../../images/matlab-ros2bag-slam.png" alt="Occupancy map of the RoboCup 2011 rescue arena from MATLAB lidarSLAM, best run"></figure>
+
+        <h3>What it does</h3>
+        <p>A MATLAB example that goes from a ROS 2 bag to a SLAM result: it reads <code>sensor_msgs/LaserScan</code> from public Team Hector 2D-lidar bags with <code>ros2bagreader</code> in chunks of 500 messages, runs the Navigation Toolbox <code>lidarSLAM</code> (scan matching plus a pose graph with loop closures), builds an occupancy map, and compares the trajectory with hector_mapping's poses from the same bag (nearest-stamp matching, 2D Kabsch alignment, ATE RMSE and max). hector_mapping is the ROS 1 mapping node that <a href="../lazarus/index.html">Lazarus</a> ports to ROS 2.</p>
+        <p>On the L101 building bag, lidarSLAM and hector_mapping agree to 1.78 m RMSE and 3.11 m max over 1,394 scans. <code>./run.sh</code> reproduces that run in about 5 minutes and compares it field by field with the committed result.</p>
+
+        <h3>The RoboCup arena</h3>
+        <p>Every early run in the repetitive rescue arena diverged: even with inconsistent loop closures trimmed, the error was 8.60 m RMSE (25.01 m max). Two front-end changes fixed it: leveling each scan with the roll and pitch the bag recorded, and a constant-velocity motion prior for scan matching. With a 20 cells/m map and loop closure off, the best run reached <strong>2.59 m RMSE</strong> (7.72 m max), with all 1,725 scans matched. Loop closures still hurt there: with the same leveling and prior, 8.97 m RMSE with trimmed loop closures against 5.86 m without.</p>
+        <figure><img src="../matlab-ros2bag-slam/media/arena_before.png" alt="Arena map before the fix: trimmed loop closures, 8.60 m RMSE"><figcaption>Before: trimmed loop closures, 8.60 m RMSE.</figcaption></figure>
+        <figure><img src="../matlab-ros2bag-slam/media/arena_after.png" alt="Arena map after the fix: leveled scans, motion prior, 20 cells/m, loop closure off, 2.59 m RMSE"><figcaption>After: leveled scans + motion prior, 20 cells/m, loop closure off, 2.59 m RMSE.</figcaption></figure>
+        <figure><img src="../matlab-ros2bag-slam/media/l101.png" alt="Occupancy map of the L101 building bag"><figcaption>L101 building, 1.78 m RMSE against hector_mapping.</figcaption></figure>
+
+        <h3>Limits of this study</h3>
+        <ul><li>hector_mapping is another SLAM system, not a measured reference: the ATE measures agreement between two SLAM systems, not accuracy.</li><li>Parameters were chosen for run time, not tuned for accuracy, and the arena's best run uses different settings from L101.</li><li>The loop-closure count likely includes many short-range matches, not only true revisits; not investigated.</li><li>Needs MATLAB with ROS Toolbox and Navigation Toolbox, and the bags converted to ROS 2.</li><li>The bags are Team Hector's 2011 recordings; their data licence is not stated in the sources checked.</li></ul>
+        </section>
+
+        <section data-review="pending" hidden>
+        <h2 id="vacuum-coverage-slam">Robot-Vacuum Coverage with 2D-Lidar SLAM</h2>
+        <p class="context">Dec 2026 &middot; Simulation only: procedural apartment, simulated lidar and odometry, no real robot</p>
+        <div class="project-meta"><span class="meta-tag">Python</span><span class="meta-tag">NumPy</span><span class="meta-tag">SciPy</span><span class="meta-tag">2D lidar SLAM</span><span class="meta-tag">Coverage planning</span><span class="meta-tag">Room segmentation</span></div>
+        <figure><img src="../../images/vacuum-coverage-slam.gif" alt="Animated top-down view of the simulated robot sweeping an apartment in lanes, the swept area filling in blue"></figure>
+
+        <h3>What it does</h3>
+        <p>A simulated 2D-lidar robot explores an unknown, procedurally generated apartment, builds its own map with scan-to-map SLAM, splits the map into rooms, and sweeps each room in lanes joined by continuous U-turn arcs. A random-bounce + wall-follow robot is the baseline.</p>
+        <p>On seed 0 the planner covers <strong>91.6 %</strong> of the 71.91 m&sup2; reachable floor with 1 bump and reaches 90 % coverage at 1509.1 s of sim time; the baseline covers 61.4 % with 307 bumps and never reaches 90 %. SLAM pose error is <strong>2.0 cm</strong> RMSE (ATE), against 6.86 m for raw wheel odometry alone, and it finds 5 of 5 rooms (IoU &ge; 0.5).</p>
+
+        <h3>Four apartments</h3>
+        <div class="table-wrap">
+            <table>
+                <thead><tr><th>Seed</th><th>Planner coverage</th><th>Baseline coverage</th><th>Planner bumps</th><th>Baseline bumps</th><th>SLAM ATE RMSE</th><th>Odometry-only ATE</th><th>Rooms found / true</th></tr></thead>
+                <tbody>
+                    <tr><td>0</td><td>91.61 %</td><td>61.36 %</td><td>1</td><td>307</td><td>0.0198 m</td><td>6.8608 m</td><td>5 / 5</td></tr>
+                    <tr><td>1</td><td>93.14 %</td><td>78.32 %</td><td>0</td><td>223</td><td>0.008 m</td><td>9.7543 m</td><td>4 / 4</td></tr>
+                    <tr><td>2</td><td>91.94 %</td><td>64.01 %</td><td>7</td><td>312</td><td>0.0375 m</td><td>8.6592 m</td><td>5 / 5</td></tr>
+                    <tr><td>3</td><td>92.87 %</td><td>68.06 %</td><td>1</td><td>266</td><td>0.0086 m</td><td>10.5517 m</td><td>5 / 5</td></tr>
+                </tbody>
+            </table>
+        </div>
+        <p>Every seed was re-run on Dec 10 and matched the committed results field for field.</p>
+
+        <figure><img src="../vacuum-coverage-slam/media/map_rooms.png" alt="SLAM map with segmented rooms in colour, the planned coverage path in black and the true trajectory in red"></figure>
+        <figure><img src="../vacuum-coverage-slam/media/coverage_vs_time.png" alt="Coverage against sim time for the planner and the random-bounce baseline"></figure>
+
+        <h3>Limits of this study</h3>
+        <ul>
+            <li>Simulation only: a procedural apartment and simulated sensors, so none of this is evidence of real-world performance.</li>
+            <li>The SLAM has no loop closure.</li>
+            <li>One seeded run per apartment; seed 2 has 7 planner bumps.</li>
+        </ul>
+        </section>
+
+        <section data-review="pending" hidden>
+        <h2 id="multi-robot-frontier-map">Multi-Robot Frontier Exploration and Map Merging</h2>
+        <p class="context">Dec 2026 &middot; Synthetic data</p>
+        <div class="project-meta"><span class="meta-tag">Python</span><span class="meta-tag">NumPy</span><span class="meta-tag">SciPy</span><span class="meta-tag">OpenCV</span><span class="meta-tag">Exploration</span><span class="meta-tag">Map merging</span></div>
+        <figure><img src="../../images/multi-robot-frontier-map.png" alt="Merged occupancy grid of a synthetic office floor plan explored by 4 robots"></figure>
+
+        <h3>What it does</h3>
+        <p>Teams of 1&ndash;4 simulated robots explore seeded 40 &times; 30 m synthetic office floor plans (corridors, rooms with 1.2 m doors, furniture) with a 180-beam, 8 m 2D lidar (&sigma; 0.03 m range noise, 1% dropouts). Each robot builds a log-odds occupancy grid in its own frame, offset from the truth by an unknown &plusmn;0.5 m / &plusmn;5&deg;. Frontiers are clustered and assigned either greedily (each idle robot takes its nearest frontier, so two robots can pick the same one) or with the Hungarian method on path cost minus frontier utility, discounted near teammates' goals. Paths come from A*.</p>
+        <p>Over 5 maps &times; 5 seeds per configuration (200 runs, all reaching 95% coverage), 1 robot needs 795.4 steps. Four greedy robots need 269.4 (2.97&times; speedup); four Hungarian robots need 215.6 (3.69&times;) and drive 417.1 m in total instead of 517.4 m.</p>
+        <figure><img src="../multi-robot-frontier-map/media/coverage_vs_team.png" alt="Steps to 95% coverage against team size for greedy and Hungarian frontier assignment"><figcaption>Steps to 95% coverage vs team size, mean and 95% CI over 25 map &times; seed runs.</figcaption></figure>
+
+        <h3>Map merging</h3>
+        <p>After exploration the maps are merged into robot 0's frame: a rotation search over &plusmn;12&deg; with phase correlation for the translation, then ICP on mean wall hit points matched only from the same side of a wall. Over 75 robot pairs the translation error is 0.0086 m mean (0.037 m max) and the rotation error 0.031&deg; mean (0.111&deg; max); every merge lands within 0.1 m / 1&deg;. The merged 4-robot map scores 0.9784 cell accuracy against 0.9809 for a map built with the known true poses.</p>
+
+        <h3>Limits of this study</h3>
+        <ul><li>Synthetic data only: axis-aligned offices from one generator, no dynamic obstacles, no communication limits.</li><li>During exploration the robots share one map built with the known true poses; the merge from each robot's own frame runs once, at the end, so planning never depends on it. Odometry is perfect within each frame (no SLAM drift).</li><li>The merge assumes bounded offsets (&plusmn;12&deg;, &plusmn;3 m), and all robots start within 3 m of each other, which guarantees map overlap.</li><li>Merged-map accuracy is scored after an evaluator-only warp with the true offset.</li><li>Planner and assigner parameters were not tuned per map.</li></ul>
+        </section>
+
+        <h2>Limits</h2>
+        <ul><li>The real-data result measures agreement with another SLAM system (hector_mapping), not accuracy against a measured reference.<span data-review="pending" hidden> The two simulated studies score against known true poses instead, so their errors are not comparable with the real-data numbers.</span></li><li>No real robot was driven for any of this: the real data is Team Hector's 2011 recorded bags, replayed offline.<span data-review="pending" hidden> The other two studies are simulation only.</span></li></ul>
+        <p>Code: repo coming soon</p>
+    </div>
+</body>
+</html>

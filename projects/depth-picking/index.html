@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Depth Perception for Picking - Thiago Pari</title>
-    <meta name="description" content="Four classical depth and vision projects for picking: RGB-D box faces, pallet fork pockets, sample-tube levels, and a time-of-flight depth camera simulator.">
+    <title>RGB-D Perception for Warehouse Picking (Simulated) | Thiago Pari</title>
+    <meta name="description" content="RGB-D Perception for Warehouse Picking (Simulated): Personal project · Dec 2026 · Synthetic data and a simulated depth sensor. Classical box-face and pallet-pocket detection from depth, and a time-of-flight camera simulator.">
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
         body {
@@ -123,36 +123,88 @@
     </header>
 
     <div class="project-header">
-        <h1>Depth Perception for Picking</h1>
-        <p class="context">Four classical (no deep learning) depth and vision projects on synthetic data. All are drafts with no public repo yet.</p>
+        <h1>RGB-D Perception for Warehouse Picking (Simulated)</h1>
+        <p class="context">Personal project &middot; Dec 2026 &middot; Synthetic data and a simulated depth sensor</p>
+        <p class="context">Code: repo coming soon</p>
     </div>
 
     <div class="project-content">
+        <p>How well can a robot find what to pick from depth images, and how much does the depth sensor itself limit that? Two studies find pick targets with classical methods (no deep learning) in synthetic depth images: cardboard box faces in a trailer wall, and fork pockets in a pallet. A third simulates a time-of-flight depth camera to show the errors the sensor itself adds: phase-unwrapping mistakes, flying pixels at edges and multipath.<span data-review="pending" hidden> Two more studies add learned methods: a Mask R-CNN that segments items in cluttered totes, and a learned grasp-point scorer for food trays.</span></p>
 
-        <h2 id="box-pose">RGB-D Box Face Detection and Pick Pose</h2>
+        <h2>At a glance</h2>
+        <div class="table-wrap"><table>
+<tr><th>Study</th><th>Data</th><th>Headline result</th></tr>
+<tr><td><a href="#box-pose">Box faces and pick pose</a></td><td>Synthetic (20 scenes, 240 boxes)</td><td>Face centres within 2.11 mm on average; precision and recall 1.0 on an easy simulator (no baseline)</td></tr>
+<tr><td><a href="#pallet-pockets">Pallet fork pockets</a></td><td>Synthetic (200 frames)</td><td>At 30 mm depth noise, recall 0.975 and insertion 97%; at 5 mm noise, precision and recall 1.0</td></tr>
+<tr><td><a href="#tof-simulator">Time-of-flight simulator</a></td><td>Simulation only</td><td>Filter cuts flying pixels from 544 to 0.3 per frame; multipath flag AUROC 0.44, no better than chance</td></tr>
+<tr data-review="pending" hidden><td><a href="#tote-seg">Tote item segmentation</a></td><td>Synthetic (MuJoCo scenes)</td><td>Shift split AP50 0.905 vs 0.568 for a watershed baseline (test split: 0.990 vs 0.750)</td></tr>
+<tr data-review="pending" hidden><td><a href="#food-grasp">Food grasp points</a></td><td>Synthetic trays, rule-based success proxy</td><td>Finger tray-clear rate 0.403 learned vs 0.333 analytic vs 0.047 highest point</td></tr>
+</table></div>
+
+        <section id="box-pose">
+        <h2>RGB-D Box Face Detection and Pick Pose</h2>
         <p class="context">Personal project &middot; Dec 2026 &middot; Synthetic data only</p>
         <div class="project-meta"><span class="meta-tag">Python</span><span class="meta-tag">OpenCV</span><span class="meta-tag">RGB-D</span><span class="meta-tag">RANSAC</span><span class="meta-tag">Pose estimation</span></div>
         <figure><img src="../../images/trailer-box-pose.jpg" alt="Synthetic box wall: RGB image, depth image, and detected box faces with the next pick in red"></figure>
         <p>Classical RGB-D detection, with no deep learning, of cardboard box faces in a synthetic trailer wall, with face pose and a next-box-to-pick rule. On 20 synthetic scenes (240 boxes), face centres land within 2.1 mm on average (2.11 mm), normals within 0.04&deg; and widths within 4.8 mm; detection precision and recall are 1.0 on these synthetic scenes. The saturated results reflect an easy simulator (flat untextured faces, gaps between all boxes, Gaussian depth noise) and say nothing about a real trailer.</p>
+        </section>
 
-        <h2 id="pallet-pockets">Pallet Fork-Pocket Detection from Depth</h2>
+        <section id="pallet-pockets">
+        <h2>Pallet Fork-Pocket Detection from Depth</h2>
         <p class="context">Personal project &middot; Dec 2026 &middot; Synthetic data only</p>
         <div class="project-meta"><span class="meta-tag">Python</span><span class="meta-tag">OpenCV</span><span class="meta-tag">Depth sensing</span><span class="meta-tag">RANSAC</span><span class="meta-tag">Template matching</span></div>
-        <figure><img src="../../images/pallet-pocket-detect.jpg" alt="Synthetic depth image of a pallet with measured fork targets, inferred targets and ground-truth pockets marked"></figure>
+        <figure><img src="../../images/pallet-pocket-detect.jpg" alt="Synthetic depth image of a pallet with measured fork targets, inferred targets and the known true pockets marked"></figure>
         <p>Classical depth-only detection, with no deep learning, of pallet fork pockets for a forklift-mounted camera, with face pose and a simulated fork-insertion check. At 5 mm depth noise on 200 synthetic frames, pockets land within 0.3 cm and yaw within 0.1&deg; (synthetic precision and recall 1.0). At 30 mm noise, recall is 0.975 and insertion succeeds 97% of the time. The saturated numbers reflect an easy simulator (one standard pallet, flat floor, Gaussian noise) and say nothing about a real forklift.</p>
+        </section>
 
-        <h2 id="tube-level">Sample-Tube Presence and Liquid-Level Reading</h2>
-        <p class="context">Personal project &middot; Dec 2026 &middot; Synthetic images only</p>
-        <div class="project-meta"><span class="meta-tag">Python</span><span class="meta-tag">OpenCV</span><span class="meta-tag">Color analysis</span><span class="meta-tag">Lab automation</span></div>
-        <figure><img src="../../images/lab-tube-level.jpg" alt="Synthetic tube rack image beside detections: tube boxes, detected liquid surfaces, caps and empty slots"></figure>
-        <p>Classical vision, with no deep learning, that reads a sample-tube rack from one front-view camera image: whether each tube is present and capped, and how full it is, flagging tubes under 30% fill. On 400 synthetic slots (318 tubes), presence and cap accuracy are 1.0 and the mean level error is 0.2% of tube height. The near-perfect numbers mostly reflect the simulator (exact rack geometry, plain background); nearly clear liquids are the weak point, with one 26% error when every liquid is nearly transparent.</p>
-
-        <h2 id="tof-simulator">Time-of-Flight Depth Camera Simulator</h2>
+        <section id="tof-simulator">
+        <h2>Time-of-Flight Depth Camera Simulator</h2>
         <p class="context">Personal project &middot; Dec 2026 &middot; Simulation only</p>
         <div class="project-meta"><span class="meta-tag">Python</span><span class="meta-tag">NumPy</span><span class="meta-tag">ROS 2</span><span class="meta-tag">Time-of-flight</span><span class="meta-tag">Sensor simulation</span></div>
         <figure><img src="../../images/tof-sensor-sim.jpg" alt="Simulated time-of-flight point cloud of a box in front of a wall, with a top view marking flying pixels in red between box and wall"></figure>
         <p>A continuous-wave time-of-flight depth camera simulator with a ROS 2 point-cloud publisher. It is an idealised simulated sensor, and no number here was measured on hardware. Dual-frequency unwrapping has a 0.9% error rate at 4 m and 20.5% at 6 m, and a filter cuts flying pixels from 544 to 0.3 per frame. Negative result: the multipath (MPI) flag scores AUROC 0.44 against final-range error above 1 cm, no better than chance.</p>
+        </section>
 
+        <section id="tote-seg" data-review="pending" hidden>
+        <h2>Item Segmentation in Cluttered Totes from RGB-D</h2>
+        <p class="context">Personal project &middot; Dec 2026 &middot; Synthetic data</p>
+        <div class="project-meta"><span class="meta-tag">Python</span><span class="meta-tag">PyTorch</span><span class="meta-tag">Mask R-CNN</span><span class="meta-tag">MuJoCo</span><span class="meta-tag">RGB-D</span></div>
+        <figure><img src="../../images/tote-seg-sim.jpg" alt="Synthetic tote frames: known true item masks next to predicted masks"></figure>
+        <h3>What it does</h3>
+        <p>Seeded MuJoCo scenes drop 8&ndash;25 boxes, cylinders and ellipsoids into an open tote; an overhead camera records 640x480 RGB and noisy metric depth with visible instance masks. A torchvision Mask R-CNN (COCO weights) is fine-tuned on 4-channel RGB-D and compared with a classical baseline: depth discontinuities, normal creases and RGB edges, then marker-based watershed. Splits are 1,500 train, 200 val, 200 test and 200 shift frames; the shift split has 25&ndash;35 items, capsules the model never saw, and one low-angle hard light.</p>
+        <h3>Results</h3>
+        <p>On the test split the model reaches AP50 0.990 and AP[.5:.95] 0.852, against 0.750 and 0.351 for the baseline. On the shift split it drops to AP50 0.905 and AP[.5:.95] 0.695 (baseline 0.568 AP50). Most of the loss is heavily occluded items: recall on items under 50% visible falls from 0.771 to 0.393, while mostly visible items stay at 0.965. The unseen capsules are recalled at 0.897, close to the other shapes, so the darker light and denser piles matter more than the new shape.</p>
+        <figure><img src="../tote-seg-sim/media/shift_failures.jpg" alt="The four shift-split frames with the lowest recall, missed items in red"><figcaption>The four shift frames with the lowest recall; missed items in red.</figcaption></figure>
+        <h3>Limits</h3>
+        <ul><li>Synthetic only: no real tote images were used anywhere, so these are sim-to-sim numbers. Evaluating on real data (OCID or ARMBench) is the next step.</li><li>The in-distribution numbers are near saturated, which shows the synthetic task is easy, not that the model is ready for real totes.</li><li>MuJoCo primitives only: no bags, transparent or reflective items, labels or real sensor artefacts; depth noise is a simple Gaussian plus edge dropout.</li><li>One training run, one seed, no hyperparameter search, so no confidence intervals.</li><li>The baseline relies on known camera calibration and tote geometry and was only lightly tuned.</li></ul>
+        </section>
+
+        <section id="food-grasp" data-review="pending" hidden>
+        <h2>Food Grasp-Point Selection from Depth (Synthetic Trays)</h2>
+        <p class="context">Personal project &middot; Dec 2026 &middot; Synthetic data</p>
+        <div class="project-meta"><span class="meta-tag">Python</span><span class="meta-tag">NumPy</span><span class="meta-tag">OpenCV</span><span class="meta-tag">Depth perception</span><span class="meta-tag">Grasp planning</span></div>
+        <figure><img src="../../images/food-grasp-depth.png" alt="Top-down synthetic depth image of a cluttered food tray with a suction grasp point marked"></figure>
+        <h3>What it does</h3>
+        <p>Seeded 400 &times; 300 mm trays hold 5&ndash;25 superellipsoid food items (tomato, cherry tomato, potato, bread, cookie, sausage, nugget, cheese cube) that can stack. A 640 &times; 480 depth image is ray-cast with depth-dependent noise, dropouts on steep edges and specular dropouts on shiny items. Planners see only that noisy depth: for suction, a plane fit over the cup window (flatness, tilt, valid fraction, edge distance); for fingers, depth-edge segmentation and finger-pad clearance at 6 rotations. Methods are highest point, a hand-tuned analytic score, and a learned gradient-boosted scorer trained on 180 separate trays.</p>
+        <figure><img src="../food-grasp-depth/media/grasp_overlay.png" alt="First grasp chosen by each gripper and method on one high-clutter test tray"><figcaption>First grasp per gripper and method on one high-clutter test tray. Click to enlarge.</figcaption></figure>
+        <h3>Results</h3>
+        <p>300 test trays (100 each at 5&ndash;10, 11&ndash;17 and 18&ndash;25 items), sequential clearing with re-planning after every pick:</p>
+        <div class="table-wrap"><table><tr><th>Gripper / method</th><th>First-pick success</th><th>Tray-clear rate</th><th>Picks per item</th></tr>
+        <tr><td>suction / highest point</td><td>0.847</td><td>0.160</td><td>2.05</td></tr>
+        <tr><td>suction / analytic</td><td>0.860</td><td>0.230</td><td>1.47</td></tr>
+        <tr><td>suction / learned</td><td>0.897</td><td>0.247</td><td>1.45</td></tr>
+        <tr><td>finger / highest point</td><td>0.743</td><td>0.047</td><td>2.73</td></tr>
+        <tr><td>finger / analytic</td><td>0.787</td><td>0.333</td><td>1.88</td></tr>
+        <tr><td>finger / learned</td><td>0.873</td><td>0.403</td><td>1.61</td></tr></table></div>
+        <p>The two grippers fail on different items: suction leaves cherry tomatoes behind (too curved for the 15 mm cup), which the fingers handle. In high clutter neither gripper clears more than 10% of trays within 30 picks.</p>
+        <figure><img src="../food-grasp-depth/media/success_vs_clutter.png" alt="Success and tray-clear rate against clutter level for each gripper and method"><figcaption>Results by clutter level.</figcaption></figure>
+        <h3>Limits</h3>
+        <ul><li>The success model is a hand-written proxy (geometric rules plus random slip), not a physics simulation and not real robot data: no contact mechanics, deformation, vacuum flow or friction, and items never tilt. Thresholds are plausible values, not measured ones. The numbers do not predict real-robot pick rates.</li><li>The learned scorer is trained on labels from the same proxy that judges it, so its advantage is an advantage at imitating the proxy.</li><li>The camera and noise model are invented and simplified; about 2% of side-wall pixels land on the wrong surface.</li><li>Small item catalogue, known tray pose, one top-down view, vertical approaches only, no arm or reachability model.</li><li>The gradient boosting is a small NumPy implementation, not scikit-learn.</li></ul>
+        </section>
+
+        <h2>Limits</h2>
+        <ul><li>Every study uses synthetic scenes or a simulated sensor. No number was measured on a real camera, trailer or forklift<span data-review="pending" hidden>, tote or robot</span>.</li><li>The box and pallet scenes use Gaussian depth noise only. They leave out the unwrapping errors, flying pixels and multipath that the time-of-flight simulator models, so a real sensor would make both tasks harder.</li><li>The time-of-flight simulator is idealised (round-valued parameters, not a model of any real camera), so it shows the kinds of error a sensor adds, not their size on real hardware.</li></ul>
+        <p>Code: repo coming soon</p>
     </div>
 </body>
 </html>

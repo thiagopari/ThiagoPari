@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3D Print Inspection (Simulated) | Thiago Pari</title>
+    <meta name="description" content="3D Print Inspection (Simulated): catching bad 3D prints while they are built, with per-layer camera checks and melt-pool anomaly detection. Personal project · Dec 2026 · Synthetic data.">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #ffffff;
+        }
+        header {
+            background: #fff;
+            border-bottom: 1px solid #e0e0e0;
+            padding: 1.5rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .logo { font-size: 1.5rem; font-weight: 700; color: #222; text-decoration: none; }
+        nav ul { display: flex; gap: 2rem; list-style: none; }
+        nav a { color: #555; text-decoration: none; font-weight: 500; transition: color 0.3s; }
+        nav a:hover { color: #1565c0; }
+        .project-header { max-width: 900px; margin: 3rem auto 2rem; padding: 0 2rem; }
+        .project-header h1 { font-size: 2.5rem; font-weight: 700; color: #222; margin-bottom: 1rem; line-height: 1.2; }
+        .context { color: #666; margin-bottom: 1rem; }
+        .project-meta { display: flex; gap: 1rem; flex-wrap: wrap; margin-bottom: 1.5rem; }
+        .meta-tag {
+            background: #e3f2fd;
+            color: #1565c0;
+            padding: 0.4rem 1rem;
+            border-radius: 4px;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+        .btn-row { display: flex; gap: 1rem; flex-wrap: wrap; }
+        .btn {
+            display: inline-block;
+            padding: 0.6rem 1.2rem;
+            border-radius: 4px;
+            border: 1px solid #1976d2;
+            color: #1976d2;
+            text-decoration: none;
+            font-weight: 500;
+        }
+        .btn-primary { background: #1976d2; color: #fff; }
+        .btn:hover { background: #1565c0; border-color: #1565c0; color: #fff; }
+        .project-content { max-width: 900px; margin: 0 auto; padding: 0 2rem 4rem; }
+        .project-content h2 { font-size: 1.8rem; font-weight: 700; color: #222; margin: 3rem 0 1rem; }
+        .project-content p { color: #555; margin-bottom: 1rem; line-height: 1.8; }
+        .project-content ul, .project-content ol { margin-left: 2rem; margin-bottom: 1rem; }
+        .project-content li { color: #555; margin-bottom: 0.5rem; line-height: 1.8; }
+        figure { margin: 2rem 0; }
+        figure img { width: 100%; border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
+        figcaption { color: #666; font-size: 0.9rem; text-align: center; margin-top: 0.75rem; }
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+        .stat-card { background: #f5f5f5; padding: 1.5rem; border-radius: 8px; text-align: center; }
+        .stat-value { font-size: 2rem; font-weight: 700; color: #1976d2; margin-bottom: 0.5rem; }
+        .stat-label { color: #666; font-size: 0.9rem; }
+        .table-wrap { overflow-x: auto; margin: 1.5rem 0; }
+        table { border-collapse: collapse; width: 100%; font-size: 0.92rem; }
+        th, td { text-align: left; padding: 0.5rem 0.75rem; border-bottom: 1px solid #e0e0e0; color: #555; }
+        th { color: #222; background: #f5f5f5; }
+        .highlight-box {
+            background: #e8f5e9;
+            border-left: 4px solid #4caf50;
+            padding: 1rem 1.5rem;
+            margin: 1.5rem 0;
+            border-radius: 4px;
+        }
+        code {
+            background: #f5f5f5;
+            padding: 0.2rem 0.4rem;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9em;
+        }
+        @media (max-width: 768px) {
+            .header-content { flex-direction: column; gap: 1rem; }
+            nav ul { gap: 1rem; }
+            .project-header h1 { font-size: 2rem; }
+            header { position: static; }
+        }
+        @media print {
+            header { position: static; }
+            nav { display: none; }
+            figure, .stat-card, tr { break-inside: avoid; }
+        }
+    </style>
+    <link rel="stylesheet" href="../../assets/css/boulder.css">
+    <script src="../../assets/js/boulder.js" defer></script>
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <a href="../../index.html" class="logo">Thiago Pari</a>
+            <nav>
+                <ul>
+                    <li><a href="../../index.html#experience">Experience</a></li>
+                    <li><a href="../../index.html#projects">Projects</a></li>
+                    <li><a href="../../index.html#contact">Contact</a></li>
+                    <li><a href="../../Pari Resume.pdf" target="_blank">Resume</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <div class="project-header">
+        <h1>3D Print Inspection (Simulated)</h1>
+        <p class="context">Personal project &middot; Dec 2026 &middot; Synthetic data</p>
+        <p class="context">Code: repo coming soon</p>
+    </div>
+
+    <div class="project-content">
+        <p>Can a camera or scanner catch a bad print while it is being built<span data-review="pending" hidden>, and measure what was actually printed</span>? The per-layer study compares a camera image of each layer with its sliced cross-section and decides when to stop the print, and the melt-pool study flags defective frames from the camera that watches the laser.<span data-review="pending" hidden> Two metrology studies then measure the result: feature sizes (XY) from microscope images, and layer heights (Z) from a structured-light scan that also drives a per-nozzle correction.</span> The studies cover different printing processes (camera-watched layer printing, laser powder-bed fusion<span data-review="pending" hidden>, micro-stereolithography, inkjet</span>), and all of their data is synthetic: seeded simulations with known true values, no real printer, camera<span data-review="pending" hidden>, microscope or scanner</span>.</p>
+
+        <h2>At a glance</h2>
+        <div class="table-wrap"><table>
+<tr><th>Study</th><th>Data</th><th>Headline (with baseline)</th></tr>
+<tr><td><a href="#print-layer-defects">Per-layer defect detection</a></td><td>Synthetic</td><td>Random forest stops 83% of defective prints on time vs 77% for the reference diff; debris recall 0.66 vs 0.29</td></tr>
+<tr><td><a href="#meltpool-anomaly">Melt-pool anomaly detection</a></td><td>Synthetic</td><td>Feature methods 0.997&ndash;0.998 AUROC vs 0.78 for pixel PCA reconstruction error</td></tr>
+<tr data-review="pending" hidden><td><a href="#micro-feature-metrology">Feature sizes (XY)</a></td><td>Synthetic</td><td>Error for 10&ndash;15 &micro;m features &minus;0.49 &micro;m (mean abs 0.63 &micro;m) vs 0.08 &micro;m for 200&ndash;500 &micro;m; pillar bias +1.44 vs true +1.81 &micro;m</td></tr>
+<tr data-review="pending" hidden><td><a href="#layer-scan-heightmap">Layer heights and nozzle correction (Z)</a></td><td>Synthetic</td><td>Layer 1 thickness RMSE 2.43 &rarr; 0.77 &micro;m with per-nozzle correction vs open loop; scan error 0.55 &micro;m RMSE</td></tr>
+</table></div>
+
+        <section id="print-layer-defects">
+        <h2>Per-layer defect detection for camera-watched 3D printing</h2>
+        <p class="context">Dec 2026 &middot; Synthetic data</p>
+        <div class="project-meta"><span class="meta-tag">Python</span><span class="meta-tag">NumPy</span><span class="meta-tag">OpenCV</span><span class="meta-tag">scikit-learn</span><span class="meta-tag">Inspection</span></div>
+        <figure><img src="../../images/print-layer-defects.png" alt="Observed synthetic print layers above their expected cross-sections, one column per defect class"></figure>
+        <h3>What it does</h3>
+        <p>Each layer image of a camera-watched layer-by-layer 3D print is compared with its sliced cross-section by a hand-tuned reference diff or by a small random forest on hand-made features, with a stop-the-print rule on top. Each test print has 30 layers; a print is stopped after 2 flagged layers in a row, and a stop counts as on time within 3 layers.</p>
+        <h3>Results</h3>
+        <p>Across 60 synthetic test prints (48 defective and 12 clean) with four defect types, the diff is very precise (0.98) but misses small debris (recall 0.29). The forest catches more debris (0.66). On any defect, the diff reaches precision 0.98 / recall 0.78 and the forest 0.96 / 0.87. The forest stops 83% of defective prints on time and the diff 77%. Under unseen lighting drift, the diff stops every clean print and the forest a third of them.</p>
+        <h3>How it was checked</h3>
+        <p>Every number was re-run from a clean copy of the repo on Dec 10 and matched the committed results.</p>
+        <h3>Limits</h3>
+        <ul><li>Synthetic only: no real printer or material.</li><li>Easy cases: pixel-aligned cross-sections and whole-layer shifts, so the perfect shift scores say little.</li><li>Small sample: one print moves a stop rate by 1/12 or 1/48.</li><li>The forest is trained on the same simulator, so this is not evidence that learning beats rules; under drift it may just be lucky.</li></ul>
+        </section>
+
+        <section id="meltpool-anomaly">
+        <h2>Melt-pool anomaly detection for powder-bed fusion</h2>
+        <p class="context">Dec 2026 &middot; Synthetic data</p>
+        <div class="project-meta"><span class="meta-tag">Python</span><span class="meta-tag">NumPy</span><span class="meta-tag">Anomaly detection</span><span class="meta-tag">PCA</span><span class="meta-tag">Mahalanobis</span></div>
+        <figure><img src="../../images/meltpool-anomaly.png" alt="Synthetic melt-pool frames with known true labels and per-method defect flags"></figure>
+        <h3>What it does</h3>
+        <p>Frame-level anomaly detection for laser powder-bed fusion melt-pool images, on synthetic 32x32 coaxial-camera frames from a small energy-density simulator with four defect types (keyhole, lack of fusion, spatter, power dropout). A hand-feature threshold rule and a Mahalanobis detector fitted on normal frames only are compared with pixel PCA.</p>
+        <h3>Results</h3>
+        <p>The test set is 15,360 frames with 104 defect segments. Both feature methods reach 0.997&ndash;0.998 AUROC and flag 104 and 103 of 104 defect segments at a pre-set 1% FPR. Pixel PCA reconstruction error scores only 0.78, because a dim dropout frame reconstructs too well. PCA's Hotelling T&sup2; score reaches 0.923 overall but only 0.78 on spatter. A noise and drift ablation shows where each method breaks: at the worst setting (noise 0.06, drift 0.3) AUROC falls to 0.965 for the rule and 0.971 for Mahalanobis. Easy synthetic cases, not field-ready.</p>
+        <h3>How it was checked</h3>
+        <p>Every number was re-run from a clean copy of the repo on Dec 10 and matched the committed results.</p>
+        <h3>Limits</h3>
+        <ul><li>Synthetic only: no public or real powder-bed data, no specific alloy or machine.</li><li>Easy cases: clean, persistent defect segments, with no plume and no powder-bed variation.</li><li>The threshold rule was hand-tuned on this simulator, so the rule-vs-Mahalanobis comparison is not a fair head-to-head.</li><li>Timings are not part of the re-run check and are not quoted.</li></ul>
+        </section>
+
+        <section id="micro-feature-metrology" data-review="pending" hidden>
+        <h2>Print metrology: feature sizes (XY)</h2>
+        <p class="context">Dec 2026 &middot; Synthetic data &middot; micro-stereolithography</p>
+        <div class="project-meta"><span class="meta-tag">Python</span><span class="meta-tag">OpenCV</span><span class="meta-tag">NumPy</span><span class="meta-tag">SciPy</span><span class="meta-tag">Metrology</span></div>
+        <figure><img src="../../images/micro-feature-metrology.jpg" alt="Synthetic microscope image of a printed test coupon with fitted circles, edge points and missing features marked"></figure>
+        <h3>What it does</h3>
+        <p>A seeded CAD test coupon (fiducial discs plus rows of pillars, holes and slots on a 10&ndash;500 &micro;m ladder and line pairs on a 10&ndash;200 &micro;m ladder) is turned into a simulated projection micro-stereolithography print with over-cure bias, shrinkage, edge roughness, rounded corners and lost features, then imaged by a simulated 2 &micro;m/px microscope with defocus blur, uneven lighting and noise. The measurement registers the image to CAD from the fiducials, flat-fields the lighting, tests each feature for presence, samples sub-pixel edges along the normals and fits a robust circle or line pair. The true printed size is known, so every measurement can be scored.</p>
+        <h3>Results</h3>
+        <p>Over 20 coupons &times; 3 blur &times; 3 lighting levels plus re-images (260 images, 10,920 features), the error for 10&ndash;15 &micro;m features is &minus;0.49 &micro;m on average (mean absolute 0.63 &micro;m), and 0.08 &micro;m (0.04 px) for 200&ndash;500 &micro;m features. At the strongest blur (&sigma; 2.2 px) those become 1.05 and 0.14 &micro;m, and the smallest resolved pillar / hole grows from 15 / 20 &micro;m to 30 / 50 &micro;m. Re-imaging the same coupon repeats to 0.151 &micro;m (small) and 0.043 &micro;m (large). Missing-feature recall is 1.000 with a false-alarm rate of 0.000 (by construction; see Limits).</p>
+        <figure><img src="../micro-feature-metrology/media/error_vs_size.png" alt="Measurement error against CAD feature size for each feature type"><figcaption>Measurement error vs CAD size.</figcaption></figure>
+        <h3>Process bias</h3>
+        <p>The point of the check is to read the printer's over-cure from the part: pillars measure +1.44 &micro;m over CAD against a true +1.81 &micro;m, and holes &minus;5.16 against &minus;4.86 &micro;m.</p>
+        <h3>How it was run</h3>
+        <p><code>./run.sh</code> reruns the study and prints MATCH/DIFFERS for every number against the committed results; <code>pytest</code> runs 18 tests. No downloads or network access; it runs on the CPU in about 1&ndash;3 min on a laptop.</p>
+        <h3>Limits</h3>
+        <ul><li>All data is synthetic: Gaussian blur, multiplicative lighting and Gaussian noise. Real microscopes add asymmetric PSFs, edge ringing, specular highlights, 3-D sidewalls and varying focus, so these numbers show what the algorithm does under this model, not on a real instrument.</li><li>Missing-feature detection is easy here: a lost feature is either completely absent or fully closed, so recall is 1.0 and the false-alarm rate 0.0 by construction. Partial prints and debris are not simulated.</li><li>Small circles measure too small under blur (about 1&ndash;2 &micro;m for 20&ndash;30 &micro;m features at the strongest blur); there is no blur-aware correction.</li><li>Only feature sizes shrink, not positions; a uniform shrink would be absorbed into the registration scale.</li><li>Confidence intervals are over 20 coupons and do not include model uncertainty.</li></ul>
+        </section>
+
+        <section id="layer-scan-heightmap" data-review="pending" hidden>
+        <h2>Print metrology: layer heights and nozzle correction (Z)</h2>
+        <p class="context">Dec 2026 &middot; Synthetic data &middot; inkjet</p>
+        <div class="project-meta"><span class="meta-tag">Python</span><span class="meta-tag">NumPy</span><span class="meta-tag">OpenCV</span><span class="meta-tag">Structured light</span><span class="meta-tag">Inspection</span></div>
+        <figure><img src="../../images/layer-scan-heightmap.png" alt="Simulated sliced target, scanned surface, thickness error with satellites, per-nozzle residual and correction-loop error per layer"></figure>
+        <h3>What it does</h3>
+        <p>Closed-loop layer inspection for an inkjet 3D printer, fully simulated: each layer's height map is measured with a simulated structured-light scanner (4-step phase shift, two fringe frequencies) and compared with the sliced-CAD target. Bad nozzles (streaks) and droplet satellites are flagged from the thickness error map, and a per-nozzle gain learned on one layer corrects the next. Each part has 6 layers of 30 &micro;m on a 128x128 grid at 50 &micro;m.</p>
+        <h3>Results</h3>
+        <p>On 20 synthetic parts the scan error is 0.55 &micro;m RMSE (95th percentile 1.08 &micro;m), and bad-nozzle streaks are found with precision and recall 1.0 (251 found, no false alarms). Droplet satellites are flagged with precision 0.94 and recall 0.995. The per-nozzle gain cuts the next layer's thickness error from 2.43 to 0.77 &micro;m; the correction helps most on layer 1, and by layer 5 the error is 1.84 vs 2.93 &micro;m open loop. With 8 fringes and heavy camera noise, the scan error grows to 6.5 &micro;m and streak precision falls to 0.61. Easy synthetic cases: the simulator and detector share one simple model.</p>
+        <h3>How it was checked</h3>
+        <p>Every number was re-run from a clean copy of the repo on Dec 11 and matched the committed results; <code>pytest</code> runs 10 tests for this part.</p>
+        <h3>Limits</h3>
+        <ul><li>Synthetic only: no real scanner, printer or material.</li><li>Easy cases: the simulator and detector share the same simple model, so the near-perfect streak numbers mostly reflect that.</li><li>Simplified optics: no multipath, subsurface scattering, defocus, projector gamma or calibration error.</li><li>One nozzle per camera column and a single print direction; layer edges are excluded from detection and correction.</li><li>Timings are not part of the re-run check and are not quoted.</li></ul>
+        </section>
+
+        <h2>Limits</h2>
+        <ul><li>All data is synthetic. Each simulator is a simple model, and each detector or measurement shares its model's assumptions, so the numbers show what the methods do under these models, not on a real printer, camera or instrument.</li><li>Separate simulations of different printing processes, not one print. No simulated part passes through more than one study, and the results are not combined into one pass/fail check.<span data-review="pending" hidden> In particular, XY and Z errors come from different parts and processes and are not combined into one tolerance check.</span></li><li>Not based on any company's data, products or methods.</li></ul>
+    </div>
+</body>
+</html>

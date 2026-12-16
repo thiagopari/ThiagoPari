@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CT-to-Tracker Registration for Image-Guided Procedures | Thiago Pari</title>
+    <meta name="description" content="CT-to-Tracker Registration for Image-Guided Procedures: rigid fiducial registration of one public CT to a simulated optical tracker, scored by target registration error. Personal project · Dec 2026 · One public CT, simulated tracker. Not a medical device.">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #ffffff;
+        }
+        header {
+            background: #fff;
+            border-bottom: 1px solid #e0e0e0;
+            padding: 1.5rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .logo { font-size: 1.5rem; font-weight: 700; color: #222; text-decoration: none; }
+        nav ul { display: flex; gap: 2rem; list-style: none; }
+        nav a { color: #555; text-decoration: none; font-weight: 500; transition: color 0.3s; }
+        nav a:hover { color: #1565c0; }
+        .project-header { max-width: 900px; margin: 3rem auto 2rem; padding: 0 2rem; }
+        .project-header h1 { font-size: 2.5rem; font-weight: 700; color: #222; margin-bottom: 1rem; line-height: 1.2; }
+        .context { color: #666; margin-bottom: 1rem; }
+        .project-meta { display: flex; gap: 1rem; flex-wrap: wrap; margin-bottom: 1.5rem; }
+        .meta-tag {
+            background: #e3f2fd;
+            color: #1565c0;
+            padding: 0.4rem 1rem;
+            border-radius: 4px;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+        .btn-row { display: flex; gap: 1rem; flex-wrap: wrap; }
+        .btn {
+            display: inline-block;
+            padding: 0.6rem 1.2rem;
+            border-radius: 4px;
+            border: 1px solid #1976d2;
+            color: #1976d2;
+            text-decoration: none;
+            font-weight: 500;
+        }
+        .btn-primary { background: #1976d2; color: #fff; }
+        .btn:hover { background: #1565c0; border-color: #1565c0; color: #fff; }
+        .project-content { max-width: 900px; margin: 0 auto; padding: 0 2rem 4rem; }
+        .project-content h2 { font-size: 1.8rem; font-weight: 700; color: #222; margin: 3rem 0 1rem; }
+        .project-content p { color: #555; margin-bottom: 1rem; line-height: 1.8; }
+        .project-content ul, .project-content ol { margin-left: 2rem; margin-bottom: 1rem; }
+        .project-content li { color: #555; margin-bottom: 0.5rem; line-height: 1.8; }
+        figure { margin: 2rem 0; }
+        figure img { width: 100%; border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
+        figcaption { color: #666; font-size: 0.9rem; text-align: center; margin-top: 0.75rem; }
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+        .stat-card { background: #f5f5f5; padding: 1.5rem; border-radius: 8px; text-align: center; }
+        .stat-value { font-size: 2rem; font-weight: 700; color: #1976d2; margin-bottom: 0.5rem; }
+        .stat-label { color: #666; font-size: 0.9rem; }
+        .table-wrap { overflow-x: auto; margin: 1.5rem 0; }
+        table { border-collapse: collapse; width: 100%; font-size: 0.92rem; }
+        th, td { text-align: left; padding: 0.5rem 0.75rem; border-bottom: 1px solid #e0e0e0; color: #555; }
+        th { color: #222; background: #f5f5f5; }
+        .highlight-box {
+            background: #e8f5e9;
+            border-left: 4px solid #4caf50;
+            padding: 1rem 1.5rem;
+            margin: 1.5rem 0;
+            border-radius: 4px;
+        }
+        code {
+            background: #f5f5f5;
+            padding: 0.2rem 0.4rem;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9em;
+        }
+        @media (max-width: 768px) {
+            .header-content { flex-direction: column; gap: 1rem; }
+            nav ul { gap: 1rem; }
+            .project-header h1 { font-size: 2rem; }
+            header { position: static; }
+        }
+        @media print {
+            header { position: static; }
+            nav { display: none; }
+            figure, .stat-card, tr { break-inside: avoid; }
+        }
+    </style>
+    <link rel="stylesheet" href="../../assets/css/boulder.css">
+    <script src="../../assets/js/boulder.js" defer></script>
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <a href="../../index.html" class="logo">Thiago Pari</a>
+            <nav>
+                <ul>
+                    <li><a href="../../index.html#experience">Experience</a></li>
+                    <li><a href="../../index.html#projects">Projects</a></li>
+                    <li><a href="../../index.html#contact">Contact</a></li>
+                    <li><a href="../../Pari Resume.pdf" target="_blank">Resume</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <div class="project-header">
+        <h1>CT-to-Tracker Registration for Image-Guided Procedures</h1>
+        <p class="context">Personal project &middot; Dec 2026 &middot; One public CT, simulated tracker<span data-review="pending" hidden>; synthetic tissue and synthetic MRI phantoms</span></p>
+        <p class="context">Code: repo coming soon</p>
+    </div>
+
+    <div class="project-content">
+        <p>Where does error enter between a medical image and a needle tip? The first place is registration: lining up a CT scan with the optical tracker in the room, scored as target registration error (TRE) against a 2 mm criterion, on one public CT with a simulated tracker.<span data-review="pending" hidden> A simulated bevel-tip needle is then steered to a target of the same 2 mm size, to see how much error the steering adds.</span><span data-review="pending" hidden> MRI motion is error in the image itself: a third study detects and corrects simulated patient motion in synthetic k-space.</span></p>
+        <p>Not a medical device and not clinically validated. The only real data is one public CT scan; everything else is simulated.</p>
+
+        <h2>At a glance</h2>
+        <div class="table-wrap"><table>
+<tr><th>Study</th><th>Data</th><th>Headline result (with baseline)</th></tr>
+<tr><td><a href="#ct-tracker-registration">CT-to-tracker fiducial registration</a></td><td>One public CT; tracker, fiducials and errors simulated</td><td>p95 TRE 0.48&ndash;0.77 mm for spread fiducial layouts vs 2.16&ndash;3.79 mm for clustered ones, against a 2 mm criterion</td></tr>
+<tr data-review="pending" hidden><td><a href="#needle-steering-sim">Bevel-tip needle steering</a></td><td>Simulation only (synthetic tissue)</td><td>Targeting error 0.36 [0.31, 0.41] mm with duty-cycle feedback vs 2.09 [1.86, 2.31] mm open loop (100 scenes, &sigma; = 1.0 mm)</td></tr>
+<tr data-review="pending" hidden><td><a href="#mri-motion-artifact">MRI motion-artifact detection and correction</a></td><td>Synthetic data (phantoms, simulated k-space)</td><td>Head-mask SSIM, severe motion: 0.711 corrupted &rarr; 0.790 after autofocus; detection AUC 0.853</td></tr>
+</table></div>
+
+        <section id="ct-tracker-registration">
+        <h2>CT-to-Tracker Fiducial Registration</h2>
+        <p class="context">Personal project &middot; Dec 2026 &middot; One public CT, simulated tracker</p>
+        <div class="project-meta"><span class="meta-tag">Python</span><span class="meta-tag">NumPy</span><span class="meta-tag">Point registration</span><span class="meta-tag">Monte Carlo</span><span class="meta-tag">CT imaging</span></div>
+        <figure><img src="../../images/ct-tracker-registration.jpg" alt="Plot of target registration error against number of fiducials: spread layouts stay under the red 2 mm line, clustered layouts stay above it at p95"></figure>
+        <p>Rigid fiducial registration of one public CT scan to an optical tracker, scored by target registration error (TRE). Everything except the CT is simulated, the results come from that one CT, and the 0.25 mm tracker &sigma; is assumed. Spread fiducial layouts reach p95 TRE 0.48&ndash;0.77 mm and clustered ones 2.16&ndash;3.79 mm, against a 2 mm criterion.</p>
+        <p>Not a medical device and not clinically validated. CT: Medical Segmentation Decathlon Task09_Spleen, CC BY-SA 4.0.</p>
+        </section>
+
+        <section id="needle-steering-sim" data-review="pending" hidden>
+        <h2>Bevel-Tip Needle Steering in Simulated Tissue</h2>
+        <p class="context">Personal project &middot; Dec 2026 &middot; Synthetic data</p>
+        <div class="project-meta"><span class="meta-tag">Python</span><span class="meta-tag">NumPy</span><span class="meta-tag">RRT</span><span class="meta-tag">EKF</span><span class="meta-tag">Motion planning</span></div>
+        <figure><img src="../../images/needle-steering-sim.png" alt="3D view of one simulated scene: vessels, the RRT plan and the open-loop, replanning and duty-cycle feedback needle paths to the target"></figure>
+
+        <h3>What it does</h3>
+        <p>A flexible bevel-tip needle (Webster nonholonomic model, curvature &kappa;, duty-cycled spinning for variable curvature) is steered to a 2 mm target through seeded 120 &times; 80 &times; 80 mm synthetic tissue volumes with 3&ndash;8 cylindrical vessels. An RRT plans constant-curvature arcs with a hard 1 mm clearance and a soft clearance cost; an error-state EKF tracks position, orientation and &kappa; from image-slice localisations at 5&ndash;20 Hz with 15% missed frames and occasional 2 s dropouts. Three controllers are compared on paired trials: (a) open-loop plan following, (b) replanning every 10 mm from the EKF, (c) duty-cycle feedback.</p>
+        <figure><img src="../needle-steering-sim/media/trajectories_3d.png" alt="3D view of one scene: vessels, RRT plan and the three controllers' needle paths"><figcaption>One scene, image noise &sigma; = 1.0 mm.</figcaption></figure>
+
+        <h3>Results</h3>
+        <p>Simulation only. 100 scenes, image noise &sigma; = 1.0 mm, mean with 95% CI:</p>
+        <div class="table-wrap"><table><tr><th>Controller</th><th>Targeting error (mm)</th><th>Success (&lt; 2 mm)</th><th>Obstacle-hit rate</th></tr>
+        <tr><td>(a) open-loop plan following</td><td>2.09 [1.86, 2.31]</td><td>0.52 [0.42, 0.62]</td><td>0.09</td></tr>
+        <tr><td>(b) replan every 10 mm from EKF</td><td>0.62 [0.52, 0.71]</td><td>0.97 [0.92, 0.99]</td><td>0.05</td></tr>
+        <tr><td>(c) duty-cycle feedback</td><td>0.36 [0.31, 0.41]</td><td>1.00 [0.96, 1.00]</td><td>0.05</td></tr></table></div>
+        <p>The RRT found a collision-free path in 95 of 100 scenes; the other 5 fall back to a direct arc that ignores vessels, and at &sigma; = 1.0 all hits by (b) and (c) come from those 5 scenes.</p>
+        <figure><img src="../needle-steering-sim/media/error_vs_noise.png" alt="Targeting error against image noise for the three controllers"><figcaption>Error vs image noise (0.5, 1.0, 1.5 mm).</figcaption></figure>
+        <figure><img src="../needle-steering-sim/media/steer.gif" alt="Animation of the needle being steered to the target"><figcaption>Steering animation.</figcaption></figure>
+
+        <h3>Limits</h3>
+        <ul><li>Pure kinematics: no tissue deformation, needle torsion, insertion force or needle&ndash;tissue mechanics; vessels are rigid infinite cylinders.</li><li>"Image slices" are abstracted to a noisy 3D tip position with isotropic Gaussian noise: no image formation, slice geometry or tip-detection outliers.</li><li>Controller (c) has no obstacle check of its own and rotates the bevel freely every mm, which a real device may limit.</li><li>5% of scenes have no plan within 3000 RRT iterations and are kept in the headline numbers with a direct-arc fallback.</li><li>The EKF assumes the true noise &sigma;; tissue parameters are plausible choices, not fitted to tissue data.</li></ul>
+        </section>
+
+        <section id="mri-motion-artifact" data-review="pending" hidden>
+        <h2>MRI Motion-Artifact Detection and Correction (Synthetic k-space)</h2>
+        <p class="context">Personal project &middot; Dec 2026 &middot; Synthetic data</p>
+        <div class="project-meta"><span class="meta-tag">Python</span><span class="meta-tag">NumPy</span><span class="meta-tag">SciPy</span><span class="meta-tag">Signal processing</span><span class="meta-tag">MRI (simulated)</span></div>
+        <figure><img src="../../images/mri-motion-artifact.png" alt="One synthetic test phantom with severe simulated motion: the corrupted image and the same scan after autofocus correction"></figure>
+
+        <h3>What it does</h3>
+        <p>Seeded 256&sup2; Shepp-Logan-style phantoms with randomised ellipses, 2&ndash;5 lesions, T1w or T2w spin-echo contrast and 4 smooth coil sensitivities are acquired one k-space line per time step, in linear or centre-out order. Rigid motion changes the pose at random lines: 1 event for mild motion (&le;3 px, &le;2&deg;), 3 events for severe (&le;8 px, &le;5&deg;), with complex noise at SNR 10/20/40.</p>
+        <p>Detection combines no-reference image scores (ghost energy, gradient entropy), a GRAPPA-like k-space line-consistency score and an L2 logistic regression on 5 features. Correction tries line rejection (blending inconsistent rows toward the kernel prediction) and autofocus (one rigid pose per block of lines between detected motion events, found by minimising gradient entropy).</p>
+        <figure><img src="../mri-motion-artifact/media/before_after.png" alt="One test phantom with severe motion: motion-free, corrupted, line rejection and autofocus images with SSIM and PSNR"><figcaption>One test phantom, severe motion. Click a figure to enlarge.</figcaption></figure>
+
+        <h3>Results</h3>
+        <p>Synthetic data only. 60 held-out test phantoms (1,080 scans; split by phantom), mean with a 95% bootstrap CI over phantoms:</p>
+        <div class="table-wrap"><table><tr><th>What</th><th>Value</th></tr>
+        <tr><td>Detection AUC, logistic regression</td><td>0.853 [0.825, 0.878]</td></tr>
+        <tr><td>Sensitivity at 95% specificity</td><td>0.671 [0.617, 0.725]</td></tr>
+        <tr><td>Detection AUC: ghost energy / k-space consistency / gradient entropy</td><td>0.835 / 0.825 / 0.596</td></tr>
+        <tr><td>Head-mask SSIM, severe: corrupted &rarr; line rejection &rarr; autofocus</td><td>0.711 &rarr; 0.707 &rarr; 0.790</td></tr>
+        <tr><td>PSNR, severe: corrupted &rarr; autofocus</td><td>25.6 &rarr; 27.2 dB</td></tr>
+        <tr><td>Head-mask SSIM, mild: corrupted &rarr; autofocus</td><td>0.826 &rarr; 0.849</td></tr>
+        <tr><td>Head-mask SSIM, clean scans: before &rarr; after autofocus</td><td>0.859 &rarr; 0.859</td></tr>
+        <tr><td>Energy-weighted translation error, severe: none &rarr; autofocus</td><td>0.109 &rarr; 0.041 px</td></tr></table></div>
+        <figure><img src="../mri-motion-artifact/media/ssim_vs_severity.png" alt="Head-mask SSIM by motion severity for corrupted, line-rejection and autofocus images"><figcaption>SSIM vs motion severity.</figcaption></figure>
+        <figure><img src="../mri-motion-artifact/media/roc.png" alt="ROC curves for the motion detectors"><figcaption>Detection ROC.</figcaption></figure>
+
+        <h3>Limits</h3>
+        <ul><li>Synthetic phantoms only. This is not clinical data and not a medical device; nothing here says how it would do on real patients or scanners.</li><li>The simulation favours the methods: piecewise-constant, in-plane rigid motion; coil sensitivities move with the object; no through-plane motion, motion during a readout, spin-history or B0 effects; the 16 lines around the k-space centre are motion-free by construction and serve as the autofocus reference.</li><li>Line rejection is a negative result (SSIM 0.711 &rarr; 0.707): the artifact comes from every row acquired at a different pose, not only the rows next to a motion event.</li><li>Autofocus only corrects events found within &plusmn;64 rows of the k-space centre; per-segment pose errors in outer k-space stay large (2.68 px unweighted, severe).</li><li>Gradient entropy is a weak detector (AUC 0.60).</li><li>The logistic regression is a small NumPy solver, not scikit-learn.</li></ul>
+        </section>
+
+        <h2>Limits</h2>
+        <ul>
+            <li>Not a medical device and not clinically validated; nothing here should be used for patient care.</li>
+            <li>The registration results come from one public CT with a simulated tracker, simulated fiducials and an assumed 0.25 mm tracker &sigma;. They show what the error model predicts, not measurements.<span data-review="pending" hidden> The needle-steering results are simulation only, and the MRI results use synthetic phantoms, not clinical data.</span></li>
+            <li>CT: Medical Segmentation Decathlon Task09_Spleen, CC BY-SA 4.0.</li>
+        </ul>
+        <p class="context">Code: repo coming soon</p>
+    </div>
+</body>
+</html>

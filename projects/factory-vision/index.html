@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>One-Camera Vision for Automation Cells (Simulated) | Thiago Pari</title>
-    <meta name="description" content="One-Camera Vision for Automation Cells (Simulated): Personal project · Dec 2026 · Simulation and synthetic images.">
+    <meta name="description" content="One-Camera Vision for Automation Cells (Simulated): wafer centre and notch alignment, and sample-tube rack reading, from one synthetic camera image with classical vision. Personal project · Dec 2026 · Simulation and synthetic images.">
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
         body {
@@ -168,7 +168,7 @@
         <div class="project-meta"><span class="meta-tag">Python</span><span class="meta-tag">NumPy</span><span class="meta-tag">scikit-learn</span><span class="meta-tag">Segmentation</span><span class="meta-tag">Classification</span></div>
         <figure><img src="../../images/recyclables-stream.png" alt="Synthetic overhead conveyor frame with segmented recyclables and their predicted classes"></figure>
         <h3>What it does</h3>
-        <p>One overhead RGB camera (480&times;320 frames) watches a simulated recycling belt carrying PET bottles, HDPE jugs, cans, cardboard, film and contaminants (some crushed, dirty, overlapping or motion-blurred). Belt subtraction segments the items, 23 shape, colour and texture features feed a small random forest (the learned classifier in this set of studies), and five simulated pickers each take one class. A colour-only rule (nearest mean training colour) is the baseline. Training uses 60 frames (443 items); testing uses 40 held-out frames (273 items, 207 segments). A heavy-dirt ablation keeps the same test items but adds large dirt blotches and a sticker to each.</p>
+        <p>One overhead RGB camera (480&times;320 frames) watches a simulated recycling belt carrying PET bottles, HDPE jugs, cans, cardboard, film and contaminants (some crushed, dirty, overlapping or motion-blurred). Per-row belt subtraction in Lab colour space segments the items, 23 shape, colour and texture features feed a small random forest (the learned classifier in this set of studies), and five simulated pickers each take one class. A colour-only rule (nearest mean training colour) is the baseline. Training uses 60 frames (443 items); testing uses 40 held-out frames (273 items, 207 segments). A heavy-dirt ablation keeps the same test items but adds large dirt blotches and a sticker to each.</p>
         <h3>Results</h3>
         <div class="table-wrap"><table>
             <thead><tr><th>Classifier</th><th>Accuracy</th><th>Macro F1</th><th>Mean stream purity</th><th>Accuracy, heavy dirt</th></tr></thead>
@@ -180,7 +180,9 @@
         <h3>Limits</h3>
         <ul><li>Synthetic frames only. PET and HDPE are separable here because of how the simulator draws them; real PET, HDPE and PP can look the same.</li>
             <li>Per-class stream recovery is 64&ndash;80 %.</li>
-            <li>Purity is optimistic: it is counted per segment by majority item, so minority items inside a merged segment are not counted as contamination. About a quarter of items are lost to merges.</li></ul>
+            <li>Purity is optimistic: it is counted per segment by majority item, so minority items inside a merged segment are not counted as contamination. About a quarter of items are lost to merges, because touching items are not split.</li>
+            <li>RGB only: no NIR or hyperspectral sensing; polymer types differ here only because the simulator draws them differently.</li>
+            <li>Easy simulator: each class has a few hand-designed looks, the camera is fixed and exactly overhead, and there are no shadows, glare or stacked items.</li></ul>
         </section>
 
         <section id="conveyor-item-count" data-review="pending" hidden>
@@ -189,7 +191,7 @@
         <div class="project-meta"><span class="meta-tag">Python</span><span class="meta-tag">OpenCV</span><span class="meta-tag">NumPy</span><span class="meta-tag">SciPy</span><span class="meta-tag">Kalman filter</span><span class="meta-tag">Multi-object tracking</span></div>
         <figure><img src="../../images/conveyor-item-count.png" alt="Synthetic conveyor frame with tracked items, their IDs and the counting line"></figure>
         <h3>What it does</h3>
-        <p>Items move along a simulated belt past a counting line, with changing belt speed, lighting flicker, touching items, items that stick or slide back across the line, and an arm that reaches over it. Classical segmentation finds them in each frame, a constant-velocity Kalman filter predicts each track, and Hungarian assignment matches detections to tracks; an item is counted when its track crosses the line, and only once if it slides back and crosses again. A naive counter that counts line crossings frame by frame is the baseline.</p>
+        <p>Items move along a simulated belt past a counting line, with changing belt speed, lighting flicker, touching items, items that stick or slide back across the line, and an arm that reaches over it. Colour-distance segmentation and watershed find them in each frame, a constant-velocity Kalman filter predicts each track, and Hungarian assignment matches detections to tracks; an item is counted when its track crosses the line, and only once if it slides back and crosses again. A naive counter that counts line crossings frame by frame is the baseline.</p>
         <h3>Results</h3>
         <p>Normal density, 30 synthetic sequences of 240 frames at 320&times;120 (seeds 100&ndash;129), 568 items crossing.</p>
         <div class="table-wrap"><table>
@@ -201,7 +203,7 @@
             </tbody></table></div>
         <p>At normal density the tracker&rsquo;s count is exactly right on 46.7 % of sequences vs 23.3 % for the naive counter, so tracking roughly halves the count error. The tracker over-counts slightly (mean signed error +0.27) and the naive counter under-counts (&minus;1.23). It averages 13.7 ID switches per sequence. Every metric was re-run on Dec 10 and matched the committed results (49 of 49).</p>
         <h3>Limits</h3>
-        <ul><li>Synthetic only: no real conveyor, camera or items.</li><li>Two fixes were made after looking at results on the evaluation seeds, so those seeds are not fully held out.</li></ul>
+        <ul><li>Synthetic only: no real conveyor, camera or items. Items are flat coloured blobs, with no shadows, glare or stacked items.</li><li>30 sequences per density, so differences of a few tenths in count error are within noise.</li><li>Watershed splits touching items, but merges are still the main source of ID switches.</li><li>Counting does not know item classes and sorting does not count: the two studies use separate simulators, and per-class counts are not measured.</li><li>Two fixes were made after looking at results on the evaluation seeds, so those seeds are not fully held out.</li></ul>
         </section>
 
         <section id="solar-panel-pose" data-review="pending" hidden>

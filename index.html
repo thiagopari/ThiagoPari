@@ -736,6 +736,10 @@
                 Gyro-derotated optic flow + EKF on a 64 px camera: 0.020 m/s velocity and 0.006 m height RMSE with range; without range, height needs an idealised acceleration input.
             </li>
             <li hidden>
+                <a href="projects/print-metrology/index.html">Print Metrology: Feature Sizes and Layer Heights (Synthetic)</a> <span class="when">&middot; Dec 2026 &middot; Synthetic data</span><br>
+                Dimensional checks on both axes in simulation: sub-pixel feature sizes on micro-SLA coupons (0.08 &micro;m mean abs error at 200&ndash;500 &micro;m) and scanned layer heights driving a per-nozzle correction (layer-1 thickness RMSE 2.43 &rarr; 0.77 &micro;m).
+            </li>
+            <li hidden>
                 <a href="projects/micro-feature-metrology/index.html">Micro-Feature Metrology for Micro-Stereolithography Prints (Synthetic)</a> <span class="when">&middot; Dec 2026 &middot; Synthetic data</span><br>
                 Sub-pixel measurement of 10&ndash;500 &micro;m printed features vs CAD in simulated microscope images: 0.63 &micro;m mean abs error at 10&ndash;15 &micro;m, 0.08 &micro;m at 200&ndash;500 &micro;m.
             </li>
@@ -778,6 +782,10 @@
             <li hidden>
                 <a href="projects/voxel-collision-check/index.html">Swept-Voxel vs Exact Collision Checking for a 2-Arm PRM</a> <span class="when">&middot; Dec 2026 &middot; Synthetic data</span><br>
                 Two 3-DOF robot arms share a synthetic workcell, and the project compares exact capsule distance checks against precomputed swept-voxel occupancy (one bitwise AND per check) as the collision checker of a small 2-arm PRM.
+            </li>
+            <li hidden>
+                <a href="projects/conveyor-vision/index.html">Conveyor Vision: Segment, Classify, Track and Count (Synthetic)</a> <span class="when">&middot; Dec 2026 &middot; Synthetic data</span><br>
+                Classifies items on a simulated belt with a random forest (0.95 segment accuracy vs 0.39 for a colour rule), then tracks and counts them with Kalman + Hungarian (count MAE 0.87 vs 1.57 for a naive counter).
             </li>
             <li hidden>
                 <a href="projects/conveyor-item-count/index.html">Conveyor Item Counting with Kalman + Hungarian Tracking</a> <span class="when">&middot; Dec 2026 &middot; Synthetic data</span><br>

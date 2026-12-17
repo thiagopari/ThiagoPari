@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GridGuard: Keeping Cell Towers On Air When the Grid Fails (Verizon Smart Campus Competition) | Thiago Pari</title>
+    <meta name="description" content="Team pitch for the Verizon Smart Campus Competition (advanced to the Poster Showcase). My part: a simulator of cell sites on battery after a grid outage, comparing a power-saving disaster mode to doing nothing, on illustrative sites.">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #ffffff;
+        }
+        header {
+            background: #fff;
+            border-bottom: 1px solid #e0e0e0;
+            padding: 1.5rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .logo { font-size: 1.5rem; font-weight: 700; color: #222; text-decoration: none; }
+        nav ul { display: flex; gap: 2rem; list-style: none; }
+        nav a { color: #555; text-decoration: none; font-weight: 500; transition: color 0.3s; }
+        nav a:hover { color: #1565c0; }
+        .project-header { max-width: 900px; margin: 3rem auto 2rem; padding: 0 2rem; }
+        .project-header h1 { font-size: 2.5rem; font-weight: 700; color: #222; margin-bottom: 1rem; line-height: 1.2; }
+        .context { color: #666; margin-bottom: 1rem; }
+        .project-meta { display: flex; gap: 1rem; flex-wrap: wrap; margin-bottom: 1.5rem; }
+        .meta-tag {
+            background: #e3f2fd;
+            color: #1565c0;
+            padding: 0.4rem 1rem;
+            border-radius: 4px;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+        .btn-row { display: flex; gap: 1rem; flex-wrap: wrap; }
+        .btn {
+            display: inline-block;
+            padding: 0.6rem 1.2rem;
+            border-radius: 4px;
+            border: 1px solid #1976d2;
+            color: #1976d2;
+            text-decoration: none;
+            font-weight: 500;
+        }
+        .btn-primary { background: #1976d2; color: #fff; }
+        .btn:hover { background: #1565c0; border-color: #1565c0; color: #fff; }
+        .project-content { max-width: 900px; margin: 0 auto; padding: 0 2rem 4rem; }
+        .project-content h2 { font-size: 1.8rem; font-weight: 700; color: #222; margin: 3rem 0 1rem; }
+        .project-content p { color: #555; margin-bottom: 1rem; line-height: 1.8; }
+        .project-content ul, .project-content ol { margin-left: 2rem; margin-bottom: 1rem; }
+        .project-content li { color: #555; margin-bottom: 0.5rem; line-height: 1.8; }
+        figure { margin: 2rem 0; }
+        figure img { width: 100%; border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
+        figcaption { color: #666; font-size: 0.9rem; text-align: center; margin-top: 0.75rem; }
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+        .stat-card { background: #f5f5f5; padding: 1.5rem; border-radius: 8px; text-align: center; }
+        .stat-value { font-size: 2rem; font-weight: 700; color: #1976d2; margin-bottom: 0.5rem; }
+        .stat-label { color: #666; font-size: 0.9rem; }
+        .table-wrap { overflow-x: auto; margin: 1.5rem 0; }
+        table { border-collapse: collapse; width: 100%; font-size: 0.92rem; }
+        th, td { text-align: left; padding: 0.5rem 0.75rem; border-bottom: 1px solid #e0e0e0; color: #555; }
+        th { color: #222; background: #f5f5f5; }
+        .highlight-box {
+            background: #e8f5e9;
+            border-left: 4px solid #4caf50;
+            padding: 1rem 1.5rem;
+            margin: 1.5rem 0;
+            border-radius: 4px;
+        }
+        code {
+            background: #f5f5f5;
+            padding: 0.2rem 0.4rem;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9em;
+        }
+        @media (max-width: 768px) {
+            .header-content { flex-direction: column; gap: 1rem; }
+            nav ul { gap: 1rem; }
+            .project-header h1 { font-size: 2rem; }
+            header { position: static; }
+        }
+        @media print {
+            header { position: static; }
+            nav { display: none; }
+            figure, .stat-card, tr { break-inside: avoid; }
+        }
+    </style>
+    <link rel="stylesheet" href="../../assets/css/boulder.css">
+    <script src="../../assets/js/boulder.js" defer></script>
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <a href="../../index.html" class="logo">Thiago Pari</a>
+            <nav>
+                <ul>
+                    <li><a href="../../index.html#experience">Experience</a></li>
+                    <li><a href="../../index.html#projects">Projects</a></li>
+                    <li><a href="../../index.html#contact">Contact</a></li>
+                    <li><a href="../../Pari Resume.pdf" target="_blank">Resume</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <div class="project-header">
+        <h1>GridGuard: Keeping Cell Towers On Air When the Grid Fails</h1>
+        <p class="context">Team project (Verizon Smart Campus Competition, Northeastern) &middot; Nov 2026 &middot; Simulation on illustrative sites</p>
+    </div>
+
+    <div class="project-content">
+        <div class="project-meta"><span class="meta-tag">Python</span><span class="meta-tag">NumPy</span><span class="meta-tag">Matplotlib</span><span class="meta-tag">pytest</span><span class="meta-tag">Energy modeling</span></div>
+
+        <div class="highlight-box"><p><strong>Status:</strong> our team, F.R.I.D.A.Y (five students), advanced from the video round to the Poster Showcase on Jan 28, 2027. Verizon Campus Ambassadors scored the videos, and 8 Northeastern teams moved on.</p></div>
+
+        <h2>Problem</h2>
+        <p>When a storm takes down the power grid, a cell site switches to its backup batteries. Verizon told California regulators (around 2019) that most of its sites have 4 to 8 hours of backup. That window is when people call for help, yet on battery a site keeps running every radio at normal power until it goes dark.</p>
+
+        <h2>The team&rsquo;s idea</h2>
+        <p>The team pitched GridGuard: software for hardware Verizon already owns, with a disaster mode, a daily energy-saving mode and a pre-storm mode. In disaster mode, each site estimates how long it really has, sheds the capacity used for things like streaming first, protects emergency calls last and never leaves an area with no coverage. Where software can&rsquo;t save a site, it says so, so generators and fuel go there.</p>
+
+        <h2>What I built: a disaster-mode simulator</h2>
+        <p>I built a simulator to test whether the disaster mode buys real time. It compares two policies on the same sites through a 72-hour outage, in 5-minute steps:</p>
+        <ul>
+            <li><strong>Baseline:</strong> nothing changes on battery; every site runs as normal until its battery is empty.</li>
+            <li><strong>Disaster mode</strong> (named 72-Hour Mode in the code): 15 minutes after the grid fails, each site puts its capacity radios (mid-band LTE and C-band 5G) to sleep and keeps its low-band LTE coverage layer on. Neighbouring sites whose coverage overlaps take turns sleeping in 1-hour slots. Sites near a hospital never sleep.</li>
+            <li><strong>Truck ranking:</strong> a greedy ranking sends each fuel truck or portable cell to the site where it saves the most coverage, weighting hospitals ten times a normal area.</li>
+        </ul>
+        <p>Each site has three radio layers. Their power draw comes from public figures (vendor white papers and industry reports), and every number in the parameter file is marked as derived from a source or assumed. The map covers Fenway, Longwood and Mission Hill: 20 made-up sites around 5 real hospitals from OpenStreetMap. A second scenario also cuts the network link to 30% of the sites after 12 hours. Four pytest tests check the core rules, for example that a site with no network link covers nobody even on a full battery.</p>
+        <figure><img src="media/map-h06.png" alt="Map frame at hour 6 of the outage in disaster mode: 20 illustrative sites coloured by state (shed or dormant) around 5 hospital markers, with an ILLUSTRATIVE watermark"><figcaption>Hour 6 of the outage in disaster mode. Yellow sites have shed their capacity radios, and blue ones are sleeping while a neighbour covers them. Sites are illustrative.</figcaption></figure>
+
+        <h2>Results (model outputs)</h2>
+        <p>These come from the model on illustrative sites, each with 28 kWh of usable battery. They are not measurements.</p>
+        <div class="table-wrap"><table><tr><th>What</th><th>Baseline</th><th>Disaster mode</th></tr>
+        <tr><td>Hours until hospital-area coverage drops below 50%</td><td>4.2 h</td><td>8.8 h (2.1&times;)</td></tr>
+        <tr><td>Population coverage over the outage</td><td>1&times;</td><td>2.4&times;</td></tr>
+        <tr><td>Sites that 3 trucks reach before the battery runs out (3 h per trip)</td><td>3 of 20</td><td>12 of 20</td></tr>
+        <tr><td>The same with 5 trucks</td><td>5 of 20</td><td>20 of 20</td></tr></table></div>
+        <figure><img src="media/timeline.png" alt="Chart of hospital-area coverage over 72 hours on battery alone: baseline falls to zero at about 4 hours, disaster mode at about 9 hours"><figcaption>Hospital-area coverage on battery alone, with no trucks. Disaster mode roughly doubles the time before it falls.</figcaption></figure>
+        <p>The main gain isn&rsquo;t the battery itself. Because sites last longer, the same trucks can reach far more of them before they go dark.</p>
+
+        <h2>How it is built</h2>
+        <ul>
+            <li>A written model spec comes first, then a parameter file where every number cites its source or is marked as assumed.</li>
+            <li>Python, NumPy, Matplotlib and PyYAML. One command runs a scenario and writes a summary, a coverage chart, hourly map frames and the truck plan.</li>
+        </ul>
+
+        <h2>Limits</h2>
+        <ul>
+            <li>The sites are made up, not real Verizon sites. Only the hospital locations are real.</li>
+            <li>Power draws, traffic and the disaster call surge are derived from public figures or assumed. Nothing was measured on a real site.</li>
+            <li>The policy is fixed rules plus a greedy ranking, not machine learning.</li>
+            <li>It doesn&rsquo;t make a battery last 72 hours. It buys time for trucks and portable cells to reach more sites.</li>
+            <li>No radio propagation model: neighbour overlap is one assumed number.</li>
+        </ul>
+    </div>
+</body>
+</html>

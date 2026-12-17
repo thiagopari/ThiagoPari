@@ -63,7 +63,8 @@
         .project-content ul, .project-content ol { margin-left: 2rem; margin-bottom: 1rem; }
         .project-content li { color: #555; margin-bottom: 0.5rem; line-height: 1.8; }
         figure { margin: 2rem 0; }
-        figure img { width: 100%; border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
+        figure img, figure video { width: 100%; height: auto; display: block; border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
+        figure video { background: #000; }
         figcaption { color: #666; font-size: 0.9rem; text-align: center; margin-top: 0.75rem; }
         .stats-grid {
             display: grid;
@@ -137,6 +138,13 @@
 
         <h2>The team&rsquo;s idea</h2>
         <p>The team pitched GridGuard: software for hardware Verizon already owns, with a disaster mode, a daily energy-saving mode and a pre-storm mode. In disaster mode, each site estimates how long it really has, sheds the capacity used for things like streaming first, protects emergency calls last and never leaves an area with no coverage. Where software can&rsquo;t save a site, it says so, so generators and fuel go there.</p>
+        <figure>
+            <video src="media/gridguard-pitch.mp4" poster="media/demo-poster.jpg" controls preload="metadata" playsinline aria-label="GridGuard team pitch video">
+                <track kind="captions" src="media/gridguard-pitch.vtt" srclang="en" label="English">
+                <a href="media/gridguard-pitch.mp4">Watch the pitch video (MP4)</a>
+            </video>
+            <figcaption>Our team&rsquo;s pitch video for the video round (1:49, with sound). <a href="media/gridguard-pitch.mp4" target="_blank" rel="noopener">Open the video file</a> (MP4, 9.8 MB)</figcaption>
+        </figure>
 
         <h2>What I built: a disaster-mode simulator</h2>
         <p>I built a simulator to test whether the disaster mode buys real time. It compares two policies on the same sites through a 72-hour outage, in 5-minute steps:</p>

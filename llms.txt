@@ -51,7 +51,7 @@ I work on perception and mapping for places where cameras and GPS stop being rel
 - Perception & SLAM: OpenCV, COLMAP / SfM, GTSAM, KISS-ICP / GICP, Open3D point clouds, EKF / UKF sensor fusion
 - Deep Learning: PyTorch, semantic segmentation, object detection (YOLO), DINOv2 / AnyLoc, synthetic data
 - Robotics & Simulation: ROS 2 (rosbag2, DDS, TF, MAVROS), Isaac Sim / Replicator, Gazebo, MuJoCo; sonar, IMU, GPS, cameras
-- Programming & Tools: Python, C++, MATLAB, SQL, Git, Linux, Docker, pytest, GitHub Actions CI, Claude Code
+- Programming & Tools: Python, C++, MATLAB, SQL, Git, Linux, Docker, pytest, GitHub Actions CI
 
 ## Education
 

@@ -188,6 +188,11 @@
             </div>
         </div>
 
+        <figure>
+            <a href="media/04_scan_sidebyside.png" target="_blank"><img src="media/04_scan_sidebyside.png" alt="Two top-down views of the same real KITTI Velodyne scan (sequence 04, frame 0), coloured by height. Left: 90% of points dropped at random, 12,303 points left, scan-to-scan GICP drift 1.1%. Right: only 8 of 64 beams kept, 15,864 points left in concentric rings, GICP diverged at 64.8% drift"></a>
+            <figcaption>One real KITTI scan (sequence 04, frame 0) seen from above, degraded two ways; colour is height. Random dropout (left) leaves fewer points than keeping 8 of 64 beams (right), yet scan-to-scan GICP only diverges on the beam-decimated scans. Drift values are from the full 271-scan runs. Click to enlarge.</figcaption>
+        </figure>
+
         <ol>
             <li><strong>How points are removed matters more than how many.</strong> 90% random dropout leaves 12.6k points per scan, fewer than the 16.1k left at 8 rings. Yet under dropout scan-to-scan GICP drifts about 1.1%, while at 8 rings it diverges (64.8%, seq 04). Range noise up to &sigma; = 10 cm barely moves any method.</li>
             <li><strong>Fewer rings: KISS-ICP barely notices, and GICP does whether or not it keeps a map.</strong> On seq 04, KISS-ICP drifts 0.61% at 8 rings. Scan-to-scan GICP diverges at 8 rings, and VGICP already at 16 (26.7%).</li>
